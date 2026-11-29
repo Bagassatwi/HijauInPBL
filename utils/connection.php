@@ -6,6 +6,9 @@ if (file_exists($envFile)) {
   foreach ($env as $key => $value) {
     putenv($key . '=' . $value);
   }
+} else {
+  $env = getenv();
+  $_ENV = [...$_ENV, ...$env];
 }
 
 $host     = $env['DB_HOST']     ?? '127.0.0.1';
