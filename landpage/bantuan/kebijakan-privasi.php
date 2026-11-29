@@ -1,8 +1,9 @@
-<?php 
+<?php
 // Panggil header dan navbar
-include '../includes/header.php'; 
-include '../includes/navbar.php'; 
+include '../includes/header.php';
+include '../includes/navbar.php';
 ?>
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +12,7 @@ include '../includes/navbar.php';
 </head>
 <main class="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
     <div class="max-w-7xl mx-auto">
-        
+
         <!-- ================= BAGIAN 1: HEADER & HERO ================= -->
         <div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-8 sm:p-12 mb-10">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
@@ -94,7 +95,7 @@ include '../includes/navbar.php';
 
         <!-- ================= BAGIAN 3: KONTEN UTAMA DUA KOLOM ================= -->
         <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
-            
+
             <!-- Kolom Kiri: Daftar Isi (Sticky Navigation) -->
             <div class="lg:col-span-1">
                 <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sticky top-24 space-y-6">
@@ -164,7 +165,7 @@ include '../includes/navbar.php';
             <!-- Kolom Kanan: Pasal-Pasal Kebijakan -->
             <div class="lg:col-span-3">
                 <div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-8 sm:p-12 space-y-12">
-                    
+
                     <!-- Intro Teks -->
                     <p class="text-gray-700 leading-relaxed text-base">
                         Selamat datang di HijauIn ("Kami", "Platform", atau "Layanan"). Kami menyadari bahwa kepercayaan Anda adalah modal utama gerakan pelestarian lingkungan ini. Dokumen Kebijakan Privasi ini menjelaskan secara transparan, mudah dipahami, dan akuntabel mengenai bagaimana data pribadi Anda dihimpun, diproses, disimpan, dan dilindungi saat Anda mengakses aplikasi seluler, situs web resmi, serta fitur partisipasi aksi kolektif kami.
@@ -388,7 +389,7 @@ include '../includes/navbar.php';
     </div>
 </main>
 
-<?php 
+<?php
 // Panggil footer 
-include '../includes/footer.php'; 
+include '../includes/Footer.php';
 ?>

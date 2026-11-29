@@ -6,8 +6,7 @@ require_once $_SERVER['DOCUMENT_ROOT'] . '/utils/connection.php';
 ?>
 
 <?php
-function komunitasParseTags($tags): array
-{
+function komunitasParseTags($tags): array {
     if (is_array($tags))
         return array_values(array_filter($tags));
     if (!is_string($tags) || trim($tags) === '')
@@ -269,7 +268,7 @@ $impacts = [
                         <?php foreach ($communities as $idx => $com):
                             $words = explode(' ', $com['name']);
                             $logoText = strtoupper(substr($words[0], 0, 1) . (isset($words[1]) ? substr($words[1], 0, 1) : ''));
-                            ?>
+                        ?>
                             <a href="/landpage/komunitas/detail?slug=<?php echo $com['id']; ?>" data-aos="fade-up"
                                 data-aos-delay="<?php echo $idx * 150; ?>" data-aos-duration="800"
                                 class="group relative overflow-hidden rounded-[18px] border border-[#E8ECEA] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg cursor-pointer">
@@ -330,7 +329,7 @@ $impacts = [
                         class="col-span-4 rounded-[18px] border border-dashed border-[#D8E0DA] bg-[#FAFCFA] p-10 text-center text-[15px] text-[#667085]">
                         Belum ada kegiatan mendatang yang tersedia.
                     </div>
-                <?php else:
+                    <?php else:
                     foreach ($events as $idx => $act): ?>
                         <a href="/landpage/komunitas/event?slug=<?php echo rawurlencode((string) $act['id']); ?>"
                             data-aos="fade-up" data-aos-delay="<?php echo $idx * 150; ?>" data-aos-duration="800"
@@ -374,7 +373,8 @@ $impacts = [
                                 </div>
                             </div>
                         </a>
-                    <?php endforeach; endif; ?>
+                <?php endforeach;
+                endif; ?>
             </div>
 
             <!-- Kenapa Gabung Komunitas -->
@@ -526,5 +526,5 @@ $impacts = [
 </html>
 
 <?php
-include '../includes/footer.php';
+include '../includes/Footer.php';
 ?>

@@ -1,8 +1,9 @@
-<?php 
+<?php
 // Panggil header dan navbar (naik satu level ke folder includes)
-include '../includes/header.php'; 
-include '../includes/navbar.php'; 
+include '../includes/header.php';
+include '../includes/navbar.php';
 ?>
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +12,7 @@ include '../includes/navbar.php';
 </head>
 <main class="min-h-screen bg-gray-50 pb-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        
+
         <!-- ================= BAGIAN 1: HERO SECTION ================= -->
         <div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-8 sm:p-12 mb-10">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
@@ -102,7 +103,7 @@ include '../includes/navbar.php';
 
         <!-- ================= BAGIAN 3: KONTEN UTAMA DUA KOLOM ================= -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            
+
             <!-- Kolom Kiri: Daftar Isi (Sticky) (4/12) -->
             <div class="lg:col-span-4 space-y-6 sticky top-24">
                 <div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-6 space-y-4">
@@ -166,7 +167,7 @@ include '../includes/navbar.php';
 
             <!-- Kolom Kanan: Pasal-Pasal Lengkap (8/12) -->
             <div class="lg:col-span-8 space-y-8">
-                
+
                 <!-- PASAL 1 -->
                 <div id="pasal-1" class="scroll-mt-28 bg-white rounded-3xl border border-gray-100 shadow-sm p-8 sm:p-10 space-y-6">
                     <div class="flex items-center gap-3">
@@ -384,7 +385,7 @@ include '../includes/navbar.php';
     </div>
 </main>
 
-<?php 
+<?php
 // Panggil footer (naik satu level ke folder includes)
-include '../includes/footer.php'; 
+include '../includes/Footer.php';
 ?>

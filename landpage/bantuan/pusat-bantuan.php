@@ -1,9 +1,9 @@
-<?php 
+<?php
 require_once dirname(__DIR__, 2) . '/utils/landing_page.php';
 
 // Panggil header dan navbar (naik satu level ke folder includes)
-include '../includes/header.php'; 
-include '../includes/navbar.php'; 
+include '../includes/header.php';
+include '../includes/navbar.php';
 
 // Data Kategori Basis Pengetahuan
 $kategoriData = [
@@ -113,6 +113,7 @@ $popularArticles = [
 ];
 $popularArticles = fetchLandingPageContent('pusat-bantuan', 'popular_articles', $popularArticles);
 ?>
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -120,7 +121,7 @@ $popularArticles = fetchLandingPageContent('pusat-bantuan', 'popular_articles', 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <main class="min-h-screen bg-gray-50 pb-20">
-    
+
     <!-- ================= HERO SECTION ================= -->
     <div class="bg-white pt-16 pb-24 px-4 sm:px-6 lg:px-8 border-b border-gray-100 relative overflow-hidden">
         <div class="max-w-3xl mx-auto text-center relative z-10">
@@ -128,12 +129,12 @@ $popularArticles = fetchLandingPageContent('pusat-bantuan', 'popular_articles', 
             <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-6">
                 <i class="fa-solid fa-headset"></i> PUSAT BANTUAN & PANDUAN PENGGUNA
             </span>
-            
+
             <!-- Judul Utama (Diperbaiki ukuran font & line-height agar tidak turun/patah) -->
             <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight leading-tight mb-6">
                 Panduan Lengkap & Basis Pengetahuan HijauIn
             </h1>
-            
+
             <!-- Deskripsi Hero -->
             <p class="text-gray-600 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
                 Eksplorasi direktori panduan langkah demi langkah, dokumentasi fitur, dan solusi teknis untuk memaksimalkan aksi hijaumu.
@@ -147,7 +148,7 @@ $popularArticles = fetchLandingPageContent('pusat-bantuan', 'popular_articles', 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12 mb-20 relative z-20">
         <!-- Header Bagian Kategori (Flexbox disesuaikan agar rapi di semua layar) -->
         <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-10 gap-4">
-<div>
+            <div>
                 <span class="text-xs font-bold text-emerald-700 tracking-wider uppercase flex items-center gap-1.5 mb-2">
                     <i class="fa-solid fa-folder-open"></i> DIREKTORI TOPIK LENGKAP
                 </span>
@@ -192,7 +193,7 @@ $popularArticles = fetchLandingPageContent('pusat-bantuan', 'popular_articles', 
                     <!-- Footer Kartu -->
                     <div class="border-t border-gray-100 pt-4">
                         <a href="#" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-700 hover:text-emerald-800">
-                            Lihat Semua Artikel (<?= filter_var($kat['count'], FILTER_SANITIZE_NUMBER_INT); ?>) 
+                            Lihat Semua Artikel (<?= filter_var($kat['count'], FILTER_SANITIZE_NUMBER_INT); ?>)
                             <i class="fa-solid fa-arrow-right text-xs"></i>
                         </a>
                     </div>
@@ -249,7 +250,7 @@ $popularArticles = fetchLandingPageContent('pusat-bantuan', 'popular_articles', 
                     <!-- Footer Kartu -->
                     <div class="border-t border-gray-100 pt-4">
                         <a href="#" class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-700 hover:text-emerald-800">
-                            Lihat Semua Artikel (<?= filter_var($kat['count'], FILTER_SANITIZE_NUMBER_INT); ?>) 
+                            Lihat Semua Artikel (<?= filter_var($kat['count'], FILTER_SANITIZE_NUMBER_INT); ?>)
                             <i class="fa-solid fa-arrow-right text-xs"></i>
                         </a>
                     </div>
@@ -308,7 +309,7 @@ $popularArticles = fetchLandingPageContent('pusat-bantuan', 'popular_articles', 
     <!-- ================= BANNER DUKUNGAN LANGSUNG (CTA) ================= -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="bg-emerald-800 rounded-3xl p-8 sm:p-12 text-white flex flex-col lg:flex-row items-center justify-between gap-8 relative overflow-hidden shadow-lg">
-            
+
             <div class="max-w-2xl relative z-10">
                 <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-700 text-emerald-100 mb-4">
                     <i class="fa-solid fa-headset"></i> DUKUNGAN LANGSUNG
@@ -357,7 +358,7 @@ $popularArticles = fetchLandingPageContent('pusat-bantuan', 'popular_articles', 
 
 </main>
 
-<?php 
+<?php
 // Panggil footer (naik satu level ke folder includes)
-include '../includes/footer.php'; 
+include '../includes/Footer.php';
 ?>

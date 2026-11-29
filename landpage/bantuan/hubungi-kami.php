@@ -416,5 +416,5 @@ include '../includes/navbar.php';
 
 <?php
 // Panggil footer (naik satu level ke folder includes)
-include '../includes/footer.php';
+include '../includes/Footer.php';
 ?>

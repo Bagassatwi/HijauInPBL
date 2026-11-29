@@ -450,5 +450,5 @@ $filteredArticles = array_filter($articles, function ($item) use ($search) {
 </html>
 
 <?php
-include '../includes/footer.php';
+include '../includes/Footer.php';
 ?>
