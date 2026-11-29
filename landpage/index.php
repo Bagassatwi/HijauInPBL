@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,25 +9,25 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
-<?php 
+<?php
 // 1. Panggil Header & Navbar
-include 'includes/header.php'; 
-include 'includes/navbar.php'; 
+include 'includes/header.php';
+include 'includes/navbar.php';
 ?>
 
 <main>
-    <?php 
+    <?php
     // 2. Panggil semua section landing page secara berurutan
-    include 'sections/hero.php';
-    include 'sections/stats.php';
-    include 'sections/carakerja.php';
-    include 'sections/features.php';
-    include 'sections/testimoni.php';
-    include 'sections/bottomcta.php';
+    include 'sections/Hero.php';
+    include 'sections/Stats.php';
+    include 'sections/CaraKerja.php';
+    include 'sections/Features.php';
+    include 'sections/Testimoni.php';
+    include 'sections/BottomCTA.php';
     ?>
 </main>
 
-<?php 
+<?php
 // 3. Panggil Footer
-include 'includes/footer.php'; 
+include 'includes/Footer.php';
 ?>
