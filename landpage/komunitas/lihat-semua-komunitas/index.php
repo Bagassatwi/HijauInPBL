@@ -191,18 +191,66 @@ $paginationUrl = static function (int $page) use ($searchTerm): string {
                         "headline-lg-mobile": ["Inter"]
                     },
                     "fontSize": {
-                        "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-                        "headline-lg": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-                        "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }],
-                        "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0", "fontWeight": "400" }],
-                        "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "600" }],
-                        "display-hero": ["3.5rem", { "lineHeight": "4rem", "letterSpacing": "-0.03em", "fontWeight": "800" }],
-                        "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "400" }],
-                        "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.04em", "fontWeight": "700" }],
-                        "display-hero-mobile": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "800" }],
-                        "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "600" }],
-                        "body-md": ["1rem", { "lineHeight": "1.5rem", "letterSpacing": "0", "fontWeight": "400" }],
-                        "headline-lg-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+                        "headline-sm": ["1.25rem", {
+                            "lineHeight": "1.75rem",
+                            "letterSpacing": "-0.01em",
+                            "fontWeight": "600"
+                        }],
+                        "headline-lg": ["2.25rem", {
+                            "lineHeight": "2.75rem",
+                            "letterSpacing": "-0.02em",
+                            "fontWeight": "700"
+                        }],
+                        "headline-md": ["1.5rem", {
+                            "lineHeight": "2rem",
+                            "letterSpacing": "-0.015em",
+                            "fontWeight": "600"
+                        }],
+                        "body-sm": ["0.875rem", {
+                            "lineHeight": "1.25rem",
+                            "letterSpacing": "0",
+                            "fontWeight": "400"
+                        }],
+                        "label-md": ["0.75rem", {
+                            "lineHeight": "1rem",
+                            "letterSpacing": "0.02em",
+                            "fontWeight": "600"
+                        }],
+                        "display-hero": ["3.5rem", {
+                            "lineHeight": "4rem",
+                            "letterSpacing": "-0.03em",
+                            "fontWeight": "800"
+                        }],
+                        "body-lg": ["1.125rem", {
+                            "lineHeight": "1.75rem",
+                            "letterSpacing": "-0.01em",
+                            "fontWeight": "400"
+                        }],
+                        "label-sm": ["0.6875rem", {
+                            "lineHeight": "0.875rem",
+                            "letterSpacing": "0.04em",
+                            "fontWeight": "700"
+                        }],
+                        "display-hero-mobile": ["2.25rem", {
+                            "lineHeight": "2.75rem",
+                            "letterSpacing": "-0.02em",
+                            "fontWeight": "800"
+                        }],
+                        "label-lg": ["0.875rem", {
+                            "lineHeight": "1.25rem",
+                            "letterSpacing": "0.01em",
+                            "fontWeight": "600"
+                        }],
+                        "body-md": ["1rem", {
+                            "lineHeight": "1.5rem",
+                            "letterSpacing": "0",
+                            "fontWeight": "400"
+                        }],
+                        "headline-lg-mobile": ["1.75rem", {
+                            "lineHeight": "2.25rem",
+                            "letterSpacing": "-0.015em",
+                            "fontWeight": "700"
+                        }]
                     }
                 }
             }
@@ -235,37 +283,37 @@ $paginationUrl = static function (int $page) use ($searchTerm): string {
     include '../../includes/navbar.php';
     ?>
     <div class="flex flex-col w-full">
-    <div class="w-full max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 flex flex-col gap-5 md:gap-6">
-        <!-- Top Navigation / Breadcrumb & Header Group -->
-        <div>
-            <a class="inline-flex items-center gap-2 text-sm font-semibold text-[#076635] hover:text-[#11773D] transition-colors"
-                href="/landpage/komunitas/">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-                    <path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round"
-                        stroke-width="2.5"></path>
-                </svg>
-                Kembali ke Komunitas
-            </a>
-        </div>
-
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[#E8ECEA]">
-            <div class="space-y-1">
-                <h1 class="text-[28px] md:text-[32px] font-extrabold tracking-tight text-[#0B0F1F]">
-                    Komunitas Hijau
-                </h1>
-                <p class="text-sm text-[#667085]">
-                    Temukan gerakan peduli lingkungan di sekitarmu.
-                </p>
+        <div class="w-full max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 flex flex-col gap-5 md:gap-6">
+            <!-- Top Navigation / Breadcrumb & Header Group -->
+            <div>
+                <a class="inline-flex items-center gap-2 text-sm font-semibold text-[#076635] hover:text-[#11773D] transition-colors"
+                    href="/landpage/komunitas/">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+                        <path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round"
+                            stroke-width="2.5"></path>
+                    </svg>
+                    Kembali ke Komunitas
+                </a>
             </div>
 
-            <form method="get" class="w-full md:w-80 relative flex items-center">
-                <span
-                    class="material-symbols-outlined absolute left-3.5 text-[#667085] text-lg pointer-events-none">search</span>
-                <input
-                    class="w-full h-10 pl-10 pr-4 rounded-xl bg-[#F4F7F5] text-sm text-[#0B0F1F] placeholder:text-[#667085] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#076635]/30 transition-all"
-                    placeholder="Cari komunitas..." type="search" name="q" value="<?= htmlspecialchars($searchTerm) ?>" aria-label="Cari komunitas" />
-            </form>
-        </div>
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-4 border-b border-[#E8ECEA]">
+                <div class="space-y-1">
+                    <h1 class="text-[28px] md:text-[32px] font-extrabold tracking-tight text-[#0B0F1F]">
+                        Komunitas Hijau
+                    </h1>
+                    <p class="text-sm text-[#667085]">
+                        Temukan gerakan peduli lingkungan di sekitarmu.
+                    </p>
+                </div>
+
+                <form method="get" class="w-full md:w-80 relative flex items-center">
+                    <span
+                        class="material-symbols-outlined absolute left-3.5 text-[#667085] text-lg pointer-events-none">search</span>
+                    <input
+                        class="w-full h-10 pl-10 pr-4 rounded-xl bg-[#F4F7F5] text-sm text-[#0B0F1F] placeholder:text-[#667085] focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#076635]/30 transition-all"
+                        placeholder="Cari komunitas..." type="search" name="q" value="<?= htmlspecialchars($searchTerm) ?>" aria-label="Cari komunitas" />
+                </form>
+            </div>
             <!-- Filter & Search Bar Card (Synchronized with SCREEN_12 design) -->
             <!-- Active Filter Tags (Minimal & informative) -->
             <!-- 2 Rows x 4 Columns Clean Community Directory Grid -->
@@ -334,446 +382,446 @@ $paginationUrl = static function (int $page) use ($searchTerm): string {
                 <?php endif; ?>
             </div>
             <div class="hidden">
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
-                <!-- CARD 1: Green Campus Movement -->
-                <div
-                    class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <!-- Thumbnail Header with Badge -->
-                        <div class="relative w-full h-40 overflow-hidden bg-surface-container">
-                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                data-alt="A clean vibrant photo of enthusiastic Indonesian university students planting native trees around a modern eco-friendly campus library under bright tropical sunshine, wearing emerald green vests with lush tropical foliage and clean architectural lines."
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4vjO3o5glpVDZMwpIlArxxzTXIzN-jkkJcunMQ2G2Tx6xtSYxU7uUZDi315uautzwHaso-SVGhdKdZuEVw5dEw4VYlgFIcuHa5hK5Nh90SCcmq6Fo5QYPWYGPY-jmOZbrM5D6vWhRNdo1xl63vXtwDoIg-i_Jom-Tmeqr3Un135Cr4QHc4p2i7L2z4qtW1HraT9OHGt74q1ZnJyQty2_NLyL7uFuDdpZwFB2Sa-c" />
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+                    <!-- CARD 1: Green Campus Movement -->
+                    <div
+                        class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <!-- Thumbnail Header with Badge -->
+                            <div class="relative w-full h-40 overflow-hidden bg-surface-container">
+                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    data-alt="A clean vibrant photo of enthusiastic Indonesian university students planting native trees around a modern eco-friendly campus library under bright tropical sunshine, wearing emerald green vests with lush tropical foliage and clean architectural lines."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4vjO3o5glpVDZMwpIlArxxzTXIzN-jkkJcunMQ2G2Tx6xtSYxU7uUZDi315uautzwHaso-SVGhdKdZuEVw5dEw4VYlgFIcuHa5hK5Nh90SCcmq6Fo5QYPWYGPY-jmOZbrM5D6vWhRNdo1xl63vXtwDoIg-i_Jom-Tmeqr3Un135Cr4QHc4p2i7L2z4qtW1HraT9OHGt74q1ZnJyQty2_NLyL7uFuDdpZwFB2Sa-c" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
+                                </div>
+                                <!-- Category Pill -->
+                                <span
+                                    class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-label-sm font-label-sm font-bold flex items-center gap-1 shadow-sm">
+                                    <span class="material-symbols-outlined text-xs"
+                                        style="font-variation-settings: 'FILL' 1;">school</span>
+                                    Edukasi
+                                </span>
                             </div>
-                            <!-- Category Pill -->
-                            <span
-                                class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-label-sm font-label-sm font-bold flex items-center gap-1 shadow-sm">
-                                <span class="material-symbols-outlined text-xs"
-                                    style="font-variation-settings: 'FILL' 1;">school</span>
-                                Edukasi
-                            </span>
+                            <!-- Body Content -->
+                            <div class="p-4 space-y-2">
+                                <div class="flex items-center gap-1.5">
+                                    <h2
+                                        class="text-body-md font-headline-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">
+                                        Green Campus UNAIR
+                                    </h2>
+                                    <span class="material-symbols-outlined text-primary text-base flex-shrink-0"
+                                        style="font-variation-settings: 'FILL' 1;" title="Komunitas Terverifikasi">
+                                        verified
+                                    </span>
+                                </div>
+                                <!-- Location -->
+                                <div class="flex items-center gap-1.5 text-on-surface-variant text-body-sm font-body-sm">
+                                    <span class="material-symbols-outlined text-sm text-secondary">location_on</span>
+                                    <span class="truncate">Surabaya, Jawa Timur</span>
+                                </div>
+                                <!-- Metrics Line -->
+                                <div
+                                    class="flex items-center gap-3 pt-2 text-label-md font-label-md text-on-surface-variant">
+                                    <span class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm text-primary">group</span>
+                                        <strong class="text-on-surface">1.240</strong> Anggota
+                                    </span>
+                                    <span class="text-outline-variant">•</span>
+                                    <span class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm text-primary">event_available</span>
+                                        <strong class="text-on-surface">32</strong> Aksi
+                                    </span>
+                                </div>
+                            </div>
                         </div>
-                        <!-- Body Content -->
-                        <div class="p-4 space-y-2">
-                            <div class="flex items-center gap-1.5">
-                                <h2
-                                    class="text-body-md font-headline-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">
-                                    Green Campus UNAIR
-                                </h2>
-                                <span class="material-symbols-outlined text-primary text-base flex-shrink-0"
-                                    style="font-variation-settings: 'FILL' 1;" title="Komunitas Terverifikasi">
-                                    verified
-                                </span>
-                            </div>
-                            <!-- Location -->
-                            <div class="flex items-center gap-1.5 text-on-surface-variant text-body-sm font-body-sm">
-                                <span class="material-symbols-outlined text-sm text-secondary">location_on</span>
-                                <span class="truncate">Surabaya, Jawa Timur</span>
-                            </div>
-                            <!-- Metrics Line -->
-                            <div
-                                class="flex items-center gap-3 pt-2 text-label-md font-label-md text-on-surface-variant">
-                                <span class="flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm text-primary">group</span>
-                                    <strong class="text-on-surface">1.240</strong> Anggota
-                                </span>
-                                <span class="text-outline-variant">•</span>
-                                <span class="flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm text-primary">event_available</span>
-                                    <strong class="text-on-surface">32</strong> Aksi
-                                </span>
-                            </div>
+                        <!-- Action Button -->
+                        <div class="p-4 pt-0">
+                            <button
+                                class="w-full py-2 px-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg font-semibold hover:bg-primary hover:text-on-primary transition-all duration-200 flex items-center justify-center gap-1.5">
+                                <span>Gabung Komunitas</span>
+                                <span class="material-symbols-outlined text-base">arrow_forward</span>
+                            </button>
                         </div>
                     </div>
-                    <!-- Action Button -->
-                    <div class="p-4 pt-0">
-                        <button
-                            class="w-full py-2 px-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg font-semibold hover:bg-primary hover:text-on-primary transition-all duration-200 flex items-center justify-center gap-1.5">
-                            <span>Gabung Komunitas</span>
-                            <span class="material-symbols-outlined text-base">arrow_forward</span>
-                        </button>
+                    <!-- CARD 2: Zero Waste ID -->
+                    <div
+                        class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="relative w-full h-40 overflow-hidden bg-surface-container">
+                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    data-alt="A focused communal composting and bulk refill workshop in a modern minimalist community center in Bandung, showing wooden tables with neat glass jars, organic seeds, and participants learning sustainable living practices, bathed in soft morning light."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuD94yez5P9dO8T62kFc3sj8sAR84V5g3Vw6KFerQxrE77L86cWboUgmURdgZfjBZygvst3D5RbG6xOW2imJ03FhRhwA-H_D2zHYbfwSyu8O7xuujnZtb9BUD1jc61QtQybfQbpiyU2SjuH-3iwZBZo9bzk93yk7BOtXc2jRvuomXfDZ7ZBeMZVkSZH6aAdcqttsnaOzoLNW-qTo0-ZOUsHLO3Tr-t6Wd1aCcxvTEkI" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
+                                </div>
+                                <span
+                                    class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-label-sm font-label-sm font-bold flex items-center gap-1 shadow-sm">
+                                    <span class="material-symbols-outlined text-xs"
+                                        style="font-variation-settings: 'FILL' 1;">delete_sweep</span>
+                                    Daur Ulang
+                                </span>
+                            </div>
+                            <div class="p-4 space-y-2">
+                                <div class="flex items-center gap-1.5">
+                                    <h2
+                                        class="text-body-md font-headline-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">
+                                        Zero Waste Nusantara
+                                    </h2>
+                                    <span class="material-symbols-outlined text-primary text-base flex-shrink-0"
+                                        style="font-variation-settings: 'FILL' 1;" title="Komunitas Terverifikasi">
+                                        verified
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-1.5 text-on-surface-variant text-body-sm font-body-sm">
+                                    <span class="material-symbols-outlined text-sm text-secondary">location_on</span>
+                                    <span class="truncate">Bandung, Jawa Barat</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-3 pt-2 text-label-md font-label-md text-on-surface-variant">
+                                    <span class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm text-primary">group</span>
+                                        <strong class="text-on-surface">6.890</strong> Anggota
+                                    </span>
+                                    <span class="text-outline-variant">•</span>
+                                    <span class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm text-primary">event_available</span>
+                                        <strong class="text-on-surface">158</strong> Aksi
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 pt-0">
+                            <button
+                                class="w-full py-2 px-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg font-semibold hover:bg-primary hover:text-on-primary transition-all duration-200 flex items-center justify-center gap-1.5">
+                                <span>Gabung Komunitas</span>
+                                <span class="material-symbols-outlined text-base">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- CARD 3: Hidup Hijau Jakarta -->
+                    <div
+                        class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="relative w-full h-40 overflow-hidden bg-surface-container">
+                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    data-alt="An energetic urban gardening collective on a lush rooftop garden in central Jakarta with modern skyscrapers in soft focus background, young Indonesian adults tending raised vegetable planter beds with rich dark soil and thriving green mint."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr5w-sqgg0wkm-l000uPdlgozaHdpTkauDuUi-J7XOnA8JZt9tqjCpLJMvuSSo6a3msUl2y4KjjJe8_b8PNtiICF-drD4bqr-htD01cp5r9fvkw4Kl6m5djsVHejYVqiPtlD-1iaZnpz7Woy1FZlj1Tcz5C_dx09eCCHoEUQMy7EiaDyi0Q_gFE1-zCl0bUv8HiZgjn0cbAU-xvdXg8XzJ6rDiOFlfs2o5oyR35eY" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
+                                </div>
+                                <span
+                                    class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-label-sm font-label-sm font-bold flex items-center gap-1 shadow-sm">
+                                    <span class="material-symbols-outlined text-xs"
+                                        style="font-variation-settings: 'FILL' 1;">nature_people</span>
+                                    Lingkungan
+                                </span>
+                            </div>
+                            <div class="p-4 space-y-2">
+                                <div class="flex items-center gap-1.5">
+                                    <h2
+                                        class="text-body-md font-headline-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">
+                                        Hidup Hijau Jakarta
+                                    </h2>
+                                    <span class="material-symbols-outlined text-primary text-base flex-shrink-0"
+                                        style="font-variation-settings: 'FILL' 1;" title="Komunitas Terverifikasi">
+                                        verified
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-1.5 text-on-surface-variant text-body-sm font-body-sm">
+                                    <span class="material-symbols-outlined text-sm text-secondary">location_on</span>
+                                    <span class="truncate">Jakarta, DKI Jakarta</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-3 pt-2 text-label-md font-label-md text-on-surface-variant">
+                                    <span class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm text-primary">group</span>
+                                        <strong class="text-on-surface">12.450</strong> Anggota
+                                    </span>
+                                    <span class="text-outline-variant">•</span>
+                                    <span class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm text-primary">event_available</span>
+                                        <strong class="text-on-surface">320</strong> Aksi
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 pt-0">
+                            <button
+                                class="w-full py-2 px-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg font-semibold hover:bg-primary hover:text-on-primary transition-all duration-200 flex items-center justify-center gap-1.5">
+                                <span>Gabung Komunitas</span>
+                                <span class="material-symbols-outlined text-base">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- CARD 4: Go Green Jogja Cyclists -->
+                    <div
+                        class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="relative w-full h-40 overflow-hidden bg-surface-container">
+                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    data-alt="A morning bike commute community gathered on an avenue lined with tropical banyan trees in Yogyakarta, smiling cyclists with helmets holding eco-canvases and metal water bottles in warm golden daylight."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHDURWvWFMwWnF4SHZ5UJ1K5EqnpEmACFNh1TwF1UjDVNTAkNB6Ce3lPdSxEfKv4U4yc0z56elwHqNGG2g2FVjptJbuHHyG0Uq9P7KQq9ETMR_KoH6bhl2kaQm61JJfYYjvg6t2Je-5xbvIZS3t7LiWlu_g3xTC5FpN8342A3HllmdHJMCSfujvQpYQbMAEJf06c7RBgRsCIg983GMqcNwTy6c_8VviB8Q4nW7bZU" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
+                                </div>
+                                <span
+                                    class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-label-sm font-label-sm font-bold flex items-center gap-1 shadow-sm">
+                                    <span class="material-symbols-outlined text-xs"
+                                        style="font-variation-settings: 'FILL' 1;">directions_bike</span>
+                                    Gaya Hidup
+                                </span>
+                            </div>
+                            <div class="p-4 space-y-2">
+                                <div class="flex items-center gap-1.5">
+                                    <h2
+                                        class="text-body-md font-headline-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">
+                                        Bike for Earth Jogja
+                                    </h2>
+                                    <span class="material-symbols-outlined text-primary text-base flex-shrink-0"
+                                        style="font-variation-settings: 'FILL' 1;" title="Komunitas Terverifikasi">
+                                        verified
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-1.5 text-on-surface-variant text-body-sm font-body-sm">
+                                    <span class="material-symbols-outlined text-sm text-secondary">location_on</span>
+                                    <span class="truncate">Yogyakarta, DIY</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-3 pt-2 text-label-md font-label-md text-on-surface-variant">
+                                    <span class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm text-primary">group</span>
+                                        <strong class="text-on-surface">5.120</strong> Anggota
+                                    </span>
+                                    <span class="text-outline-variant">•</span>
+                                    <span class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm text-primary">event_available</span>
+                                        <strong class="text-on-surface">97</strong> Aksi
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 pt-0">
+                            <button
+                                class="w-full py-2 px-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg font-semibold hover:bg-primary hover:text-on-primary transition-all duration-200 flex items-center justify-center gap-1.5">
+                                <span>Gabung Komunitas</span>
+                                <span class="material-symbols-outlined text-base">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- CARD 5: Tanam Pohon Sentul -->
+                    <div
+                        class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="relative w-full h-40 overflow-hidden bg-surface-container">
+                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    data-alt="A hillside reforestation drive in Sentul Bogor, volunteers in gardening boots planting native tree saplings across gentle misty slopes, soft green moss, rich volcanic earth, and morning overcast lighting."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG34jfzKNdOxEUA2Kr3reSXY3tIZtsGNVwAkRot_wutsbFsve5Otgdjn6K9IIa2blBjlKMYMUzIx1VLSXSFo9ZtYh3x0mkpUL9-Foi4C_IxCqNooXnhBPx7jG-AT4bNklsl9ovLu-AQeoDbo44DmRgDTX249tBNnK84MPFsoiLNOGYUHrwSsz92D1DBohZnNZ5uvKNrSBV6wAoznXgsSBoljNpx__mWdhQQCBDBNA" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
+                                </div>
+                                <span
+                                    class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-label-sm font-label-sm font-bold flex items-center gap-1 shadow-sm">
+                                    <span class="material-symbols-outlined text-xs"
+                                        style="font-variation-settings: 'FILL' 1;">forest</span>
+                                    Konservasi
+                                </span>
+                            </div>
+                            <div class="p-4 space-y-2">
+                                <div class="flex items-center gap-1.5">
+                                    <h2
+                                        class="text-body-md font-headline-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">
+                                        Sahabat Pohon Sentul
+                                    </h2>
+                                    <span class="material-symbols-outlined text-primary text-base flex-shrink-0"
+                                        style="font-variation-settings: 'FILL' 1;" title="Komunitas Terverifikasi">
+                                        verified
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-1.5 text-on-surface-variant text-body-sm font-body-sm">
+                                    <span class="material-symbols-outlined text-sm text-secondary">location_on</span>
+                                    <span class="truncate">Bogor, Jawa Barat</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-3 pt-2 text-label-md font-label-md text-on-surface-variant">
+                                    <span class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm text-primary">group</span>
+                                        <strong class="text-on-surface">4.560</strong> Anggota
+                                    </span>
+                                    <span class="text-outline-variant">•</span>
+                                    <span class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm text-primary">event_available</span>
+                                        <strong class="text-on-surface">102</strong> Aksi
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 pt-0">
+                            <button
+                                class="w-full py-2 px-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg font-semibold hover:bg-primary hover:text-on-primary transition-all duration-200 flex items-center justify-center gap-1.5">
+                                <span>Gabung Komunitas</span>
+                                <span class="material-symbols-outlined text-base">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- CARD 6: Ocean Warriors Bali -->
+                    <div
+                        class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="relative w-full h-40 overflow-hidden bg-surface-container">
+                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    data-alt="A clean beach cleanup squad at sunrise on a Balinese coastline, local youth and international eco volunteers gathering ocean plastic in woven burlap sacks along shimmering wet sand and calm turquoise waves."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6ixyoJqs-G4iTTlBTGBII0LNGTBYfJ46fTu_MoYmC_tPFXxTn8p9cKGjzquTLfeu8yFUSLG9OhJ5kdXVL1NzLBDq7f-2k9mfHTti9iamWKKcHoozL_ymMvUdQb2-0p2xohvLsqqtR5Xr4S4X61IAiuBzpjYVoSupUPJv2YqkCyyflC-w4kDgCt8xuUzOKloYKwaFOiDzMksspTTeX4DYw4SfvYDHWgKImal7SfOs" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
+                                </div>
+                                <span
+                                    class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-label-sm font-label-sm font-bold flex items-center gap-1 shadow-sm">
+                                    <span class="material-symbols-outlined text-xs"
+                                        style="font-variation-settings: 'FILL' 1;">tsunami</span>
+                                    Konservasi
+                                </span>
+                            </div>
+                            <div class="p-4 space-y-2">
+                                <div class="flex items-center gap-1.5">
+                                    <h2
+                                        class="text-body-md font-headline-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">
+                                        Ocean Warriors Bali
+                                    </h2>
+                                    <span class="material-symbols-outlined text-primary text-base flex-shrink-0"
+                                        style="font-variation-settings: 'FILL' 1;" title="Komunitas Terverifikasi">
+                                        verified
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-1.5 text-on-surface-variant text-body-sm font-body-sm">
+                                    <span class="material-symbols-outlined text-sm text-secondary">location_on</span>
+                                    <span class="truncate">Denpasar, Bali</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-3 pt-2 text-label-md font-label-md text-on-surface-variant">
+                                    <span class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm text-primary">group</span>
+                                        <strong class="text-on-surface">3.410</strong> Anggota
+                                    </span>
+                                    <span class="text-outline-variant">•</span>
+                                    <span class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm text-primary">event_available</span>
+                                        <strong class="text-on-surface">88</strong> Aksi
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 pt-0">
+                            <button
+                                class="w-full py-2 px-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg font-semibold hover:bg-primary hover:text-on-primary transition-all duration-200 flex items-center justify-center gap-1.5">
+                                <span>Gabung Komunitas</span>
+                                <span class="material-symbols-outlined text-base">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- CARD 7: Energy Saving Youth -->
+                    <div
+                        class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="relative w-full h-40 overflow-hidden bg-surface-container">
+                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    data-alt="Young technology enthusiasts in an eco-innovation workshop analyzing miniature solar panels and renewable wind turbine models with bright natural window light in an Indonesian smart green incubator."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK4DI-82JFxwiSQSJMucqJGz3E385rcaiyLtgu7SPwHgUQ1d-TvKmb6vzkef8ihppGI8DHclzeEMBE3EnpdqUX86wDGlHI2trIclHmniI7uvQwBs2gy-ipk4ggIShZgDtgwYUQtQ2_jUjTpdrIqCTx_TNYUvPSTIzH8J4DsWkqvlZHJPW6Cc2J-mTISpbxhPr4vBFGS3CFCbWIkIZKDZOCliiaCYcRB-JF6GleNmE" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
+                                </div>
+                                <span
+                                    class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-label-sm font-label-sm font-bold flex items-center gap-1 shadow-sm">
+                                    <span class="material-symbols-outlined text-xs"
+                                        style="font-variation-settings: 'FILL' 1;">bolt</span>
+                                    Energi Bersih
+                                </span>
+                            </div>
+                            <div class="p-4 space-y-2">
+                                <div class="flex items-center gap-1.5">
+                                    <h2
+                                        class="text-body-md font-headline-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">
+                                        Energi Masa Depan
+                                    </h2>
+                                    <span class="material-symbols-outlined text-primary text-base flex-shrink-0"
+                                        style="font-variation-settings: 'FILL' 1;" title="Komunitas Terverifikasi">
+                                        verified
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-1.5 text-on-surface-variant text-body-sm font-body-sm">
+                                    <span class="material-symbols-outlined text-sm text-secondary">location_on</span>
+                                    <span class="truncate">Semarang, Jawa Tengah</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-3 pt-2 text-label-md font-label-md text-on-surface-variant">
+                                    <span class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm text-primary">group</span>
+                                        <strong class="text-on-surface">2.250</strong> Anggota
+                                    </span>
+                                    <span class="text-outline-variant">•</span>
+                                    <span class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm text-primary">event_available</span>
+                                        <strong class="text-on-surface">45</strong> Aksi
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 pt-0">
+                            <button
+                                class="w-full py-2 px-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg font-semibold hover:bg-primary hover:text-on-primary transition-all duration-200 flex items-center justify-center gap-1.5">
+                                <span>Gabung Komunitas</span>
+                                <span class="material-symbols-outlined text-base">arrow_forward</span>
+                            </button>
+                        </div>
+                    </div>
+                    <!-- CARD 8: Kebun Kota Komunal -->
+                    <div
+                        class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <div class="relative w-full h-40 overflow-hidden bg-surface-container">
+                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    data-alt="A sunny neighborhood communal permaculture garden in Surabaya, featuring a neat row of hydroponic lettuces and community members picking fresh leafy vegetables into bamboo baskets."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuC615rQCc57J0LS7zXgt56w7Qkj7w1onFLm_jy-XqlXFaHZ6Ymmm3YnNQISI0vLUbA-Rq-viDSknhu0ds5XeQio98V4g1aeFuWf7yzxMj8Z20_rdnwaD8Gxg1e4IJJWhKQVSuSKu-cpFdC4MUHkej40trkGrXappcRRh-ktSckK_u4IUl_ijd4ZRRojhU8TBFL4JIoo5ti_n7nK9NLTZdlrgbhRkT2ZwIr78aNmxxU" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
+                                </div>
+                                <span
+                                    class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-label-sm font-label-sm font-bold flex items-center gap-1 shadow-sm">
+                                    <span class="material-symbols-outlined text-xs"
+                                        style="font-variation-settings: 'FILL' 1;">potted_plant</span>
+                                    Gaya Hidup
+                                </span>
+                            </div>
+                            <div class="p-4 space-y-2">
+                                <div class="flex items-center gap-1.5">
+                                    <h2
+                                        class="text-body-md font-headline-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">
+                                        Kebun Kota Komunal
+                                    </h2>
+                                    <span class="material-symbols-outlined text-primary text-base flex-shrink-0"
+                                        style="font-variation-settings: 'FILL' 1;" title="Komunitas Terverifikasi">
+                                        verified
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-1.5 text-on-surface-variant text-body-sm font-body-sm">
+                                    <span class="material-symbols-outlined text-sm text-secondary">location_on</span>
+                                    <span class="truncate">Surabaya, Jawa Timur</span>
+                                </div>
+                                <div
+                                    class="flex items-center gap-3 pt-2 text-label-md font-label-md text-on-surface-variant">
+                                    <span class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm text-primary">group</span>
+                                        <strong class="text-on-surface">1.820</strong> Anggota
+                                    </span>
+                                    <span class="text-outline-variant">•</span>
+                                    <span class="flex items-center gap-1">
+                                        <span class="material-symbols-outlined text-sm text-primary">event_available</span>
+                                        <strong class="text-on-surface">64</strong> Aksi
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-4 pt-0">
+                            <button
+                                class="w-full py-2 px-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg font-semibold hover:bg-primary hover:text-on-primary transition-all duration-200 flex items-center justify-center gap-1.5">
+                                <span>Gabung Komunitas</span>
+                                <span class="material-symbols-outlined text-base">arrow_forward</span>
+                            </button>
+                        </div>
                     </div>
                 </div>
-                <!-- CARD 2: Zero Waste ID -->
-                <div
-                    class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="relative w-full h-40 overflow-hidden bg-surface-container">
-                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                data-alt="A focused communal composting and bulk refill workshop in a modern minimalist community center in Bandung, showing wooden tables with neat glass jars, organic seeds, and participants learning sustainable living practices, bathed in soft morning light."
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD94yez5P9dO8T62kFc3sj8sAR84V5g3Vw6KFerQxrE77L86cWboUgmURdgZfjBZygvst3D5RbG6xOW2imJ03FhRhwA-H_D2zHYbfwSyu8O7xuujnZtb9BUD1jc61QtQybfQbpiyU2SjuH-3iwZBZo9bzk93yk7BOtXc2jRvuomXfDZ7ZBeMZVkSZH6aAdcqttsnaOzoLNW-qTo0-ZOUsHLO3Tr-t6Wd1aCcxvTEkI" />
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
-                            </div>
-                            <span
-                                class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-label-sm font-label-sm font-bold flex items-center gap-1 shadow-sm">
-                                <span class="material-symbols-outlined text-xs"
-                                    style="font-variation-settings: 'FILL' 1;">delete_sweep</span>
-                                Daur Ulang
-                            </span>
-                        </div>
-                        <div class="p-4 space-y-2">
-                            <div class="flex items-center gap-1.5">
-                                <h2
-                                    class="text-body-md font-headline-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">
-                                    Zero Waste Nusantara
-                                </h2>
-                                <span class="material-symbols-outlined text-primary text-base flex-shrink-0"
-                                    style="font-variation-settings: 'FILL' 1;" title="Komunitas Terverifikasi">
-                                    verified
-                                </span>
-                            </div>
-                            <div class="flex items-center gap-1.5 text-on-surface-variant text-body-sm font-body-sm">
-                                <span class="material-symbols-outlined text-sm text-secondary">location_on</span>
-                                <span class="truncate">Bandung, Jawa Barat</span>
-                            </div>
-                            <div
-                                class="flex items-center gap-3 pt-2 text-label-md font-label-md text-on-surface-variant">
-                                <span class="flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm text-primary">group</span>
-                                    <strong class="text-on-surface">6.890</strong> Anggota
-                                </span>
-                                <span class="text-outline-variant">•</span>
-                                <span class="flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm text-primary">event_available</span>
-                                    <strong class="text-on-surface">158</strong> Aksi
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-4 pt-0">
-                        <button
-                            class="w-full py-2 px-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg font-semibold hover:bg-primary hover:text-on-primary transition-all duration-200 flex items-center justify-center gap-1.5">
-                            <span>Gabung Komunitas</span>
-                            <span class="material-symbols-outlined text-base">arrow_forward</span>
-                        </button>
-                    </div>
-                </div>
-                <!-- CARD 3: Hidup Hijau Jakarta -->
-                <div
-                    class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="relative w-full h-40 overflow-hidden bg-surface-container">
-                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                data-alt="An energetic urban gardening collective on a lush rooftop garden in central Jakarta with modern skyscrapers in soft focus background, young Indonesian adults tending raised vegetable planter beds with rich dark soil and thriving green mint."
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr5w-sqgg0wkm-l000uPdlgozaHdpTkauDuUi-J7XOnA8JZt9tqjCpLJMvuSSo6a3msUl2y4KjjJe8_b8PNtiICF-drD4bqr-htD01cp5r9fvkw4Kl6m5djsVHejYVqiPtlD-1iaZnpz7Woy1FZlj1Tcz5C_dx09eCCHoEUQMy7EiaDyi0Q_gFE1-zCl0bUv8HiZgjn0cbAU-xvdXg8XzJ6rDiOFlfs2o5oyR35eY" />
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
-                            </div>
-                            <span
-                                class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-label-sm font-label-sm font-bold flex items-center gap-1 shadow-sm">
-                                <span class="material-symbols-outlined text-xs"
-                                    style="font-variation-settings: 'FILL' 1;">nature_people</span>
-                                Lingkungan
-                            </span>
-                        </div>
-                        <div class="p-4 space-y-2">
-                            <div class="flex items-center gap-1.5">
-                                <h2
-                                    class="text-body-md font-headline-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">
-                                    Hidup Hijau Jakarta
-                                </h2>
-                                <span class="material-symbols-outlined text-primary text-base flex-shrink-0"
-                                    style="font-variation-settings: 'FILL' 1;" title="Komunitas Terverifikasi">
-                                    verified
-                                </span>
-                            </div>
-                            <div class="flex items-center gap-1.5 text-on-surface-variant text-body-sm font-body-sm">
-                                <span class="material-symbols-outlined text-sm text-secondary">location_on</span>
-                                <span class="truncate">Jakarta, DKI Jakarta</span>
-                            </div>
-                            <div
-                                class="flex items-center gap-3 pt-2 text-label-md font-label-md text-on-surface-variant">
-                                <span class="flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm text-primary">group</span>
-                                    <strong class="text-on-surface">12.450</strong> Anggota
-                                </span>
-                                <span class="text-outline-variant">•</span>
-                                <span class="flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm text-primary">event_available</span>
-                                    <strong class="text-on-surface">320</strong> Aksi
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-4 pt-0">
-                        <button
-                            class="w-full py-2 px-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg font-semibold hover:bg-primary hover:text-on-primary transition-all duration-200 flex items-center justify-center gap-1.5">
-                            <span>Gabung Komunitas</span>
-                            <span class="material-symbols-outlined text-base">arrow_forward</span>
-                        </button>
-                    </div>
-                </div>
-                <!-- CARD 4: Go Green Jogja Cyclists -->
-                <div
-                    class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="relative w-full h-40 overflow-hidden bg-surface-container">
-                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                data-alt="A morning bike commute community gathered on an avenue lined with tropical banyan trees in Yogyakarta, smiling cyclists with helmets holding eco-canvases and metal water bottles in warm golden daylight."
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHDURWvWFMwWnF4SHZ5UJ1K5EqnpEmACFNh1TwF1UjDVNTAkNB6Ce3lPdSxEfKv4U4yc0z56elwHqNGG2g2FVjptJbuHHyG0Uq9P7KQq9ETMR_KoH6bhl2kaQm61JJfYYjvg6t2Je-5xbvIZS3t7LiWlu_g3xTC5FpN8342A3HllmdHJMCSfujvQpYQbMAEJf06c7RBgRsCIg983GMqcNwTy6c_8VviB8Q4nW7bZU" />
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
-                            </div>
-                            <span
-                                class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-label-sm font-label-sm font-bold flex items-center gap-1 shadow-sm">
-                                <span class="material-symbols-outlined text-xs"
-                                    style="font-variation-settings: 'FILL' 1;">directions_bike</span>
-                                Gaya Hidup
-                            </span>
-                        </div>
-                        <div class="p-4 space-y-2">
-                            <div class="flex items-center gap-1.5">
-                                <h2
-                                    class="text-body-md font-headline-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">
-                                    Bike for Earth Jogja
-                                </h2>
-                                <span class="material-symbols-outlined text-primary text-base flex-shrink-0"
-                                    style="font-variation-settings: 'FILL' 1;" title="Komunitas Terverifikasi">
-                                    verified
-                                </span>
-                            </div>
-                            <div class="flex items-center gap-1.5 text-on-surface-variant text-body-sm font-body-sm">
-                                <span class="material-symbols-outlined text-sm text-secondary">location_on</span>
-                                <span class="truncate">Yogyakarta, DIY</span>
-                            </div>
-                            <div
-                                class="flex items-center gap-3 pt-2 text-label-md font-label-md text-on-surface-variant">
-                                <span class="flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm text-primary">group</span>
-                                    <strong class="text-on-surface">5.120</strong> Anggota
-                                </span>
-                                <span class="text-outline-variant">•</span>
-                                <span class="flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm text-primary">event_available</span>
-                                    <strong class="text-on-surface">97</strong> Aksi
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-4 pt-0">
-                        <button
-                            class="w-full py-2 px-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg font-semibold hover:bg-primary hover:text-on-primary transition-all duration-200 flex items-center justify-center gap-1.5">
-                            <span>Gabung Komunitas</span>
-                            <span class="material-symbols-outlined text-base">arrow_forward</span>
-                        </button>
-                    </div>
-                </div>
-                <!-- CARD 5: Tanam Pohon Sentul -->
-                <div
-                    class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="relative w-full h-40 overflow-hidden bg-surface-container">
-                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                data-alt="A hillside reforestation drive in Sentul Bogor, volunteers in gardening boots planting native tree saplings across gentle misty slopes, soft green moss, rich volcanic earth, and morning overcast lighting."
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG34jfzKNdOxEUA2Kr3reSXY3tIZtsGNVwAkRot_wutsbFsve5Otgdjn6K9IIa2blBjlKMYMUzIx1VLSXSFo9ZtYh3x0mkpUL9-Foi4C_IxCqNooXnhBPx7jG-AT4bNklsl9ovLu-AQeoDbo44DmRgDTX249tBNnK84MPFsoiLNOGYUHrwSsz92D1DBohZnNZ5uvKNrSBV6wAoznXgsSBoljNpx__mWdhQQCBDBNA" />
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
-                            </div>
-                            <span
-                                class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-label-sm font-label-sm font-bold flex items-center gap-1 shadow-sm">
-                                <span class="material-symbols-outlined text-xs"
-                                    style="font-variation-settings: 'FILL' 1;">forest</span>
-                                Konservasi
-                            </span>
-                        </div>
-                        <div class="p-4 space-y-2">
-                            <div class="flex items-center gap-1.5">
-                                <h2
-                                    class="text-body-md font-headline-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">
-                                    Sahabat Pohon Sentul
-                                </h2>
-                                <span class="material-symbols-outlined text-primary text-base flex-shrink-0"
-                                    style="font-variation-settings: 'FILL' 1;" title="Komunitas Terverifikasi">
-                                    verified
-                                </span>
-                            </div>
-                            <div class="flex items-center gap-1.5 text-on-surface-variant text-body-sm font-body-sm">
-                                <span class="material-symbols-outlined text-sm text-secondary">location_on</span>
-                                <span class="truncate">Bogor, Jawa Barat</span>
-                            </div>
-                            <div
-                                class="flex items-center gap-3 pt-2 text-label-md font-label-md text-on-surface-variant">
-                                <span class="flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm text-primary">group</span>
-                                    <strong class="text-on-surface">4.560</strong> Anggota
-                                </span>
-                                <span class="text-outline-variant">•</span>
-                                <span class="flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm text-primary">event_available</span>
-                                    <strong class="text-on-surface">102</strong> Aksi
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-4 pt-0">
-                        <button
-                            class="w-full py-2 px-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg font-semibold hover:bg-primary hover:text-on-primary transition-all duration-200 flex items-center justify-center gap-1.5">
-                            <span>Gabung Komunitas</span>
-                            <span class="material-symbols-outlined text-base">arrow_forward</span>
-                        </button>
-                    </div>
-                </div>
-                <!-- CARD 6: Ocean Warriors Bali -->
-                <div
-                    class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="relative w-full h-40 overflow-hidden bg-surface-container">
-                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                data-alt="A clean beach cleanup squad at sunrise on a Balinese coastline, local youth and international eco volunteers gathering ocean plastic in woven burlap sacks along shimmering wet sand and calm turquoise waves."
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6ixyoJqs-G4iTTlBTGBII0LNGTBYfJ46fTu_MoYmC_tPFXxTn8p9cKGjzquTLfeu8yFUSLG9OhJ5kdXVL1NzLBDq7f-2k9mfHTti9iamWKKcHoozL_ymMvUdQb2-0p2xohvLsqqtR5Xr4S4X61IAiuBzpjYVoSupUPJv2YqkCyyflC-w4kDgCt8xuUzOKloYKwaFOiDzMksspTTeX4DYw4SfvYDHWgKImal7SfOs" />
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
-                            </div>
-                            <span
-                                class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-label-sm font-label-sm font-bold flex items-center gap-1 shadow-sm">
-                                <span class="material-symbols-outlined text-xs"
-                                    style="font-variation-settings: 'FILL' 1;">tsunami</span>
-                                Konservasi
-                            </span>
-                        </div>
-                        <div class="p-4 space-y-2">
-                            <div class="flex items-center gap-1.5">
-                                <h2
-                                    class="text-body-md font-headline-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">
-                                    Ocean Warriors Bali
-                                </h2>
-                                <span class="material-symbols-outlined text-primary text-base flex-shrink-0"
-                                    style="font-variation-settings: 'FILL' 1;" title="Komunitas Terverifikasi">
-                                    verified
-                                </span>
-                            </div>
-                            <div class="flex items-center gap-1.5 text-on-surface-variant text-body-sm font-body-sm">
-                                <span class="material-symbols-outlined text-sm text-secondary">location_on</span>
-                                <span class="truncate">Denpasar, Bali</span>
-                            </div>
-                            <div
-                                class="flex items-center gap-3 pt-2 text-label-md font-label-md text-on-surface-variant">
-                                <span class="flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm text-primary">group</span>
-                                    <strong class="text-on-surface">3.410</strong> Anggota
-                                </span>
-                                <span class="text-outline-variant">•</span>
-                                <span class="flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm text-primary">event_available</span>
-                                    <strong class="text-on-surface">88</strong> Aksi
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-4 pt-0">
-                        <button
-                            class="w-full py-2 px-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg font-semibold hover:bg-primary hover:text-on-primary transition-all duration-200 flex items-center justify-center gap-1.5">
-                            <span>Gabung Komunitas</span>
-                            <span class="material-symbols-outlined text-base">arrow_forward</span>
-                        </button>
-                    </div>
-                </div>
-                <!-- CARD 7: Energy Saving Youth -->
-                <div
-                    class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="relative w-full h-40 overflow-hidden bg-surface-container">
-                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                data-alt="Young technology enthusiasts in an eco-innovation workshop analyzing miniature solar panels and renewable wind turbine models with bright natural window light in an Indonesian smart green incubator."
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK4DI-82JFxwiSQSJMucqJGz3E385rcaiyLtgu7SPwHgUQ1d-TvKmb6vzkef8ihppGI8DHclzeEMBE3EnpdqUX86wDGlHI2trIclHmniI7uvQwBs2gy-ipk4ggIShZgDtgwYUQtQ2_jUjTpdrIqCTx_TNYUvPSTIzH8J4DsWkqvlZHJPW6Cc2J-mTISpbxhPr4vBFGS3CFCbWIkIZKDZOCliiaCYcRB-JF6GleNmE" />
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
-                            </div>
-                            <span
-                                class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-label-sm font-label-sm font-bold flex items-center gap-1 shadow-sm">
-                                <span class="material-symbols-outlined text-xs"
-                                    style="font-variation-settings: 'FILL' 1;">bolt</span>
-                                Energi Bersih
-                            </span>
-                        </div>
-                        <div class="p-4 space-y-2">
-                            <div class="flex items-center gap-1.5">
-                                <h2
-                                    class="text-body-md font-headline-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">
-                                    Energi Masa Depan
-                                </h2>
-                                <span class="material-symbols-outlined text-primary text-base flex-shrink-0"
-                                    style="font-variation-settings: 'FILL' 1;" title="Komunitas Terverifikasi">
-                                    verified
-                                </span>
-                            </div>
-                            <div class="flex items-center gap-1.5 text-on-surface-variant text-body-sm font-body-sm">
-                                <span class="material-symbols-outlined text-sm text-secondary">location_on</span>
-                                <span class="truncate">Semarang, Jawa Tengah</span>
-                            </div>
-                            <div
-                                class="flex items-center gap-3 pt-2 text-label-md font-label-md text-on-surface-variant">
-                                <span class="flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm text-primary">group</span>
-                                    <strong class="text-on-surface">2.250</strong> Anggota
-                                </span>
-                                <span class="text-outline-variant">•</span>
-                                <span class="flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm text-primary">event_available</span>
-                                    <strong class="text-on-surface">45</strong> Aksi
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-4 pt-0">
-                        <button
-                            class="w-full py-2 px-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg font-semibold hover:bg-primary hover:text-on-primary transition-all duration-200 flex items-center justify-center gap-1.5">
-                            <span>Gabung Komunitas</span>
-                            <span class="material-symbols-outlined text-base">arrow_forward</span>
-                        </button>
-                    </div>
-                </div>
-                <!-- CARD 8: Kebun Kota Komunal -->
-                <div
-                    class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
-                    <div>
-                        <div class="relative w-full h-40 overflow-hidden bg-surface-container">
-                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                data-alt="A sunny neighborhood communal permaculture garden in Surabaya, featuring a neat row of hydroponic lettuces and community members picking fresh leafy vegetables into bamboo baskets."
-                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC615rQCc57J0LS7zXgt56w7Qkj7w1onFLm_jy-XqlXFaHZ6Ymmm3YnNQISI0vLUbA-Rq-viDSknhu0ds5XeQio98V4g1aeFuWf7yzxMj8Z20_rdnwaD8Gxg1e4IJJWhKQVSuSKu-cpFdC4MUHkej40trkGrXappcRRh-ktSckK_u4IUl_ijd4ZRRojhU8TBFL4JIoo5ti_n7nK9NLTZdlrgbhRkT2ZwIr78aNmxxU" />
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
-                            </div>
-                            <span
-                                class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-label-sm font-label-sm font-bold flex items-center gap-1 shadow-sm">
-                                <span class="material-symbols-outlined text-xs"
-                                    style="font-variation-settings: 'FILL' 1;">potted_plant</span>
-                                Gaya Hidup
-                            </span>
-                        </div>
-                        <div class="p-4 space-y-2">
-                            <div class="flex items-center gap-1.5">
-                                <h2
-                                    class="text-body-md font-headline-sm font-bold text-on-surface truncate group-hover:text-primary transition-colors">
-                                    Kebun Kota Komunal
-                                </h2>
-                                <span class="material-symbols-outlined text-primary text-base flex-shrink-0"
-                                    style="font-variation-settings: 'FILL' 1;" title="Komunitas Terverifikasi">
-                                    verified
-                                </span>
-                            </div>
-                            <div class="flex items-center gap-1.5 text-on-surface-variant text-body-sm font-body-sm">
-                                <span class="material-symbols-outlined text-sm text-secondary">location_on</span>
-                                <span class="truncate">Surabaya, Jawa Timur</span>
-                            </div>
-                            <div
-                                class="flex items-center gap-3 pt-2 text-label-md font-label-md text-on-surface-variant">
-                                <span class="flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm text-primary">group</span>
-                                    <strong class="text-on-surface">1.820</strong> Anggota
-                                </span>
-                                <span class="text-outline-variant">•</span>
-                                <span class="flex items-center gap-1">
-                                    <span class="material-symbols-outlined text-sm text-primary">event_available</span>
-                                    <strong class="text-on-surface">64</strong> Aksi
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="p-4 pt-0">
-                        <button
-                            class="w-full py-2 px-3 rounded-xl bg-surface-container text-primary font-label-lg text-label-lg font-semibold hover:bg-primary hover:text-on-primary transition-all duration-200 flex items-center justify-center gap-1.5">
-                            <span>Gabung Komunitas</span>
-                            <span class="material-symbols-outlined text-base">arrow_forward</span>
-                        </button>
-                    </div>
-                </div>
-            </div>
             </div>
             <?php if ($totalPages > 1): ?>
                 <?php
@@ -806,34 +854,34 @@ $paginationUrl = static function (int $page) use ($searchTerm): string {
             <?php endif; ?>
             <!-- Minimalist Pagination Controls -->
             <div class="hidden">
-            <div class="flex items-center justify-center gap-1.5 pt-4">
-                <button
-                    class="w-10 h-10 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container flex items-center justify-center transition-colors shadow-sm disabled:opacity-40"
-                    disabled="">
-                    <span class="material-symbols-outlined text-lg">chevron_left</span>
-                </button>
-                <button
-                    class="w-10 h-10 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center shadow-sm">
-                    1
-                </button>
-                <button
-                    class="w-10 h-10 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-lg text-label-lg font-medium flex items-center justify-center transition-colors shadow-sm">
-                    2
-                </button>
-                <button
-                    class="w-10 h-10 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-lg text-label-lg font-medium flex items-center justify-center transition-colors shadow-sm">
-                    3
-                </button>
-                <span class="px-2 text-outline-variant font-medium">...</span>
-                <button
-                    class="w-10 h-10 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-lg text-label-lg font-medium flex items-center justify-center transition-colors shadow-sm">
-                    12
-                </button>
-                <button
-                    class="w-10 h-10 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container flex items-center justify-center transition-colors shadow-sm">
-                    <span class="material-symbols-outlined text-lg">chevron_right</span>
-                </button>
-            </div>
+                <div class="flex items-center justify-center gap-1.5 pt-4">
+                    <button
+                        class="w-10 h-10 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container flex items-center justify-center transition-colors shadow-sm disabled:opacity-40"
+                        disabled="">
+                        <span class="material-symbols-outlined text-lg">chevron_left</span>
+                    </button>
+                    <button
+                        class="w-10 h-10 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg font-bold flex items-center justify-center shadow-sm">
+                        1
+                    </button>
+                    <button
+                        class="w-10 h-10 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-lg text-label-lg font-medium flex items-center justify-center transition-colors shadow-sm">
+                        2
+                    </button>
+                    <button
+                        class="w-10 h-10 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-lg text-label-lg font-medium flex items-center justify-center transition-colors shadow-sm">
+                        3
+                    </button>
+                    <span class="px-2 text-outline-variant font-medium">...</span>
+                    <button
+                        class="w-10 h-10 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-lg text-label-lg font-medium flex items-center justify-center transition-colors shadow-sm">
+                        12
+                    </button>
+                    <button
+                        class="w-10 h-10 rounded-xl bg-surface-container-lowest text-on-surface hover:bg-surface-container flex items-center justify-center transition-colors shadow-sm">
+                        <span class="material-symbols-outlined text-lg">chevron_right</span>
+                    </button>
+                </div>
             </div>
             <!-- Compact Bottom CTA Banner (Matching SCREEN_12 Dark Forest Green Layout) -->
             <div
@@ -875,7 +923,7 @@ $paginationUrl = static function (int $page) use ($searchTerm): string {
     </main>
     <!-- ==================== SHARED COMPONENT: Footer ==================== -->
     <?php
-    include '../../includes/footer.php';
+    include '../../includes/Footer.php';
     ?>
 
 </body>

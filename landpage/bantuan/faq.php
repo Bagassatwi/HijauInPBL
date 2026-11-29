@@ -1,9 +1,9 @@
-<?php 
+<?php
 require_once dirname(__DIR__, 2) . '/utils/landing_page.php';
 
 // Panggil header dan navbar (naik satu level ke folder includes)
-include '../includes/header.php'; 
-include '../includes/navbar.php'; 
+include '../includes/header.php';
+include '../includes/navbar.php';
 
 // Data FAQ (Bisa juga nanti diambil dari database MySQL)
 $faqData = [
@@ -26,7 +26,7 @@ $faqData = [
                     <li>Isi nama lengkap, alamat email aktif, serta buat kata sandi akunmu. Kamu juga bisa langsung mendaftar secara praktis menggunakan akun Google atau Apple.</li>
                     <li>Tekan "Daftar Sekarang" dan verifikasi emailmu untuk memulai mencatat aksi hijau!</li>
                 </ol>'
-                        
+
             ],
             [
                 "q" => "Bagaimana jika lupa kata sandi atau email terdaftar?",
@@ -36,7 +36,7 @@ $faqData = [
                     Kami akan mengirimkan tautan untuk mengatur ulang sandi kamu.</li>
                     <li>Lupa Email: Kamu bisa mencoba masuk menggunakan nomor telepon yang terhubung, atau hubungi tim bantuan kami melalui menu Bantuan / Kontak.</li>
                 </ol>'
-                        
+
             ],
         ]
     ],
@@ -109,12 +109,13 @@ $faqData = [
                 "q" => "Di mana bibit pohon saya ditanam dan bagaimana memantaunya?",
                 "a" => 'Bibit pohon kamu akan ditanam di area konservasi mitra di berbagai wilayah Indonesia (seperti area pegunungan, kawasan pesisir mangrove, atau lahan kritis). 
                         Kamu dapat memantau lokasinya secara transparan melalui fitur Impact Map & Laporan Dampak, yang melampirkan titik koordinat lokasi, status pertumbuhan pohon, serta sertifikat kontribusi hijau digital milikmu.'
-            ]   
+            ]
         ]
     ],
 ];
 $faqData = fetchLandingPageContent('bantuan-faq', 'categories', $faqData);
 ?>
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -155,7 +156,7 @@ $faqData = fetchLandingPageContent('bantuan-faq', 'categories', $faqData);
 
                 <!-- List Accordion -->
                 <div class="space-y-4">
-                    <?php foreach ($category['questions'] as $qIndex => $item): 
+                    <?php foreach ($category['questions'] as $qIndex => $item):
                         $accordionId = "acc-" . $catIndex . "-" . $qIndex;
                     ?>
                         <div class="border border-gray-200 rounded-xl transition-all duration-200 hover:border-emerald-500">
@@ -184,23 +185,23 @@ $faqData = fetchLandingPageContent('bantuan-faq', 'categories', $faqData);
 
 <!-- JavaScript untuk Animasi Toggle Accordion -->
 <script>
-function toggleAccordion(id) {
-    const content = document.getElementById('content-' + id);
-    const icon = document.getElementById('icon-' + id);
-    
-    // Cek apakah konten sedang terbuka atau tertutup
-    if (content.classList.contains('hidden')) {
-        content.classList.remove('hidden');
-        icon.style.transform = 'rotate(180deg)';
-        icon.classList.remove('bg-gray-100', 'text-gray-600');
-        icon.classList.add('bg-emerald-100', 'text-emerald-700');
-    } else {
-        content.classList.add('hidden');
-        icon.style.transform = 'rotate(0deg)';
-        icon.classList.remove('bg-emerald-100', 'text-emerald-700');
-        icon.classList.add('bg-gray-100', 'text-gray-600');
+    function toggleAccordion(id) {
+        const content = document.getElementById('content-' + id);
+        const icon = document.getElementById('icon-' + id);
+
+        // Cek apakah konten sedang terbuka atau tertutup
+        if (content.classList.contains('hidden')) {
+            content.classList.remove('hidden');
+            icon.style.transform = 'rotate(180deg)';
+            icon.classList.remove('bg-gray-100', 'text-gray-600');
+            icon.classList.add('bg-emerald-100', 'text-emerald-700');
+        } else {
+            content.classList.add('hidden');
+            icon.style.transform = 'rotate(0deg)';
+            icon.classList.remove('bg-emerald-100', 'text-emerald-700');
+            icon.classList.add('bg-gray-100', 'text-gray-600');
+        }
     }
-}
 </script>
 
 <!-- Section Tidak Menemukan Jawaban (Bantuan CTA) -->
@@ -241,7 +242,7 @@ function toggleAccordion(id) {
     </div>
 </div>
 
-<?php 
+<?php
 // Panggil footer (naik satu level ke folder includes)
-include '../includes/footer.php'; 
+include '../includes/Footer.php';
 ?>

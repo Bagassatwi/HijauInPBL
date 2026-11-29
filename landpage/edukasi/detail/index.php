@@ -535,5 +535,5 @@ include '../../includes/navbar.php';
   <!-- END: MainContent -->
   <!-- Footer -->
   <?php
-  include '../../includes/footer.php';
+  include '../../includes/Footer.php';
   ?>

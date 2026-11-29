@@ -699,7 +699,7 @@ try {
 <!-- END: Scripts -->
 
 <?php
-include '../../includes/footer.php';
+include '../../includes/Footer.php';
 ?>
 </body>
 

@@ -141,18 +141,66 @@ $pageUrl = static function (int $page) use ($search): string {
                         "headline-lg-mobile": ["Inter"]
                     },
                     "fontSize": {
-                        "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
-                        "headline-lg": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "700" }],
-                        "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.015em", "fontWeight": "600" }],
-                        "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0", "fontWeight": "400" }],
-                        "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "600" }],
-                        "display-hero": ["3.5rem", { "lineHeight": "4rem", "letterSpacing": "-0.03em", "fontWeight": "800" }],
-                        "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.01em", "fontWeight": "400" }],
-                        "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.04em", "fontWeight": "700" }],
-                        "display-hero-mobile": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "800" }],
-                        "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "600" }],
-                        "body-md": ["1rem", { "lineHeight": "1.5rem", "letterSpacing": "0", "fontWeight": "400" }],
-                        "headline-lg-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.015em", "fontWeight": "700" }]
+                        "headline-sm": ["1.25rem", {
+                            "lineHeight": "1.75rem",
+                            "letterSpacing": "-0.01em",
+                            "fontWeight": "600"
+                        }],
+                        "headline-lg": ["2.25rem", {
+                            "lineHeight": "2.75rem",
+                            "letterSpacing": "-0.02em",
+                            "fontWeight": "700"
+                        }],
+                        "headline-md": ["1.5rem", {
+                            "lineHeight": "2rem",
+                            "letterSpacing": "-0.015em",
+                            "fontWeight": "600"
+                        }],
+                        "body-sm": ["0.875rem", {
+                            "lineHeight": "1.25rem",
+                            "letterSpacing": "0",
+                            "fontWeight": "400"
+                        }],
+                        "label-md": ["0.75rem", {
+                            "lineHeight": "1rem",
+                            "letterSpacing": "0.02em",
+                            "fontWeight": "600"
+                        }],
+                        "display-hero": ["3.5rem", {
+                            "lineHeight": "4rem",
+                            "letterSpacing": "-0.03em",
+                            "fontWeight": "800"
+                        }],
+                        "body-lg": ["1.125rem", {
+                            "lineHeight": "1.75rem",
+                            "letterSpacing": "-0.01em",
+                            "fontWeight": "400"
+                        }],
+                        "label-sm": ["0.6875rem", {
+                            "lineHeight": "0.875rem",
+                            "letterSpacing": "0.04em",
+                            "fontWeight": "700"
+                        }],
+                        "display-hero-mobile": ["2.25rem", {
+                            "lineHeight": "2.75rem",
+                            "letterSpacing": "-0.02em",
+                            "fontWeight": "800"
+                        }],
+                        "label-lg": ["0.875rem", {
+                            "lineHeight": "1.25rem",
+                            "letterSpacing": "0.01em",
+                            "fontWeight": "600"
+                        }],
+                        "body-md": ["1rem", {
+                            "lineHeight": "1.5rem",
+                            "letterSpacing": "0",
+                            "fontWeight": "400"
+                        }],
+                        "headline-lg-mobile": ["1.75rem", {
+                            "lineHeight": "2.25rem",
+                            "letterSpacing": "-0.015em",
+                            "fontWeight": "700"
+                        }]
                     }
                 }
             }
@@ -200,10 +248,10 @@ $pageUrl = static function (int $page) use ($search): string {
                     <span
                         class="material-symbols-outlined absolute left-3.5 text-outline text-lg pointer-events-none">search</span>
                     <form method="get" class="w-full">
-                    <input
-                        class="w-full h-10 pl-10 pr-4 rounded-xl bg-surface-container-low text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_rgba(0,105,72,0.3)] transition-all"
-                        name="search" value="<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8') ?>"
-                        placeholder="Cari artikel..." type="search" />
+                        <input
+                            class="w-full h-10 pl-10 pr-4 rounded-xl bg-surface-container-low text-body-sm font-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_rgba(0,105,72,0.3)] transition-all"
+                            name="search" value="<?= htmlspecialchars($search, ENT_QUOTES, 'UTF-8') ?>"
+                            placeholder="Cari artikel..." type="search" />
                     </form>
                 </div>
             </div>
@@ -225,41 +273,41 @@ $pageUrl = static function (int $page) use ($search): string {
                             <a class="flex flex-col flex-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                                 href="/landpage/edukasi/detail?detail=<?= rawurlencode((string) $article['slug']) ?>"
                                 aria-label="Baca <?= htmlspecialchars((string) $article['title'], ENT_QUOTES, 'UTF-8') ?>">
-                            <div class="relative w-full h-48 overflow-hidden bg-surface-container">
-                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                    src="<?= htmlspecialchars($thumbnail !== '' ? $thumbnail : '/assets/daun.png', ENT_QUOTES, 'UTF-8') ?>"
-                                    alt="<?= htmlspecialchars((string) $article['title'], ENT_QUOTES, 'UTF-8') ?>" />
-                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-fixed-variant text-label-sm font-label-sm font-bold shadow-sm">
-                                    <?= htmlspecialchars((string) ($article['category_name'] ?? 'Edukasi'), ENT_QUOTES, 'UTF-8') ?>
-                                </span>
-                            </div>
-                            <div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
-                                <div class="space-y-2">
-                                    <div class="flex items-center gap-1.5 text-label-sm font-label-sm text-outline">
-                                        <span class="material-symbols-outlined text-[14px]">calendar_today</span>
-                                        <span><?= $createdAt !== false ? htmlspecialchars(date('d M Y', $createdAt), ENT_QUOTES, 'UTF-8') : 'Tanggal tidak tersedia' ?></span>
-                                        <span>&bull;</span>
-                                        <span class="material-symbols-outlined text-[14px]">schedule</span>
-                                        <span><?= max(1, (int) ($article['read_time'] ?? 1)) ?> mnt baca</span>
-                                    </div>
-                                    <h2 class="text-headline-sm font-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-2 leading-snug">
-                                        <?= htmlspecialchars((string) $article['title'], ENT_QUOTES, 'UTF-8') ?>
-                                    </h2>
-                                    <p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 leading-relaxed">
-                                        <?= htmlspecialchars((string) $article['summary'], ENT_QUOTES, 'UTF-8') ?>
-                                    </p>
-                                </div>
-                                <div class="pt-3 flex items-center justify-between mt-auto">
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center text-primary text-[12px] font-bold">H</div>
-                                        <span class="text-label-sm font-label-sm text-on-surface-variant"><?= htmlspecialchars((string) ($article['author'] ?? 'Tim HijauIn'), ENT_QUOTES, 'UTF-8') ?></span>
-                                    </div>
-                                    <span class="text-primary text-label-sm font-label-sm font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
-                                        <span>Baca</span>
-                                        <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+                                <div class="relative w-full h-48 overflow-hidden bg-surface-container">
+                                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                        src="<?= htmlspecialchars($thumbnail !== '' ? $thumbnail : '/assets/daun.png', ENT_QUOTES, 'UTF-8') ?>"
+                                        alt="<?= htmlspecialchars((string) $article['title'], ENT_QUOTES, 'UTF-8') ?>" />
+                                    <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-fixed-variant text-label-sm font-label-sm font-bold shadow-sm">
+                                        <?= htmlspecialchars((string) ($article['category_name'] ?? 'Edukasi'), ENT_QUOTES, 'UTF-8') ?>
                                     </span>
                                 </div>
-                            </div>
+                                <div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+                                    <div class="space-y-2">
+                                        <div class="flex items-center gap-1.5 text-label-sm font-label-sm text-outline">
+                                            <span class="material-symbols-outlined text-[14px]">calendar_today</span>
+                                            <span><?= $createdAt !== false ? htmlspecialchars(date('d M Y', $createdAt), ENT_QUOTES, 'UTF-8') : 'Tanggal tidak tersedia' ?></span>
+                                            <span>&bull;</span>
+                                            <span class="material-symbols-outlined text-[14px]">schedule</span>
+                                            <span><?= max(1, (int) ($article['read_time'] ?? 1)) ?> mnt baca</span>
+                                        </div>
+                                        <h2 class="text-headline-sm font-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+                                            <?= htmlspecialchars((string) $article['title'], ENT_QUOTES, 'UTF-8') ?>
+                                        </h2>
+                                        <p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 leading-relaxed">
+                                            <?= htmlspecialchars((string) $article['summary'], ENT_QUOTES, 'UTF-8') ?>
+                                        </p>
+                                    </div>
+                                    <div class="pt-3 flex items-center justify-between mt-auto">
+                                        <div class="flex items-center gap-2">
+                                            <div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center text-primary text-[12px] font-bold">H</div>
+                                            <span class="text-label-sm font-label-sm text-on-surface-variant"><?= htmlspecialchars((string) ($article['author'] ?? 'Tim HijauIn'), ENT_QUOTES, 'UTF-8') ?></span>
+                                        </div>
+                                        <span class="text-primary text-label-sm font-label-sm font-semibold flex items-center gap-1 group-hover:translate-x-0.5 transition-transform">
+                                            <span>Baca</span>
+                                            <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+                                        </span>
+                                    </div>
+                                </div>
                             </a>
                         </article>
                     <?php endforeach; ?>
@@ -329,7 +377,7 @@ $pageUrl = static function (int $page) use ($search): string {
     </main>
     <!-- ==================== SHARED COMPONENT: Footer ==================== -->
     <?php
-    include '../../includes/footer.php';
+    include '../../includes/Footer.php';
     ?>
 
 </body>
