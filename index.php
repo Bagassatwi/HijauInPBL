@@ -7,6 +7,10 @@ $fullPath = APP_DIR . $path;
 if ($path !== '' && is_file($fullPath)) {
   return false;
 }
+if ($path == '/') {
+  require APP_DIR . '/landpage/index.php';
+  exit;
+}
 if (is_dir(__DIR__ . $path)) {
   $target = is_dir($fullPath) ? $fullPath . '/index.php' : $fullPath . '.php';
   chdir(dirname($target));
