@@ -3,8 +3,19 @@ const APP_DIR = __DIR__;
 include __DIR__ . '/utils/connection.php';
 
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-if (is_file(__DIR__ . $path)) {
+$fullPath = APP_DIR . $path;
+if ($path !== '' && is_file($fullPath)) {
   return false;
 }
-$target = __DIR__ . $path . '/index.php';
-require $target;
+if (is_dir(__DIR__ . $path)) {
+  $target = is_dir($fullPath) ? $fullPath . '/index.php' : $fullPath . '.php';
+  chdir(dirname($target));
+  require $target;
+  exit;
+} else {
+?>
+  404 not found
+<?php
+  http_response_code(404);
+  return '404';
+}
