@@ -1,6 +1,6 @@
 <?php
-require_once $_SERVER['DOCUMENT_ROOT'] . '/utils/connection.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/utils/level.php';
+require_once APP_DIR . '/utils/connection.php';
+require_once APP_DIR . '/utils/level.php';
 session_start();
 
 $userId = $_SESSION['user']['id'] ?? null;
@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'updat
   }
 }
 
-require_once $_SERVER['DOCUMENT_ROOT'] . '/dashboard/layout/layoutopen.php';
+require_once APP_DIR . '/dashboard/layout/layoutopen.php';
 
 $stmt = $pdo->prepare("SELECT * FROM public.profiles WHERE id = :id LIMIT 1");
 $stmt->execute([':id' => $userId]);
@@ -483,4 +483,4 @@ $recentActivities = $recentActivitiesStmt->fetchAll(PDO::FETCH_ASSOC);
   </div>
 </div>
 
-<?php include_once $_SERVER['DOCUMENT_ROOT'] . '/dashboard/layout/layoutclose.php'; ?>
+<?php include_once APP_DIR . '/dashboard/layout/layoutclose.php'; ?>

@@ -2,8 +2,8 @@
 if (session_status() === PHP_SESSION_NONE) {
   session_start();
 }
-require_once $_SERVER['DOCUMENT_ROOT'] . '/utils/level.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/utils/connection.php';
+require_once APP_DIR . '/utils/level.php';
+require_once APP_DIR . '/utils/connection.php';
 
 $userProfile = $_SESSION['user'] ?? [
   'id' => '',

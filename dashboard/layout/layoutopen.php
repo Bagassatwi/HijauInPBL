@@ -1,10 +1,10 @@
 <?php
-include_once $_SERVER['DOCUMENT_ROOT'] . "/utils/authguard.php";
+include_once APP_DIR . "/utils/authguard.php";
 if (session_status() === PHP_SESSION_NONE) {
   session_start();
 }
 
-require_once $_SERVER['DOCUMENT_ROOT'] . '/utils/level.php';
+require_once APP_DIR . '/utils/level.php';
 
 if (!isset($_SESSION['user']) || empty($_SESSION['user'])) {
   header('Location: /login.php');
@@ -27,8 +27,7 @@ $notifications = getNotifications($userProfiles['id'] ?? '');
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="/style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="/output.css">
 
   <style>
     body {

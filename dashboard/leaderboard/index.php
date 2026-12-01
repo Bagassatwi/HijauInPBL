@@ -1,7 +1,7 @@
 <?php
 
-require_once $_SERVER['DOCUMENT_ROOT'] . '/dashboard/layout/layoutopen.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/utils/connection.php';
+require_once APP_DIR . '/dashboard/layout/layoutopen.php';
+require_once APP_DIR . '/utils/connection.php';
 
 if (!isset($_SESSION['user']['id']) || empty($_SESSION['user']['id'])) {
   header('Location: /login.php');
@@ -198,4 +198,4 @@ $podiumMeta = [
   </section>
 </div>
 
-<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/dashboard/layout/layoutclose.php';
+<?php require_once APP_DIR . '/dashboard/layout/layoutclose.php';

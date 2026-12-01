@@ -1,7 +1,7 @@
 <?php
 
-require_once $_SERVER['DOCUMENT_ROOT'] . '/dashboard/layout/layoutopen.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/utils/connection.php';
+require_once APP_DIR . '/dashboard/layout/layoutopen.php';
+require_once APP_DIR . '/utils/connection.php';
 require_once dirname(__DIR__) . '/services/community.php';
 
 $communityId = $_GET['id'] ?? $_GET['community_id'] ?? null;
@@ -490,8 +490,12 @@ ensureCommunityFeatureSchema();
     button.addEventListener('click', async function() {
       const response = await fetch('/dashboard/komunitas/services/toggle_like.php', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
-        body: new URLSearchParams({ post_id: this.dataset.postId }).toString(),
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+        },
+        body: new URLSearchParams({
+          post_id: this.dataset.postId
+        }).toString(),
         credentials: 'same-origin'
       });
       const result = await response.json();
@@ -513,7 +517,9 @@ ensureCommunityFeatureSchema();
           post_id: this.dataset.postId,
           content: this.elements.content.value
         }).toString(),
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
+        headers: {
+          'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8'
+        },
         credentials: 'same-origin'
       });
       const result = await response.json();
@@ -629,4 +635,4 @@ ensureCommunityFeatureSchema();
   document.getElementById('shareCommunityBtn')?.addEventListener('click', copyCommunityLink);
 </script>
 
-<?php include_once $_SERVER['DOCUMENT_ROOT'] . '/dashboard/layout/layoutclose.php'; ?>
+<?php include_once APP_DIR . '/dashboard/layout/layoutclose.php'; ?>

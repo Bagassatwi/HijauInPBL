@@ -7,7 +7,7 @@
     <title>HijauIn - Satu Langkah Hijau Setiap Hari</title>
 
     <!-- Link ke file CSS Tailwind hasil build -->
-    <link rel="stylesheet" href="assets/css/output.css">
+    <link rel="stylesheet" href="/output.css">
 
     <!-- Google Fonts (Opsional, jika ingin menyamakan font) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
