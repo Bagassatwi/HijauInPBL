@@ -13,7 +13,7 @@ include '../includes/navbar.php';
     <title>Fitur HijauIn - Semua Fitur Dalam Satu Platform</title>
 
     <!-- Tailwind CSS (via CDN) -->
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
 
     <!-- FontAwesome untuk Icon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -39,7 +39,7 @@ include '../includes/navbar.php';
         <?php include 'components/Impact.php'; ?>
 
         <!-- CTA Bottom Section -->
-        <section class="w-fit bg-white px-16 py-24">
+        <section class="w-full bg-white px-16 py-24">
             <div class="mx-auto flex items-center justify-between overflow-hidden rounded-[32px] border border-green-100 px-8 py-6" style="background: linear-gradient(90deg, #F8FCF8 0%, #FFFFFF 45%, #F8FCF8 100%);" data-aos="zoom-in" data-aos-duration="1000">
 
                 <div class="relative w-[360px] shrink-0" data-aos="fade-right" data-aos-delay="200">

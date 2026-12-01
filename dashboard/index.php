@@ -1,8 +1,8 @@
 <?php
 
 require_once __DIR__ . '/layout/layoutopen.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/utils/connection.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/utils/level.php';
+require_once APP_DIR . '/utils/connection.php';
+require_once APP_DIR . '/utils/level.php';
 require_once __DIR__ . '/aktivitas/services/activity.php';
 require_once __DIR__ . '/challenge/services/challenge.php';
 
@@ -614,4 +614,4 @@ $usageText = $todayActionsCount > 0
   });
 </script>
 
-<?php include_once $_SERVER['DOCUMENT_ROOT'] . '/dashboard/layout/layoutclose.php'; ?>
+<?php include_once APP_DIR . '/dashboard/layout/layoutclose.php'; ?>

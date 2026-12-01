@@ -1,5 +1,5 @@
 <?php
-require_once $_SERVER['DOCUMENT_ROOT'] . '/utils/connection.php';
+require_once APP_DIR . '/utils/connection.php';
 
 $searchTerm = trim((string) ($_GET['q'] ?? ''));
 $currentPage = max(1, (int) ($_GET['page'] ?? 1));

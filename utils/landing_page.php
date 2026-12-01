@@ -71,7 +71,7 @@ function uploadLandingAttachment(array $file): string {
       'Authorization: Bearer ' . $serviceRoleKey,
       'apikey: ' . $serviceRoleKey,
     ],
-    CURLOPT_CAINFO => $_SERVER['DOCUMENT_ROOT'] . '/cacert-2026-09-25.pem',
+    CURLOPT_CAINFO => APP_DIR . '/cacert-2026-09-25.pem',
   ]);
 
   $response = curl_exec($ch);

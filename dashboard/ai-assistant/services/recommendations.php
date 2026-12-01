@@ -1,6 +1,6 @@
 <?php
 
-require_once $_SERVER['DOCUMENT_ROOT'] . '/utils/connection.php';
+require_once APP_DIR . '/utils/connection.php';
 
 header('Content-Type: application/json');
 
@@ -122,7 +122,7 @@ try {
     CURLOPT_POST => true,
     CURLOPT_POSTFIELDS => json_encode($payload),
     CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
-    CURLOPT_CAINFO => $_SERVER['DOCUMENT_ROOT'] . '/cacert-2026-09-25.pem',
+    CURLOPT_CAINFO => APP_DIR . '/cacert-2026-09-25.pem',
   ]);
 
   $response = curl_exec($ch);
