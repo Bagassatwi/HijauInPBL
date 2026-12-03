@@ -9,8 +9,8 @@ if (!isset($_SESSION['user']['id']) || empty($_SESSION['user']['id'])) {
   exit;
 }
 
-require_once $_SERVER['DOCUMENT_ROOT'] . '/utils/connection.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/utils/level.php';
+require_once APP_DIR . '/utils/connection.php';
+require_once APP_DIR . '/utils/level.php';
 
 $userId = $_SESSION['user']['id'];
 

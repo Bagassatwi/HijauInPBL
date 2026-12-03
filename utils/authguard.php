@@ -1,6 +1,6 @@
 <?php
 if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+  session_start();
 }
 include_once __DIR__ . '/connection.php';
 if (trim($_COOKIE['remember_me']) == '' || !isset($_COOKIE['remember_me'])) {

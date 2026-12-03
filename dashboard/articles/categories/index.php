@@ -1,7 +1,7 @@
 <?php
 
-require_once $_SERVER['DOCUMENT_ROOT'] . '/dashboard/layout/layoutopen.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/utils/articles.php';
+require_once APP_DIR . '/dashboard/layout/layoutopen.php';
+require_once APP_DIR . '/utils/articles.php';
 
 if (!($_SESSION['user']['is_super_admin'] ?? false)) {
   header('Location: /dashboard');
@@ -85,4 +85,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   </section>
 </div>
 
-<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/dashboard/layout/layoutclose.php';
+<?php require_once APP_DIR . '/dashboard/layout/layoutclose.php';

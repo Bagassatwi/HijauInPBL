@@ -2,7 +2,7 @@
 // 1. Panggil Header & Navbar
 include '../../includes/header.php';
 include '../../includes/navbar.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/utils/connection.php';
+require_once APP_DIR . '/utils/connection.php';
 
 $communityId = $_GET['slug'] ?? $_GET['id'] ?? '';
 $community = null;

@@ -2,7 +2,7 @@
 
 header('Content-Type: application/json');
 
-include_once $_SERVER['DOCUMENT_ROOT'] . '/utils/connection.php';
+include_once APP_DIR . '/utils/connection.php';
 include_once __DIR__ . '/activity.php';
 
 function uploadActivityToSupabase(array $file): string {
@@ -39,7 +39,7 @@ function uploadActivityToSupabase(array $file): string {
             'Authorization: Bearer ' . $serviceRoleKey,
             'apikey: ' . $serviceRoleKey,
         ],
-        CURLOPT_CAINFO => $_SERVER['DOCUMENT_ROOT'] . '/cacert-2026-09-25.pem',
+        CURLOPT_CAINFO => APP_DIR . '/cacert-2026-09-25.pem',
     ]);
 
     $response = curl_exec($ch);
@@ -205,7 +205,7 @@ try {
 
     rewardUser($pdo, (string)$sessionUserId, $point);
 
-    require_once $_SERVER['DOCUMENT_ROOT'] . '/dashboard/challenge/services/challenge.php';
+    require_once APP_DIR . '/dashboard/challenge/services/challenge.php';
     $challengeUpdates = syncChallengeProgress($pdo, (string)$sessionUserId);
     $userProgress = refreshUserProgress($pdo, (string)$sessionUserId);
     // backfillActivityImpactEstimates($pdo, (string)$sessionUserId);

@@ -1,5 +1,5 @@
 <?php
-require_once $_SERVER['DOCUMENT_ROOT'] . '/dashboard/layout/layoutopen.php';
+require_once APP_DIR . '/dashboard/layout/layoutopen.php';
 
 if (!($_SESSION['user']['is_super_admin'] ?? false)) {
   header('Location: /dashboard');
@@ -143,4 +143,4 @@ $storagePrefix = $projectUrl . '/storage/v1/object/public/HijauInBucket/ticker/'
   <?php endif; ?>
 </div>
 
-<?php require_once $_SERVER['DOCUMENT_ROOT'] . '/dashboard/layout/layoutclose.php'; ?>
+<?php require_once APP_DIR . '/dashboard/layout/layoutclose.php'; ?>

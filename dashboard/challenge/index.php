@@ -1,6 +1,6 @@
 <?php
-require_once $_SERVER['DOCUMENT_ROOT'] . '/dashboard/layout/layoutopen.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/utils/connection.php';
+require_once APP_DIR . '/dashboard/layout/layoutopen.php';
+require_once APP_DIR . '/utils/connection.php';
 require_once __DIR__ . '/services/challenge.php';
 
 $userId = $_SESSION['user']['id'] ?? null;
@@ -397,4 +397,4 @@ $userBadgeCount = count($userBadges);
   });
 </script>
 
-<?php include_once $_SERVER['DOCUMENT_ROOT'] . '/dashboard/layout/layoutclose.php'; ?>
+<?php include_once APP_DIR . '/dashboard/layout/layoutclose.php'; ?>

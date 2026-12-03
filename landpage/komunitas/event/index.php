@@ -1,5 +1,5 @@
 <?php
-require_once $_SERVER['DOCUMENT_ROOT'] . '/utils/connection.php';
+require_once APP_DIR . '/utils/connection.php';
 
 $eventId = trim((string) ($_GET['slug'] ?? $_GET['id'] ?? ''));
 $event = null;
