@@ -4,7 +4,7 @@
         <!-- Left Illustration -->
         <div data-aos="fade-right" data-aos-duration="900" class="relative hidden h-48 w-full shrink-0 items-end lg:flex lg:w-[260px] xl:h-55 xl:w-[320px]">
             <img 
-                src="/assets/beranda/yukmulai.png" 
+                src="/assets/beranda/yukmulai.webp" 
                 alt="Yuk Mulai" 
                 class="absolute inset-0 h-full w-full object-contain object-bottom-left scale-[1.18] animate-float"
             />

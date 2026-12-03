@@ -12,7 +12,7 @@ unset($_SESSION['error'], $_SESSION['success']);
   <div class="relative z-10 max-w-7xl mx-auto px-6 py-8">
     <div class="flex items-center justify-between w-full">
       <div class="flex items-center gap-3">
-        <img src="/assets/icon.png" alt="Eco Illustration" class="w-12 h-12 object-contain" />
+        <img src="/assets/icon.webp" alt="Eco Illustration" class="w-12 h-12 object-contain" />
         <div>
           <h1 class="text-[#11773D] text-2xl font-bold leading-none">HijauIn</h1>
           <p class="text-sm font-medium text-gray-500 mt-1">Satu Langkah Hijau Setiap Hari</p>
@@ -40,7 +40,7 @@ unset($_SESSION['error'], $_SESSION['success']);
         </div>
 
         <div class="relative w-full h-[520px] lg:h-[680px]">
-          <img src="/assets/register/main.jpeg" alt="Eco Illustration" class="w-full h-full object-contain mix-blend-multiply" />
+          <img src="/assets/register/main.webp" alt="Eco Illustration" class="w-full h-full object-contain mix-blend-multiply" />
         </div>
       </div>
 

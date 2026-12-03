@@ -35,11 +35,11 @@ $myCommunitiesJoined = array_values(array_filter($allMyCommunities, function ($i
 }));
 
 $categories = [
-  ['image' => '/assets/dashboard-komunitas/leaf.png', 'title' => 'Lingkungan', 'count' => '1.245 komunitas'],
-  ['image' => '/assets/dashboard-komunitas/sampah2.png', 'title' => 'Sampah & Daur Ulang', 'count' => '987 komunitas'],
-  ['image' => '/assets/dashboard-komunitas/energi.png', 'title' => 'Energi & Iklim', 'count' => '876 komunitas'],
-  ['image' => '/assets/dashboard-komunitas/edukasi.png', 'title' => 'Edukasi', 'count' => '654 komunitas'],
-  ['image' => '/assets/dashboard-komunitas/gayahidup.png', 'title' => 'Gaya Hidup Hijau', 'count' => '1.032 komunitas']
+  ['image' => '/assets/dashboard-komunitas/leaf.webp', 'title' => 'Lingkungan', 'count' => '1.245 komunitas'],
+  ['image' => '/assets/dashboard-komunitas/sampah2.webp', 'title' => 'Sampah & Daur Ulang', 'count' => '987 komunitas'],
+  ['image' => '/assets/dashboard-komunitas/energi.webp', 'title' => 'Energi & Iklim', 'count' => '876 komunitas'],
+  ['image' => '/assets/dashboard-komunitas/edukasi.webp', 'title' => 'Edukasi', 'count' => '654 komunitas'],
+  ['image' => '/assets/dashboard-komunitas/gayahidup.webp', 'title' => 'Gaya Hidup Hijau', 'count' => '1.032 komunitas']
 ];
 
 $discoverCommunities = fetchDiscoverCommunities();
@@ -52,9 +52,9 @@ if (!empty($contributors)) {
 }
 
 $suggestions = [
-  ['image' => '/assets/dashboard-komunitas/green.png', 'title' => 'Green Lifestyle ID', 'members' => '3.210 anggota'],
-  ['image' => '/assets/dashboard-komunitas/aqua.png', 'title' => 'Clean Up Indonesia', 'members' => '2.890 anggota'],
-  ['image' => '/assets/dashboard-komunitas/energy.png', 'title' => 'Energy Saving', 'members' => '2.250 anggota']
+  ['image' => '/assets/dashboard-komunitas/green.webp', 'title' => 'Green Lifestyle ID', 'members' => '3.210 anggota'],
+  ['image' => '/assets/dashboard-komunitas/aqua.webp', 'title' => 'Clean Up Indonesia', 'members' => '2.890 anggota'],
+  ['image' => '/assets/dashboard-komunitas/energy.webp', 'title' => 'Energy Saving', 'members' => '2.250 anggota']
 ];
 ?>
 
@@ -486,7 +486,7 @@ $suggestions = [
               <div class="flex items-center justify-between py-2">
                 <div class="flex items-center gap-5">
                   <span class="font-bold text-[#16A34A]"><?= (int) ($con['rank'] ?? 0) ?></span>
-                  <img src="<?= htmlspecialchars($con['avatar'] ?? '/assets/ava1.jpg') ?>" alt="" class="w-13 h-13 rounded-full object-cover" />
+                  <img src="<?= htmlspecialchars($con['avatar'] ?? '/assets/ava1.webp') ?>" alt="" class="w-13 h-13 rounded-full object-cover" />
                   <div>
                     <h4 class="text-[18px] font-semibold text-[#101828]"><?= htmlspecialchars($con['name'] ?? 'Kontributor') ?></h4>
                     <p class="text-[14px] text-[#667085]"><?= htmlspecialchars($con['badge'] ?? 'Eco Contributor') ?></p>

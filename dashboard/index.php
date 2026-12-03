@@ -38,7 +38,7 @@ $userStmt->execute([':id' => $userId]);
 $userProfile = $userStmt->fetch(PDO::FETCH_ASSOC) ?: [];
 
 $fullName = $userProfile['full_name'] ?? ($_SESSION['user']['full_name'] ?? $_SESSION['user']['name'] ?? 'User');
-$avatarUrl = !empty($userProfile['avatar_url']) ? $userProfile['avatar_url'] : '/assets/avatar.png';
+$avatarUrl = !empty($userProfile['avatar_url']) ? $userProfile['avatar_url'] : '/assets/avatar.webp';
 $ecoScore = (int) ($userProfile['eco_score'] ?? 0);
 $xp = (int) ($userProfile['xp'] ?? 0);
 $levels = getLevelsFromDatabase();
@@ -163,13 +163,13 @@ foreach ($missionSeeds as $mission) {
 }
 
 $activityIconMap = [
-  'membawa tumbler' => '/assets/tumbler.png',
-  'naik transportasi umum' => '/assets/bus.png',
-  'hemat air 20 liter' => '/assets/air.png',
-  'matikan lampu 1 jam' => '/assets/dashboard/lampu.png',
-  'pilah sampah' => '/assets/sampah.png',
-  'menanam pohon' => '/assets/pohon.png',
-  'tanam pohon' => '/assets/pohon.png',
+  'membawa tumbler' => '/assets/tumbler.webp',
+  'naik transportasi umum' => '/assets/bus.webp',
+  'hemat air 20 liter' => '/assets/air.webp',
+  'matikan lampu 1 jam' => '/assets/dashboard/lampu.webp',
+  'pilah sampah' => '/assets/sampah.webp',
+  'menanam pohon' => '/assets/pohon.webp',
+  'tanam pohon' => '/assets/pohon.webp',
 ];
 
 $latestActivities = [];
@@ -181,7 +181,7 @@ foreach (array_slice($recentActions, 0, 3) as $activity) {
     'title' => $title,
     'point' => (int) ($activity['point'] ?? 0),
     'time' => date('d.m H:i', strtotime((string) ($activity['activity_date'] ?? date('Y-m-d H:i:s')))),
-    'icon' => $activityIconMap[$normalizedTitle] ?? '/assets/tumbler.png',
+    'icon' => $activityIconMap[$normalizedTitle] ?? '/assets/tumbler.webp',
   ];
 }
 
@@ -205,7 +205,7 @@ $activeChallenge = $activeChallengeStmt->fetch(PDO::FETCH_ASSOC);
 
 if ($activeChallenge) {
   $challengeTitle = (string) ($activeChallenge['title'] ?? 'Challenge aktif');
-  $challengeImage = !empty($activeChallenge['image']) ? $activeChallenge['image'] : '/assets/dashboard/plastic.png';
+  $challengeImage = !empty($activeChallenge['image']) ? $activeChallenge['image'] : '/assets/dashboard/plastic.webp';
   $challengeProgress = (int) ($activeChallenge['progress'] ?? 0);
   $challengeTarget = max(1, (int) ($activeChallenge['target'] ?? $activeChallenge['duration'] ?? 30));
   $challengePercent = min(100, round(($challengeProgress / $challengeTarget) * 100));
@@ -213,7 +213,7 @@ if ($activeChallenge) {
   $challengeDayText = $challengeTarget > 0 ? "Hari <span class='font-bold text-[#11773D]'>" . min($challengeProgress, $challengeTarget) . "</span> / " . $challengeTarget : 'Belum dimulai';
 } else {
   $challengeTitle = 'Belum ada challenge aktif';
-  $challengeImage = '/assets/dashboard/plastic.png';
+  $challengeImage = '/assets/dashboard/plastic.webp';
   $challengeProgress = 0;
   $challengeTarget = 1;
   $challengePercent = 0;
@@ -233,10 +233,10 @@ $badgeStmt->execute([':user_id' => $userId]);
 $badges = $badgeStmt->fetchAll(PDO::FETCH_ASSOC);
 
 $badgeFallback = [
-  ['name' => 'Eco Warrior', 'image' => '/assets/dashboard/ecowarrior.png'],
-  ['name' => 'Plastic Free', 'image' => '/assets/dashboard/plastic-free.png'],
-  ['name' => 'Water Saver', 'image' => '/assets/dashboard/water-saver.png'],
-  ['name' => 'Earth Lover', 'image' => '/assets/dashboard/earth.png'],
+  ['name' => 'Eco Warrior', 'image' => '/assets/dashboard/ecowarrior.webp'],
+  ['name' => 'Plastic Free', 'image' => '/assets/dashboard/plastic-free.webp'],
+  ['name' => 'Water Saver', 'image' => '/assets/dashboard/water-saver.webp'],
+  ['name' => 'Earth Lover', 'image' => '/assets/dashboard/earth.webp'],
 ];
 
 if (empty($badges)) {
@@ -276,7 +276,7 @@ $usageText = $todayActionsCount > 0
           </div>
 
           <div class="relative mt-4">
-            <img src="/assets/dashboard/ecoguardian.png" alt="Eco Guardian" class="w-22.5 h-30 object-contain" />
+            <img src="/assets/dashboard/ecoguardian.webp" alt="Eco Guardian" class="w-22.5 h-30 object-contain" />
             <div class="absolute -bottom-2 left-1/2 flex h-7 w-7 -translate-x-1/2 items-center justify-center rounded-full bg-[#11773D] text-[12px] font-bold text-white">
               <?= (int) $level ?>
             </div>
@@ -331,25 +331,25 @@ $usageText = $todayActionsCount > 0
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 *:grid *:grid-rows-[1fr_1fr_auto] *:*:m-auto text-center">
         <div>
-          <img src="/assets/co2.png" alt="CO2" class="mb-4 h-15 w-15 object-contain" />
+          <img src="/assets/co2.webp" alt="CO2" class="mb-4 h-15 w-15 object-contain" />
           <p class="text-[14px] font-medium text-[#667085]">CO₂ Dihindari</p>
           <p class="mt-3 text-[20px] font-bold text-[#11773D]"><?= number_format((float) ($todayStats['co2_saved'] ?? 0), 1, ',', '.') ?> kg</p>
         </div>
 
         <div>
-          <img src="/assets/air.png" alt="Air" class="h-9.5 w-9.5 object-contain text-center" />
+          <img src="/assets/air.webp" alt="Air" class="h-9.5 w-9.5 object-contain text-center" />
           <p class="text-[14px] font-medium text-[#667085]">Air Dihemat</p>
           <p class="mt-3 text-[20px] font-bold text-[#11773D]"><?= number_format((float) ($todayStats['water_saved'] ?? 0), 0, ',', '.') ?> L</p>
         </div>
 
         <div>
-          <img src="/assets/dashboard/petir.png" alt="Energi" class="mb-4 h-9.5 w-9.5 object-contain" />
+          <img src="/assets/dashboard/petir.webp" alt="Energi" class="mb-4 h-9.5 w-9.5 object-contain" />
           <p class="text-[14px] font-medium text-[#667085]">Energi Dihemat</p>
           <p class="mt-3 text-[20px] font-bold text-[#11773D]"><?= number_format((float) ($todayStats['energy_saved'] ?? 0), 1, ',', '.') ?> kWh</p>
         </div>
 
         <div>
-          <img src="/assets/pohon.png" alt="Pohon" class="mb-4 h-15 w-15 object-contain" />
+          <img src="/assets/pohon.webp" alt="Pohon" class="mb-4 h-15 w-15 object-contain" />
           <p class="text-[14px] font-medium text-[#667085]">Pohon Ditanam</p>
           <p class="mt-3 text-[20px] font-bold text-[#11773D]"><?= min(99, (int) round((float) ($todayStats['co2_saved'] ?? 0) / 1.2)) ?> Pohon</p>
         </div>
@@ -371,7 +371,7 @@ $usageText = $todayActionsCount > 0
         <p class="font-medium leading-relaxed text-[#667085]">Pertahankan streak-mu!</p>
       </div>
       <div class="flex items-end">
-        <img src="/assets/dashboard/streak.png" alt="Streak" class="w-25 h-50 object-contain" />
+        <img src="/assets/dashboard/streak.webp" alt="Streak" class="w-25 h-50 object-contain" />
       </div>
     </div>
   </div>
@@ -443,7 +443,7 @@ $usageText = $todayActionsCount > 0
 
       <div class="flex flex-1 flex-col justify-between">
         <div class="flex gap-4">
-          <img src="/assets/dashboard/ai.png" alt="AI Robot" class="w-20 h-20 object-contain shrink-0" />
+          <img src="/assets/dashboard/ai.webp" alt="AI Robot" class="w-20 h-20 object-contain shrink-0" />
           <div class="relative rounded-[20px] bg-[#F8FAFC] p-4 text-[13px] leading-relaxed text-[#667085]">
             <h4 class="mb-1 text-[16px] font-bold text-[#101828]">Halo <?= htmlspecialchars(explode(' ', $fullName)[0]) ?>! 👋</h4>
             <p>
@@ -499,7 +499,7 @@ $usageText = $todayActionsCount > 0
       <div class="grid grid-cols-4 gap-2 text-center">
         <?php foreach (array_slice($badges, 0, 4) as $badge): ?>
           <div>
-            <img src="<?= htmlspecialchars($badge['image'] ?? '/assets/dashboard/earth.png') ?>" alt="<?= htmlspecialchars($badge['name'] ?? 'Badge') ?>" class="mx-auto h-16 w-16 object-contain" />
+            <img src="<?= htmlspecialchars($badge['image'] ?? '/assets/dashboard/earth.webp') ?>" alt="<?= htmlspecialchars($badge['name'] ?? 'Badge') ?>" class="mx-auto h-16 w-16 object-contain" />
             <h4 class="mt-2 text-xs font-semibold text-[#344054]"><?= htmlspecialchars($badge['name'] ?? 'Badge') ?></h4>
             <p class="mt-1 text-xs font-medium text-[#11773D]">Diperoleh</p>
           </div>

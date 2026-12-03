@@ -340,7 +340,7 @@ $paginationUrl = static function (int $page) use ($searchTerm): string {
                             <a href="/landpage/komunitas/event?slug=<?= rawurlencode((string) $event['id']) ?>" class="block">
                                 <div class="relative w-full h-40 overflow-hidden bg-surface-container">
                                     <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                        src="<?= htmlspecialchars($event['image'] ?: '/assets/komunitas/aksi.png') ?>"
+                                        src="<?= htmlspecialchars($event['image'] ?: '/assets/komunitas/aksi.webp') ?>"
                                         alt="<?= htmlspecialchars($event['title']) ?>" />
                                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
                                     <span class="absolute top-3 left-3 max-w-[70%] truncate px-2.5 py-1 rounded-full bg-surface-container-lowest/90 text-primary text-label-sm font-bold shadow-sm">

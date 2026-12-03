@@ -262,7 +262,7 @@ include '../../includes/navbar.php';
           <div class="relative z-10 flex items-start gap-4">
             <div
               class="w-12 h-12 rounded-full bg-emerald-600/10 flex items-center justify-center flex-shrink-0 overflow-hidden">
-              <img src="../../../assets/icon.png" alt="HijauIn" width="60" height="60"
+              <img src="../../../assets/icon.webp" alt="HijauIn" width="60" height="60"
                 class="w-full h-full object-contain p-1 priority" />
             </div>
             <div>
@@ -291,7 +291,7 @@ include '../../includes/navbar.php';
           <div class="flex items-center gap-3.5">
             <div
               class="w-16 h-16 rounded-full border-2 border-emerald-500 bg-brand-50 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
-              <img src="../../../assets/icon.png" alt="HijauIn" width="60" height="60"
+              <img src="../../../assets/icon.webp" alt="HijauIn" width="60" height="60"
                 class="w-full h-full object-contain p-1 priority" />
             </div>
             <div>

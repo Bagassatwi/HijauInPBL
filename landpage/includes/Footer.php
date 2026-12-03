@@ -7,7 +7,7 @@
           <div class="w-[27%]">
             <div class="flex items-center gap-3">
               <img
-                src="/assets/icon.png"
+                src="/assets/icon.webp"
                 alt="HijauIn"
                 width="60"
                 height="60"
@@ -115,7 +115,7 @@
 
       <!-- Ornament kanan -->
       <img
-        src="/assets/beranda/d.png"
+        src="/assets/beranda/d.webp"
         alt=""
         width="350"
         height="350"

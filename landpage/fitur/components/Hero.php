@@ -6,43 +6,43 @@ $features = [
     [
         "title" => "Catat Aksi Harian",
         "desc" => "Catat berbagai aksi ramah lingkungan setiap hari.",
-        "icon" => "/assets/fitur/catat.png",
+        "icon" => "/assets/fitur/catat.webp",
         "className" => "top-0 left-1/2 -translate-x-1/2",
     ],
     [
         "title" => "Eco Score",
         "desc" => "Dapatkan poin dan lihat perkembanganmu.",
-        "icon" => "/assets/fitur/score.png",
+        "icon" => "/assets/fitur/score.webp",
         "className" => "top-16 right-8",
     ],
     [
         "title" => "Laporan Dampak",
         "desc" => "Lihat dampak positif dari setiap aksi yang kamu lakukan.",
-        "icon" => "/assets/fitur/report.png",
+        "icon" => "/assets/fitur/report.webp",
         "className" => "bottom-20 right-0",
     ],
     [
         "title" => "Edukasi & Inspirasi",
         "desc" => "Akses artikel, tips, dan konten edukatif seputar lingkungan.",
-        "icon" => "/assets/fitur/book.png",
+        "icon" => "/assets/fitur/book.webp",
         "className" => "bottom-0 right-16",
     ],
     [
         "title" => "Komunitas Aktif",
         "desc" => "Gabung komunitas hijau dan bergerak bersama.",
-        "icon" => "/assets/fitur/community.png",
+        "icon" => "/assets/fitur/community.webp",
         "className" => "bottom-0 left-1/2 -translate-x-1/2",
     ],
     [
         "title" => "Challenge & Misi",
         "desc" => "Ikuti tantangan seru dan dapatkan reward.",
-        "icon" => "/assets/fitur/trophy.png",
+        "icon" => "/assets/fitur/trophy.webp",
         "className" => "bottom-20 left-0",
     ],
     [
         "title" => "AI Green Coach",
         "desc" => "Dapatkan rekomendasi personal dari AI.",
-        "icon" => "/assets/fitur/ai.png",
+        "icon" => "/assets/fitur/ai.webp",
         "className" => "top-24 left-6",
     ],
 ];
@@ -113,7 +113,7 @@ $features = fetchLandingPageContent('fitur', 'hero_features', $features);
         class="relative w-[58%]"
     >
         <img
-            src="/assets/fitur/her.png"
+            src="/assets/fitur/her.webp"
             alt="Semua Fitur HijauIn"
             width="2000"
             height="2000"

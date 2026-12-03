@@ -24,12 +24,12 @@ foreach (
 }
 
 $activityImageMap = [
-  'Membawa Tumbler'        => '/assets/tumbler.png',
-  'Naik Transportasi Umum' => '/assets/bus.png',
-  'Hemat Air 20 Liter'     => '/assets/air.png',
-  'Matikan Lampu 1 Jam'    => '/assets/lampu.png',
-  'Pilah Sampah'           => '/assets/sampah.png',
-  'Menanam Pohon'          => '/assets/menanampohon.png',
+  'Membawa Tumbler'        => '/assets/tumbler.webp',
+  'Naik Transportasi Umum' => '/assets/bus.webp',
+  'Hemat Air 20 Liter'     => '/assets/air.webp',
+  'Matikan Lampu 1 Jam'    => '/assets/lampu.webp',
+  'Pilah Sampah'           => '/assets/sampah.webp',
+  'Menanam Pohon'          => '/assets/menanampohon.webp',
 ];
 
 $badgeColorMap = [
@@ -55,7 +55,7 @@ $categoryStats = [];
 foreach ($categories as $category) {
   $categoryName = $category['name'] ?? 'Umum';
   $categoryStats[$categoryName] = [
-    'icon' => $category['icon'] ?: '/assets/tumbler.png',
+    'icon' => $category['icon'] ?: '/assets/tumbler.webp',
     'count' => 0,
   ];
 }
@@ -64,7 +64,7 @@ foreach ($activities as $act) {
   $catName = $act['category_name'] ?? 'Umum';
   if (!isset($categoryStats[$catName])) {
     $categoryStats[$catName] = [
-      'icon' => '/assets/tumbler.png',
+      'icon' => '/assets/tumbler.webp',
       'count' => 0,
     ];
   }
@@ -179,7 +179,7 @@ $weeklyInsight = getWeeklyActivityInsight($pdo, $userId);
         <button type="button" class="category-filter-option flex w-full items-center justify-between rounded-2xl border border-gray-200 px-4 py-3 text-left hover:border-[#11773D] hover:bg-[#F2FAF4]" data-category="<?= htmlspecialchars($categoryName) ?>">
           <span class="flex items-center gap-3">
             <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#EEF8F0]">
-              <img src="<?= htmlspecialchars($category['icon'] ?: '/assets/tumbler.png') ?>" alt="<?= htmlspecialchars($categoryName) ?>" class="h-6 w-6 object-contain" />
+              <img src="<?= htmlspecialchars($category['icon'] ?: '/assets/tumbler.webp') ?>" alt="<?= htmlspecialchars($categoryName) ?>" class="h-6 w-6 object-contain" />
             </span>
             <span class="font-semibold text-[#101828]"><?= htmlspecialchars($categoryName) ?></span>
           </span>

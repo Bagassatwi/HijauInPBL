@@ -30,30 +30,30 @@ $topics = fetchLandingPageContent('edukasi', 'topics', $topics);
 
 // Data array untuk video edukasi pilihan
 $videos = [
-    ["img" => "/assets/edukasi/energi.png", "title" => "Energi Terbarukan untuk\nMasa Depan", "dur" => "06:45", "views" => "1.4K ditonton"],
-    ["img" => "/assets/edukasi/3r.png", "title" => "3R: Reduce, Reuse,\nRecycle", "dur" => "05:30", "views" => "2.3K ditonton"],
-    ["img" => "/assets/edukasi/caramenanampohon.png", "title" => "Cara Menanam Pohon\ndengan Benar", "dur" => "07:12", "views" => "1.9K ditonton"],
-    ["img" => "/assets/edukasi/laut.png", "title" => "Lindungi Laut, Lindungi\nKehidupan", "dur" => "04:58", "views" => "1.8K ditonton"],
+    ["img" => "/assets/edukasi/energi.webp", "title" => "Energi Terbarukan untuk\nMasa Depan", "dur" => "06:45", "views" => "1.4K ditonton"],
+    ["img" => "/assets/edukasi/3r.webp", "title" => "3R: Reduce, Reuse,\nRecycle", "dur" => "05:30", "views" => "2.3K ditonton"],
+    ["img" => "/assets/edukasi/caramenanampohon.webp", "title" => "Cara Menanam Pohon\ndengan Benar", "dur" => "07:12", "views" => "1.9K ditonton"],
+    ["img" => "/assets/edukasi/laut.webp", "title" => "Lindungi Laut, Lindungi\nKehidupan", "dur" => "04:58", "views" => "1.8K ditonton"],
 ];
 $videos = fetchLandingPageContent('edukasi', 'videos', $videos);
 
 // Data array untuk kategori edukasi
 $categories = [
-    ["icon" => "/assets/edukasi/daur.png", "name" => "Sampah & Daur Ulang", "count" => "24 artikel"],
-    ["icon" => "/assets/petir.png", "name" => "Hemat Energi", "count" => "18 artikel"],
-    ["icon" => "/assets/air.png", "name" => "Hemat Air", "count" => "16 artikel"],
-    ["icon" => "/assets/edukasi/tanaman.png", "name" => "Gaya Hidup Hijau", "count" => "32 artikel"],
-    ["icon" => "/assets/beranda/pohon.png", "name" => "Konservasi Alam", "count" => "21 artikel"],
-    ["icon" => "/assets/edukasi/love.png", "name" => "Kesehatan Lingkungan", "count" => "14 artikel"],
+    ["icon" => "/assets/edukasi/daur.webp", "name" => "Sampah & Daur Ulang", "count" => "24 artikel"],
+    ["icon" => "/assets/petir.webp", "name" => "Hemat Energi", "count" => "18 artikel"],
+    ["icon" => "/assets/air.webp", "name" => "Hemat Air", "count" => "16 artikel"],
+    ["icon" => "/assets/edukasi/tanaman.webp", "name" => "Gaya Hidup Hijau", "count" => "32 artikel"],
+    ["icon" => "/assets/beranda/pohon.webp", "name" => "Konservasi Alam", "count" => "21 artikel"],
+    ["icon" => "/assets/edukasi/love.webp", "name" => "Kesehatan Lingkungan", "count" => "14 artikel"],
 ];
 $categories = fetchLandingPageContent('edukasi', 'categories', $categories);
 
 // Data array untuk infografis populer
 $infographics = [
-    ["img" => "/assets/edukasi/kak.png", "title" => "Jejak Karbon", "desc" => "Apa itu dan bagaimana\n menguranginya?", "views" => "1.2K dilihat", "bg" => "bg-[#f0fdf4]"],
-    ["img" => "/assets/edukasi/air.png", "title" => "Hemat Air", "desc" => "Mulai dari hal kecil\n di rumah", "views" => "980 dilihat", "bg" => "bg-[#f0f9ff]"],
-    ["img" => "/assets/edukasi/daur.png", "title" => "Daur Ulang", "desc" => "Proses sederhana,\n dampak luar biasa", "views" => "1.5K dilihat", "bg" => "bg-[#f7fee7]"],
-    ["img" => "/assets/edukasi/pohon.png", "title" => "Manfaat Menanam Pohon", "desc" => "Untuk bumi yang\n lebih baik", "views" => "1.8K dilihat", "bg" => "bg-[#ecfdf5]"],
+    ["img" => "/assets/edukasi/kak.webp", "title" => "Jejak Karbon", "desc" => "Apa itu dan bagaimana\n menguranginya?", "views" => "1.2K dilihat", "bg" => "bg-[#f0fdf4]"],
+    ["img" => "/assets/edukasi/air.webp", "title" => "Hemat Air", "desc" => "Mulai dari hal kecil\n di rumah", "views" => "980 dilihat", "bg" => "bg-[#f0f9ff]"],
+    ["img" => "/assets/edukasi/daur.webp", "title" => "Daur Ulang", "desc" => "Proses sederhana,\n dampak luar biasa", "views" => "1.5K dilihat", "bg" => "bg-[#f7fee7]"],
+    ["img" => "/assets/edukasi/pohon.webp", "title" => "Manfaat Menanam Pohon", "desc" => "Untuk bumi yang\n lebih baik", "views" => "1.8K dilihat", "bg" => "bg-[#ecfdf5]"],
 ];
 $infographics = fetchLandingPageContent('edukasi', 'infographics', $infographics);
 
@@ -62,7 +62,7 @@ $articles = [
     [
         "id" => 1,
         "slug" => "mengurangi-sampah-plastik-di-rumah",
-        "image" => "/assets/edukasi/energi.png",
+        "image" => "/assets/edukasi/energi.webp",
         "tag" => "Sampah & Daur Ulang",
         "title" => "Tips Mudah Mengurangi\nSampah Plastik di Rumah",
         "desc" => "Langkah sederhana untuk meminimalisir penggunaan plastik sekali pakai dalam kehidupan sehari-hari.",
@@ -73,7 +73,7 @@ $articles = [
     [
         "id" => 2,
         "slug" => "menghemat-listrik-rumah-tangga",
-        "image" => "/assets/edukasi/3r.png",
+        "image" => "/assets/edukasi/3r.webp",
         "tag" => "Hemat Energi",
         "title" => "Cara Efektif Menghemat\nListrik Rumah Tangga",
         "desc" => "Ketahui peralatan rumah tangga yang paling banyak memakan energi dan cara menyiasatinya.",
@@ -84,7 +84,7 @@ $articles = [
     [
         "id" => 3,
         "slug" => "pentingnya-konservasi-air-bersih",
-        "image" => "/assets/edukasi/caramenanampohon.png",
+        "image" => "/assets/edukasi/caramenanampohon.webp",
         "tag" => "Hemat Air",
         "title" => "Pentingnya Konservasi Air\nBersih Sejak Dini",
         "desc" => "Air bersih adalah sumber kehidupan. Mari jaga ketersediaannya untuk generasi masa depan.",
@@ -95,7 +95,7 @@ $articles = [
     [
         "id" => 4,
         "slug" => "mengenal-gaya-hidup-zero-waste",
-        "image" => "/assets/edukasi/laut.png",
+        "image" => "/assets/edukasi/laut.webp",
         "tag" => "Gaya Hidup Hijau",
         "title" => "Mengenal Gaya Hidup\nZero Waste untuk Pemula",
         "desc" => "Panduan lengkap memulai hidup minim sampah tanpa merasa terbebani.",
@@ -112,7 +112,7 @@ $articles = ($storedArticles !== []) ? array_map(static function (array $article
     return [
         'id' => $article['id'],
         'slug' => $article['slug'],
-        'image' => $article['thumbnail'] ?: '/assets/edukasi/energi.png',
+        'image' => $article['thumbnail'] ?: '/assets/edukasi/energi.webp',
         'tag' => $article['category_name'] ?? '',
         'title' => $article['title'],
         'desc' => $article['summary'],
@@ -207,7 +207,7 @@ $filteredArticles = array_filter($articles, function ($item) use ($search) {
 
             <!-- Right Content -->
             <div class="relative mb-20 flex w-[45%] items-center justify-end" data-aos="fade-left" data-aos-delay="300">
-                <img src="/assets/edukasi/hero.png" alt="Education Hero" width="650" height="650"
+                <img src="/assets/edukasi/hero.webp" alt="Education Hero" width="650" height="650"
                     class="h-auto w-full object-contain" />
             </div>
         </section>
@@ -434,7 +434,7 @@ $filteredArticles = array_filter($articles, function ($item) use ($search) {
                 <!-- Right -->
                 <div class="mt-10 flex w-[30%] justify-end self-end" data-aos="fade-left" data-aos-delay="400"
                     data-aos-duration="900">
-                    <img src="/assets/edukasi/belajar.png" alt="Newsletter" width="260" height="240"
+                    <img src="/assets/edukasi/belajar.webp" alt="Newsletter" width="260" height="240"
                         class="object-contain" />
                 </div>
             </div>

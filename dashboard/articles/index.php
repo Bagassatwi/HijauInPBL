@@ -92,7 +92,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
       <div>
         <label for="article-thumbnail" class="mb-2 block text-sm font-semibold text-[#344054]">URL Thumbnail</label>
-        <input id="article-thumbnail" name="thumbnail" type="url" class="w-full rounded-2xl border border-[#D0D5DD] bg-white px-4 py-3 text-base outline-none transition focus:border-[#11773D] focus:ring-2 focus:ring-[#DDEFE3]" placeholder="https://example.com/thumbnail.jpg">
+        <input id="article-thumbnail" name="thumbnail" type="url" class="w-full rounded-2xl border border-[#D0D5DD] bg-white px-4 py-3 text-base outline-none transition focus:border-[#11773D] focus:ring-2 focus:ring-[#DDEFE3]" placeholder="https://example.com/thumbnail.webp">
       </div>
 
       <div>

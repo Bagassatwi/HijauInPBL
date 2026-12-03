@@ -29,57 +29,57 @@ function hijauin_get_home_data() {
         'value' => '—',
         'line1' => 'Aksi Pengelolaan Sampah',
         'line2' => 'Terverifikasi',
-        'icon' => '/assets/beranda/daun2.png',
+        'icon' => '/assets/beranda/daun2.webp',
       ],
       [
         'value' => '—',
         'line1' => 'CO₂ Berhasil',
         'line2' => 'Dikurangi',
-        'icon' => '/assets/beranda/awan.png',
+        'icon' => '/assets/beranda/awan.webp',
       ],
       [
         'value' => '—',
         'line1' => 'Aksi Tanam/Pohon',
         'line2' => 'Terverifikasi',
-        'icon' => '/assets/beranda/pohon.png',
+        'icon' => '/assets/beranda/pohon.webp',
       ],
       [
         'value' => '—',
         'line1' => 'Pengguna Aktif',
         'line2' => '',
-        'icon' => '/assets/beranda/person.png',
+        'icon' => '/assets/beranda/person.webp',
       ],
       [
         'value' => '—',
         'line1' => 'Komunitas',
         'line2' => 'Bergabung',
-        'icon' => '/assets/beranda/bank.png',
+        'icon' => '/assets/beranda/bank.webp',
       ],
     ],
     'hero_users' => 0,
     'hero_avatars' => [
-      '/assets/ava1.jpg',
-      '/assets/ava2.jpg',
-      '/assets/ava3.jpg',
-      '/assets/ava4.jpg',
+      '/assets/ava1.webp',
+      '/assets/ava2.webp',
+      '/assets/ava3.webp',
+      '/assets/ava4.webp',
     ],
     'activities' => [
       [
-        'img' => '/assets/beranda/bersihpantai.png',
+        'img' => '/assets/beranda/bersihpantai.webp',
         'badge' => 'Bersih Bersama',
         'title' => 'Bersih Pantai Anyer',
         'peserta' => '129 peserta',
         'date' => '12 Mei 2024',
       ],
       [
-        'img' => '/assets/beranda/tanampohon.png',
+        'img' => '/assets/beranda/tanampohon.webp',
         'badge' => 'Tanam Hijau',
         'title' => 'Tanam Pohon Mangrove',
         'peserta' => '85 peserta',
         'date' => '10 Mei 2024',
       ],
       [
-        'img' => '/assets/beranda/workshop.png',
+        'img' => '/assets/beranda/workshop.webp',
         'badge' => 'Daur Ulang',
         'title' => 'Workshop Daur Ulang',
         'peserta' => '96 peserta',
@@ -161,7 +161,7 @@ function hijauin_get_home_data() {
     $activities = [];
     foreach ($communityPosts as $post) {
       $caption = trim((string) ($post['caption'] ?? ''));
-      $image = !empty($post['activity_image']) ? $post['activity_image'] : (!empty($post['community_image']) ? $post['community_image'] : '/assets/beranda/bersihpantai.png');
+      $image = !empty($post['activity_image']) ? $post['activity_image'] : (!empty($post['community_image']) ? $post['community_image'] : '/assets/beranda/bersihpantai.webp');
       $participants = isset($post['like_count']) ? (int) $post['like_count'] : 0;
       $activities[] = [
         'img' => $image,

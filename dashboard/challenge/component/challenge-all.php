@@ -55,7 +55,7 @@
           </div>
           <div class="mt-4 flex items-center gap-8">
             <div class="flex items-center gap-2">
-              <img src="/assets/challange/point.png" alt="" width="18" height="18" />
+              <img src="/assets/challange/point.webp" alt="" width="18" height="18" />
               <span class="text-[18px] font-semibold text-[#11773D]"><?= htmlspecialchars($item['point']) ?></span>
               <span class="text-[15px] w-[100px] text-[#667085]">XP</span>
             </div>

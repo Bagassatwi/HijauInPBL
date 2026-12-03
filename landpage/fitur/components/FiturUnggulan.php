@@ -5,42 +5,42 @@ require_once dirname(__DIR__, 3) . '/utils/landing_page.php';
 $features = [
     [
         "title" => "Catat Aksi Harian",
-        "src" => "/assets/beranda/catataksi3.png",
+        "src" => "/assets/beranda/catataksi3.webp",
         "desc" => "Pilih dan catat aksi ramah lingkungan dengan mudah setiap hari.",
     ],
     [
         "title" => "Eco Score",
-        "src" => "/assets/beranda/eco-score.png",
+        "src" => "/assets/beranda/eco-score.webp",
         "desc" => "Dapatkan poin dari setiap aksi dan pantau perkembangan Eco Score-mu.",
     ],
     [
         "title" => "AI Green Coach",
-        "src" => "/assets/beranda/ai-rekomendasi.png",
+        "src" => "/assets/beranda/ai-rekomendasi.webp",
         "desc" => "AI menganalisis aktivitasmu dan memberikan rekomendasi personal setiap hari.",
     ],
     [
         "title" => "Challenge & Misi",
-        "src" => "/assets/beranda/ikutchallange.png",
+        "src" => "/assets/beranda/ikutchallange.webp",
         "desc" => "Ikuti berbagai tantangan seru, selesaikan misi, dan raih badge serta reward menarik.",
     ],
     [
         "title" => "Komunitas Aktif",
-        "src" => "/assets/beranda/person.png",
+        "src" => "/assets/beranda/person.webp",
         "desc" => "Bergabung dengan komunitas hijau, berbagi inspirasi, dan bergerak bersama.",
     ],
     [
         "title" => "Laporan Dampak",
-        "src" => "/assets/beranda/pantaudampak.png",
+        "src" => "/assets/beranda/pantaudampak.webp",
         "desc" => "Lihat laporan dampak positif dari setiap aksi yang kamu lakukan secara real-time.",
     ],
     [
         "title" => "Peta Dampak",
-        "src" => "/assets/fitur/petadampak.png",
+        "src" => "/assets/fitur/petadampak.webp",
         "desc" => "Lihat peta sebaran aksi hijau dari berbagai kota dan komunitas di Indonesia.",
     ],
     [
         "title" => "Edukasi & Inspirasi",
-        "src" => "/assets/fitur/edukasi.png",
+        "src" => "/assets/fitur/edukasi.webp",
         "desc" => "Akses artikel, infografis, video, dan tips untuk hidup lebih ramah lingkungan.",
     ],
 ];

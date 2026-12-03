@@ -10,7 +10,7 @@ $heroFallback = [
     'title_highlight' => 'Dampak Besar',
     'title_after' => 'Untuk Bumi',
     'description' => 'HijauIn membantumu mencatat aksi nyata harianmu setiap hari, meraih skor dampak, dan wujudkan Eco Score, demi membangun bumi yang lebih hijau.',
-    'image' => '/assets/beranda/hero.png',
+    'image' => '/assets/beranda/hero.webp',
     'image_alt' => 'Ilustrasi Bumi HijauIn',
 ];
 $heroContent = array_merge(

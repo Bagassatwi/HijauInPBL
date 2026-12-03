@@ -3,37 +3,37 @@ require_once dirname(__DIR__, 3) . '/utils/landing_page.php';
 
 $impacts = [
     [
-        "icon" => "/assets/fitur/daun.png",
+        "icon" => "/assets/fitur/daun.webp",
         "value" => "—",
         "label" => "Aksi Hijau Terverifikasi",
     ],
     [
-        "icon" => "/assets/fitur/co2.png",
+        "icon" => "/assets/fitur/co2.webp",
         "value" => "—",
         "label" => "CO₂ Berhasil Dikurangi",
     ],
     [
-        "icon" => "/assets/fitur/air.png",
+        "icon" => "/assets/fitur/air.webp",
         "value" => "—",
         "label" => "Air Berhasil Dihemat",
     ],
     [
-        "icon" => "/assets/fitur/petir.png",
+        "icon" => "/assets/fitur/petir.webp",
         "value" => "—",
         "label" => "Energi Berhasil Dihemat",
     ],
     [
-        "icon" => "/assets/fitur/pohon.png",
+        "icon" => "/assets/fitur/pohon.webp",
         "value" => "—",
         "label" => "Aksi Tanam/Pohon Tercatat",
     ],
     [
-        "icon" => "/assets/fitur/person.png",
+        "icon" => "/assets/fitur/person.webp",
         "value" => "—",
         "label" => "Pengguna Terdaftar",
     ],
     [
-        "icon" => "/assets/fitur/bank.png",
+        "icon" => "/assets/fitur/bank.webp",
         "value" => "—",
         "label" => "Komunitas Terdaftar",
     ],

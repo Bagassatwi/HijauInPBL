@@ -34,13 +34,13 @@ $headerConfig = [
     'title'       => "Halo, {$firstName}! 👋",
     'subtitle'    => 'Selamat datang kembali!',
     'description' => 'Teruslah beraksi, karena setiap langkah kecil <br /> berdampak besar bagi bumi kita. 🌱',
-    'src'         => '/assets/dashboard/main.png',
+    'src'         => '/assets/dashboard/main.webp',
   ],
   '/dashboard/aktivitas' => [
     'title'       => 'Aktivitas 🌱',
     'subtitle'    => null,
     'description' => 'Catat dan lihat semua aksi hijau yang kamu lakukan.',
-    'src'         => '/assets/aktivitas/m.png',
+    'src'         => '/assets/aktivitas/m.webp',
   ],
   '/dashboard/ai-assistant' => [
     'title'       => 'AI Assistant ✨',
@@ -52,25 +52,25 @@ $headerConfig = [
     'title'       => 'Challenge 🌱',
     'subtitle'    => null,
     'description' => 'Ikuti challenge seru dan raih poin serta badge spesial!',
-    'src'         => '/assets/challange/main.png',
+    'src'         => '/assets/challange/main.webp',
   ],
   '/dashboard/leaderboard' => [
     'title'       => 'Leaderboard 🏆',
     'subtitle'    => null,
     'description' => 'Lihat siapa yang paling aktif menjaga bumi berdasarkan Eco Score.',
-    'src'         => '/assets/dashboard/main.png',
+    'src'         => '/assets/dashboard/main.webp',
   ],
   '/dashboard/leaderboard' => [
     'title'       => 'Leaderboard 🏆',
     'subtitle'    => null,
     'description' => 'Lihat siapa yang paling aktif menjaga bumi berdasarkan Eco Score.',
-    'src'         => '/assets/dashboard/main.png',
+    'src'         => '/assets/dashboard/main.webp',
   ],
   '/dashboard/komunitas' => [
     'title'       => 'Komunitas 🌱',
     'subtitle'    => null,
     'description' => 'Bersama komunitas, wujudkan bumi yang lebih hijau!',
-    'src'         => '/assets/dashboard-komunitas/main.png',
+    'src'         => '/assets/dashboard-komunitas/main.webp',
   ],
   '/dashboard/profil' => [
     'title'       => 'Profil Saya 🌿',
@@ -201,7 +201,7 @@ $currentConfig = $headerConfig[$pathname] ?? $headerConfig['/dashboard'];
         type="button"
         class="flex cursor-pointer items-center gap-3 focus:outline-none">
         <img
-          src="<?= htmlspecialchars($userProfile['avatar_url'] ?? '/assets/avatar.png') ?>"
+          src="<?= htmlspecialchars($userProfile['avatar_url'] ?? '/assets/avatar.webp') ?>"
           alt="Profile"
           class="h-10 w-10 rounded-full object-cover" />
 

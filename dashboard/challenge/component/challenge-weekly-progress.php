@@ -6,7 +6,7 @@
 
   <div class="mb-1 flex items-center gap-2">
     <span class="text-[54px] font-semibold leading-none text-[#11773D]"><?= number_format($weeklyTotalPoints, 0, ',', '.') ?></span>
-    <img src="/assets/challange/point.png" alt="Leaf" class="w-[24px] h-[24px] object-contain" />
+    <img src="/assets/challange/point.webp" alt="Leaf" class="w-[24px] h-[24px] object-contain" />
   </div>
   <p class="mb-8 text-[18px] font-medium text-[#667085]">Poin</p>
 

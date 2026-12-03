@@ -8,7 +8,7 @@ $detailsData = [
         "title" => "AI Green Coach",
         "icon" => "fa-robot", // Kelas ikon FontAwesome
         "description" => "Punya teman pintar yang selalu membantumu menjadi lebih baik.",
-        "imageSrc" => "/assets/fitur/green.png",
+        "imageSrc" => "/assets/fitur/green.webp",
         "bullets" => [
             "Rekomendasi personal berdasarkan kebiasaanmu",
             "Insight dampak lingkungan secara real-time",
@@ -20,7 +20,7 @@ $detailsData = [
         "title" => "Eco Score & Level",
         "icon" => "fa-chart-line",
         "description" => "Setiap aksi kecilmu akan menghasilkan poin dan menaikkan level kepedulianmu.",
-        "imageSrc" => "/assets/fitur/score.png",
+        "imageSrc" => "/assets/fitur/score.webp",
         "bullets" => [
             "Poin dari setiap aksi yang kamu lakukan",
             "Level dan badge sebagai bentuk pencapaian",
@@ -32,7 +32,7 @@ $detailsData = [
         "title" => "Challenge & Misi Seru",
         "icon" => "fa-trophy",
         "description" => "Buat perubahan jadi lebih menyenangkan dengan tantangan dan misi.",
-        "imageSrc" => "/assets/fitur/challangeaktif.png",
+        "imageSrc" => "/assets/fitur/challangeaktif.webp",
         "bullets" => [
             "Challenge harian, mingguan, dan bulanan",
             "Reward menarik untuk setiap pencapaian",
@@ -44,7 +44,7 @@ $detailsData = [
         "title" => "Laporan Dampak Nyata",
         "icon" => "fa-clipboard-list",
         "description" => "Lihat seberapa besar dampak positif dari aksi hijau yang kamu lakukan.",
-        "imageSrc" => "/assets/fitur/laporan.png",
+        "imageSrc" => "/assets/fitur/laporan.webp",
         "bullets" => [
             "Data real-time dan akurat",
             "Visualisasi dampak yang mudah dipahami",

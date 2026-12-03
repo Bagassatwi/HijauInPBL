@@ -4,7 +4,7 @@ require_once dirname(__DIR__, 2) . '/utils/landing_page.php';
 $steps = [
     [
         "num" => "1",
-        "src" => "/assets/beranda/catataksi3.png",
+        "src" => "/assets/beranda/catataksi3.webp",
         "width" => 100,
         "height" => 100,
         "mt" => 2,
@@ -13,7 +13,7 @@ $steps = [
     ],
     [
         "num" => "2",
-        "src" => "/assets/beranda/dapatkanpoin.png",
+        "src" => "/assets/beranda/dapatkanpoin.webp",
         "width" => 200,
         "height" => 200,
         "mt" => 20,
@@ -22,7 +22,7 @@ $steps = [
     ],
     [
         "num" => "3",
-        "src" => "/assets/beranda/pantaudampak.png",
+        "src" => "/assets/beranda/pantaudampak.webp",
         "width" => 95,
         "height" => 95,
         "mt" => 0,
@@ -31,7 +31,7 @@ $steps = [
     ],
     [
         "num" => "4",
-        "src" => "/assets/beranda/ikutchallange.png",
+        "src" => "/assets/beranda/ikutchallange.webp",
         "width" => 88,
         "height" => 88,
         "mt" => 4,
@@ -40,7 +40,7 @@ $steps = [
     ],
     [
         "num" => "5",
-        "src" => "/assets/beranda/berdampakdunia.png",
+        "src" => "/assets/beranda/berdampakdunia.webp",
         "width" => 90,
         "height" => 90,
         "mt" => 1,

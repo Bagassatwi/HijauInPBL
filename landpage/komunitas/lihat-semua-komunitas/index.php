@@ -342,7 +342,7 @@ $paginationUrl = static function (int $page) use ($searchTerm): string {
                             <div>
                                 <div class="relative w-full h-40 overflow-hidden bg-surface-container">
                                     <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                        src="<?= htmlspecialchars($community['image'] ?: '/assets/dashboard-komunitas/bumi.png') ?>"
+                                        src="<?= htmlspecialchars($community['image'] ?: '/assets/dashboard-komunitas/bumi.webp') ?>"
                                         alt="<?= htmlspecialchars($community['name']) ?>" />
                                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
                                     <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary text-label-sm font-bold shadow-sm">

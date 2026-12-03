@@ -10,17 +10,17 @@ include '../includes/navbar.php';
 // Data Values (Hero Bottom Cards)
 $values = [
     [
-        "icon" => "/assets/tentang-kami/target.png",
+        "icon" => "/assets/tentang-kami/target.webp",
         "title" => "Aksi Kecil Dampak Besar",
         "desc" => "Setiap aksi sederhana yang kamu lakukan, berkontribusi untuk perubahan besar bagi bumi.",
     ],
     [
-        "icon" => "/assets/tentang-kami/person.png",
+        "icon" => "/assets/tentang-kami/person.webp",
         "title" => "Bersama Komunitas",
         "desc" => "Bergerak bersama komunitas peduli lingkungan untuk menginspirasi dan saling mendukung.",
     ],
     [
-        "icon" => "/assets/tentang-kami/chart.png",
+        "icon" => "/assets/tentang-kami/chart.webp",
         "title" => "Data & Teknologi untuk Perubahan",
         "desc" => "Menggunakan teknologi dan data untuk melacak, memahami, dan memaksimalkan dampak positif kita bersama.",
     ],
@@ -30,17 +30,17 @@ $values = fetchLandingPageContent('tentang', 'values', $values);
 // Data Misi, Visi & Nilai Kami
 $missions = [
     [
-        "icon" => "/assets/tentang-kami/target.png",
+        "icon" => "/assets/tentang-kami/target.webp",
         "title" => "Misi",
         "desc" => "Memberdayakan setiap individu\nmelalui teknologi dan komunitas\nuntuk melakukan aksi positif bagi\nlingkungan setiap hari.",
     ],
     [
-        "icon" => "/assets/tentang-kami/eye.png",
+        "icon" => "/assets/tentang-kami/eye.webp",
         "title" => "Visi",
         "desc" => "Menjadi platform terdepan di Indonesia\nyang mendorong gaya hidup berkelanjutan\nmelalui teknologi, edukasi, dan\nkolaborasi komunitas.",
     ],
     [
-        "icon" => "/assets/tentang-kami/lovr.png",
+        "icon" => "/assets/tentang-kami/lovr.webp",
         "title" => "Nilai Kami",
         "values" => [
             "Peduli Lingkungan",
@@ -55,27 +55,27 @@ $missions = fetchLandingPageContent('tentang', 'missions', $missions);
 // Data Perjalanan / Timeline
 $journey = [
     [
-        "icon" => "/assets/tentang-kami/tanaman.png",
+        "icon" => "/assets/tentang-kami/tanaman.webp",
         "year" => "2022",
         "desc" => "Berawal dari ide kecil\nuntuk mendorong\nkebiasaan hijau di\nsekitar kita.",
     ],
     [
-        "icon" => "/assets/tentang-kami/person2.png",
+        "icon" => "/assets/tentang-kami/person2.webp",
         "year" => "2023",
         "desc" => "HijauIn mulai\ndikembangkan dan\nmembangun komunitas\npertama.",
     ],
     [
-        "icon" => "/assets/tentang-kami/roket.png",
+        "icon" => "/assets/tentang-kami/roket.webp",
         "year" => "2024",
         "desc" => "Platform resmi diluncurkan\ndan ribuan pengguna\nmulai bergabung.",
     ],
     [
-        "icon" => "/assets/tentang-kami/bumi.png",
+        "icon" => "/assets/tentang-kami/bumi.webp",
         "year" => "2025",
         "desc" => "Ekspansi ke berbagai\nkota di Indonesia dan\nbekerja sama dengan\nberbagai organisasi.",
     ],
     [
-        "icon" => "/assets/tentang-kami/pohon.png",
+        "icon" => "/assets/tentang-kami/pohon.webp",
         "year" => "Masa Depan",
         "desc" => "Terus berinovasi untuk\nmenciptakan dampak\npositif yang lebih besar\nbagi bumi.",
     ],
@@ -85,27 +85,27 @@ $journey = fetchLandingPageContent('tentang', 'journey', $journey);
 // Data Statistik Dampak
 $stats = [
     [
-        "icon" => "/assets/tentang-kami/daun.png",
+        "icon" => "/assets/tentang-kami/daun.webp",
         "value" => "125.430+",
         "label" => "Aksi Hijau Tercatat",
     ],
     [
-        "icon" => "/assets/tentang-kami/person2.png",
+        "icon" => "/assets/tentang-kami/person2.webp",
         "value" => "15.000+",
         "label" => "Komunitas Aktif",
     ],
     [
-        "icon" => "/assets/tentang-kami/bumi.png",
+        "icon" => "/assets/tentang-kami/bumi.webp",
         "value" => "320+",
         "label" => "Kota di Indonesia",
     ],
     [
-        "icon" => "/assets/tentang-kami/co2.png",
+        "icon" => "/assets/tentang-kami/co2.webp",
         "value" => "82.340+ kg",
         "label" => "CO₂ Berhasil Dikurangi",
     ],
     [
-        "icon" => "/assets/tentang-kami/pohon.png",
+        "icon" => "/assets/tentang-kami/pohon.webp",
         "value" => "5.243",
         "label" => "Pohon Ditanam",
     ],
@@ -115,22 +115,22 @@ $stats = fetchLandingPageContent('tentang', 'stats', $stats);
 // Data Fitur / Mengapa HijauIn
 $features = [
     [
-        "icon" => "/assets/tentang-kami/hp2.png",
+        "icon" => "/assets/tentang-kami/hp2.webp",
         "title" => "Mudah Digunakan",
         "desc" => "Antarmuka yang sederhana membuat siapa saja\nbisa mulai hidup hijau dengan mudah.",
     ],
     [
-        "icon" => "/assets/tentang-kami/bumi2.png",
+        "icon" => "/assets/tentang-kami/bumi2.webp",
         "title" => "Dampak Nyata",
         "desc" => "Setiap aksimu tercatat dan memberikan dampak\npositif nyata untuk bumi.",
     ],
     [
-        "icon" => "/assets/tentang-kami/person3.png",
+        "icon" => "/assets/tentang-kami/person3.webp",
         "title" => "Komunitas Positif",
         "desc" => "Bergabung dengan ribuan orang yang memiliki\nvisi yang sama untuk bumi yang lebih baik.",
     ],
     [
-        "icon" => "/assets/tentang-kami/keamanan.png",
+        "icon" => "/assets/tentang-kami/keamanan.webp",
         "title" => "Aman & Terpercaya",
         "desc" => "Data kamu aman bersama kami dan hanya digunakan\nuntuk tujuan kebaikan.",
     ],
@@ -214,7 +214,7 @@ $features = fetchLandingPageContent('tentang', 'features', $features);
                     <div class="absolute top-1/2 left-1/2 -z-10 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#EAF7EF] blur-3xl"></div>
 
                     <img
-                        src="/assets/tentang-kami/hero.png"
+                        src="/assets/tentang-kami/hero.webp"
                         alt="Sustainable City"
                         class="w-full h-full object-contain" />
 
@@ -449,7 +449,7 @@ $features = fetchLandingPageContent('tentang', 'features', $features);
                     data-aos-duration="1000"
                     class="relative h-[550px] w-1/2 shrink-0">
                     <img
-                        src="/assets/tentang-kami/hp.png"
+                        src="/assets/tentang-kami/hp.webp"
                         alt="App Preview"
                         class="w-full h-full object-contain" />
                 </div>
@@ -516,7 +516,7 @@ $features = fetchLandingPageContent('tentang', 'features', $features);
                         data-aos-duration="1000"
                         class="absolute bottom-0 left-8 z-10 h-[350px] w-[280px]">
                         <img
-                            src="/assets/tentang-kami/cta.png"
+                            src="/assets/tentang-kami/cta.webp"
                             alt="CTA"
                             class="w-full h-full object-contain object-bottom" />
                     </div>
@@ -566,7 +566,7 @@ $features = fetchLandingPageContent('tentang', 'features', $features);
                         data-aos="fade-left"
                         data-aos-delay="500"
                         data-aos-duration="900"
-                        src="/assets/tentang-kami/duan.png"
+                        src="/assets/tentang-kami/duan.webp"
                         alt="Leaves"
                         width="120"
                         height="180"

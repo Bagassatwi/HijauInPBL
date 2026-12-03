@@ -71,7 +71,7 @@ if (!$community) {
     'name' => 'Komunitas Tidak Ditemukan',
     'description' => 'Komunitas yang Anda cari tidak tersedia.',
     'city' => 'Indonesia',
-    'image' => '/assets/komunitas/thumb-green.png',
+    'image' => '/assets/komunitas/thumb-green.webp',
     'real_member_count' => 0,
     'created_at' => null,
     'caption' => 'Komunitas tidak tersedia.',
@@ -82,7 +82,7 @@ if (!$community) {
 $communityName = $community['name'];
 $communityCity = $community['city'] ?: 'Indonesia';
 $communityDescription = $community['description'] ?: ($community['caption'] ?: 'Komunitas ramah lingkungan.');
-$communityImage = $community['image'] ?: '/assets/komunitas/thumb-green.png';
+$communityImage = $community['image'] ?: '/assets/komunitas/thumb-green.webp';
 $memberCount = (int) ($community['real_member_count'] ?? $community['member_count'] ?? 0);
 $createdDate = $community['created_at'] ? date('d F Y', strtotime($community['created_at'])) : 'Baru dibuat';
 $communityTags = is_array($community['tags']) ? $community['tags'] : [];
@@ -619,7 +619,7 @@ try {
         <div class="flex items-center gap-3.5">
           <img alt="<?= htmlspecialchars($owner['full_name'] ?? 'Koordinator Komunitas') ?>"
             class="w-12 h-12 rounded-full object-cover ring-2 ring-emerald-100 shadow-sm"
-            src="<?= htmlspecialchars($owner['avatar_url'] ?? '/assets/avatar.png') ?>">
+            src="<?= htmlspecialchars($owner['avatar_url'] ?? '/assets/avatar.webp') ?>">
           <div>
             <h4 class="text-sm font-bold text-slate-900 leading-tight">
               <?= htmlspecialchars($owner['full_name'] ?? 'Koordinator Komunitas') ?>

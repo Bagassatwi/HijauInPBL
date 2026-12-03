@@ -3,22 +3,22 @@ require_once dirname(__DIR__, 2) . '/utils/landing_page.php';
 
 $features = [
     [
-        "src" => "/assets/beranda/ai-rekomendasi2.png",
+        "src" => "/assets/beranda/ai-rekomendasi2.webp",
         "title" => "AI Rekomendasi",
         "desc" => "Rekomendasi aksi<br />hijau yang personal<br />dari AI."
     ],
     [
-        "src" => "/assets/beranda/eco-score2.png",
+        "src" => "/assets/beranda/eco-score2.webp",
         "title" => "Eco Score",
         "desc" => "Pantau skor<br />keberlanjutan dan<br />perkembangan aksimu."
     ],
     [
-        "src" => "/assets/beranda/catataksi2.png",
+        "src" => "/assets/beranda/catataksi2.webp",
         "title" => "Catat Aksi Harian",
         "desc" => "Catat aksi ramah<br />lingkungan dengan<br />mudah setiap hari."
     ],
     [
-        "src" => "/assets/beranda/person2.png",
+        "src" => "/assets/beranda/person2.webp",
         "title" => "Challenge & Misi",
         "desc" => "Ikuti tantangan seru<br />dan raih badge<br />menarik."
     ],
@@ -30,10 +30,10 @@ $features = fetchLandingPageContent('home', 'cta_features', $features);
     <div class="relative overflow-hidden rounded-4xl bg-[#F1F6EA] p-6 sm:p-8 lg:p-16">
         
         <!-- ================= ORNAMENT ================= -->
-        <img src="/assets/beranda/daunbesar.png" alt="" width="300" height="300" class="pointer-events-none absolute -right-20 -bottom-10 z-0 animate-float" />
-        <img src="/assets/beranda/daunkecil.png" alt="" width="250" height="250" class="pointer-events-none absolute -bottom-15 left-[73.75%] z-0 opacity-90 animate-float" />
-        <img src="/assets/beranda/daunkecil.png" alt="" width="100" height="100" class="pointer-events-none absolute left-[110px] top-5 rotate-12 opacity-80 animate-float" />
-        <img src="/assets/beranda/daunkecil.png" alt="" width="28" height="28" class="pointer-events-none absolute right-6 top-8 opacity-70 animate-float" />
+        <img src="/assets/beranda/daunbesar.webp" alt="" width="300" height="300" class="pointer-events-none absolute -right-20 -bottom-10 z-0 animate-float" />
+        <img src="/assets/beranda/daunkecil.webp" alt="" width="250" height="250" class="pointer-events-none absolute -bottom-15 left-[73.75%] z-0 opacity-90 animate-float" />
+        <img src="/assets/beranda/daunkecil.webp" alt="" width="100" height="100" class="pointer-events-none absolute left-[110px] top-5 rotate-12 opacity-80 animate-float" />
+        <img src="/assets/beranda/daunkecil.webp" alt="" width="28" height="28" class="pointer-events-none absolute right-6 top-8 opacity-70 animate-float" />
 
         <!-- ================= CONTENT ================= -->
         <div class="relative z-10 flex flex-col gap-8 xl:flex-row xl:items-center">

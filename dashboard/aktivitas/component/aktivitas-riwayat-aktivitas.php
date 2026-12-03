@@ -48,7 +48,7 @@
               <?php
               $catName = $act['category_name'] ?? 'Kebiasaan';
               $badge = $badgeColorMap[$catName] ?? ['bg' => 'bg-[#EEF8F0]', 'text' => 'text-[#11773D]'];
-              $imgSrc = $activityImageMap[$act['title']] ?? '/assets/tumbler.png';
+              $imgSrc = $activityImageMap[$act['title']] ?? '/assets/tumbler.webp';
               $activityJson = json_encode($act, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);
               ?>
               <button

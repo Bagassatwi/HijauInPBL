@@ -45,7 +45,7 @@ $eventDescription = ($event['description'] ?? '') ?: 'Deskripsi kegiatan belum t
 $eventLocation = ($event['location'] ?? '') ?: 'Lokasi belum tersedia';
 $communityName = $event['community_name'] ?? 'Komunitas';
 $communityCity = $event['community_city'] ?? '';
-$eventImage = ($event['image'] ?? '') ?: '/assets/komunitas/aksi.png';
+$eventImage = ($event['image'] ?? '') ?: '/assets/komunitas/aksi.webp';
 $participantCount = (int) ($event['participant_count'] ?? 0);
 $eventDate = $event && !empty($event['event_date']) ? new DateTime($event['event_date']) : null;
 if ($eventDate) {
@@ -456,7 +456,7 @@ include '../../includes/navbar.php';
                         <h2 class="text-base font-bold text-gray-900 mb-4">Koordinator Kegiatan</h2>
                         <div class="flex items-center gap-3 mb-5">
                             <img alt="<?= htmlspecialchars($event['coordinator_name'] ?? 'Panitia Komunitas') ?>" class="w-12 h-12 rounded-full object-cover ring-2 ring-emerald-100"
-                                src="<?= htmlspecialchars(($event['coordinator_avatar'] ?? '') ?: '/assets/avatar.png') ?>" />
+                                src="<?= htmlspecialchars(($event['coordinator_avatar'] ?? '') ?: '/assets/avatar.webp') ?>" />
                             <div>
                                 <div class="text-sm font-bold text-gray-900"><?= htmlspecialchars($event['coordinator_name'] ?? 'Panitia Komunitas') ?></div>
                                 <div class="text-xs text-gray-500"><?= htmlspecialchars($communityName) ?></div>

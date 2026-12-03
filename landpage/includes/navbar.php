@@ -34,7 +34,7 @@ $navItems = fetchLandingPageContent('global', 'navigation', $navItems);
         <!-- Logo Desktop (Gunakan path absolut /assets/...) -->
         <a href="/landpage/index.php" class="hidden lg:flex items-center gap-2">
           <img
-            src="/assets/icon.png"
+            src="/assets/icon.webp"
             alt="HijauIn"
             width="60"
             height="60"
@@ -54,7 +54,7 @@ $navItems = fetchLandingPageContent('global', 'navigation', $navItems);
         <!-- Logo Mobile -->
         <a href="/index.php" class="flex items-center gap-2 -ml-10 lg:hidden">
           <img
-            src="/assets/icon.png"
+            src="/assets/icon.webp"
             alt="HijauIn"
             width="42"
             height="42"
