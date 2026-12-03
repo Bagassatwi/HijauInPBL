@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+  session_start();
+}
 require_once APP_DIR . '/utils/connection.php';
 
 function getAllActivities(PDO $pdo, string $userId): array {

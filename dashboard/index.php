@@ -5,7 +5,9 @@ require_once APP_DIR . '/utils/connection.php';
 require_once APP_DIR . '/utils/level.php';
 require_once __DIR__ . '/aktivitas/services/activity.php';
 require_once __DIR__ . '/challenge/services/challenge.php';
-
+if (session_status() === PHP_SESSION_NONE) {
+  session_start();
+}
 $userId = $_SESSION['user']['id'] ?? null;
 if (!$userId) {
   header('Location: /login.php');

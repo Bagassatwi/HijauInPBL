@@ -1,4 +1,7 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+  session_start();
+}
 const APP_DIR = __DIR__;
 include __DIR__ . '/utils/connection.php';
 

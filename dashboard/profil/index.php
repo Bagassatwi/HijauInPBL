@@ -1,7 +1,9 @@
 <?php
 require_once APP_DIR . '/utils/connection.php';
 require_once APP_DIR . '/utils/level.php';
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+  session_start();
+}
 
 $userId = $_SESSION['user']['id'] ?? null;
 if (!$userId) {

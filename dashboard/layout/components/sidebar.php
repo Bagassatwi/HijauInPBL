@@ -1,6 +1,6 @@
 <?php
 if (session_status() === PHP_SESSION_NONE) {
-  session_start();
+  ;
 }
 require_once APP_DIR . '/utils/level.php';
 require_once APP_DIR . '/utils/connection.php';

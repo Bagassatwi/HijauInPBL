@@ -1,6 +1,6 @@
 <?php
 
-// session_start();
+// ;
 require_once APP_DIR . '/utils/connection.php';
 
 function formatCommunityRow(array $community): array {

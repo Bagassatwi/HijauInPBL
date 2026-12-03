@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . '/connection.php';
-
+if (session_status() === PHP_SESSION_NONE) {
+  session_start();
+}
 function normalizeArticleSlug(string $value): string {
   $slug = strtolower(trim($value));
   $slug = preg_replace('/[^a-z0-9\s-]+/', '', $slug);

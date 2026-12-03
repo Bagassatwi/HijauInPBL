@@ -1,5 +1,7 @@
 <?php
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+  session_start();
+}
 require_once __DIR__ . '/utils/connection.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -90,21 +92,6 @@ try {
     'email'         => $email,
     'password'      => $hashedPassword,
     'user_metadata' => $rawUserMetaData
-  ]);
-
-  $profileStmt = $pdo->prepare("
-        INSERT INTO public.profiles (
-            id,
-            full_name
-        ) VALUES (
-            :id,
-            :full_name
-        )
-    ");
-
-  $profileStmt->execute([
-    'id'        => $userId,
-    'full_name' => $name
   ]);
 
   $refreshToken = bin2hex(random_bytes(32));

@@ -2,7 +2,9 @@
 
 require_once APP_DIR . '/dashboard/layout/layoutopen.php';
 require_once APP_DIR . '/utils/connection.php';
-
+if (session_status() === PHP_SESSION_NONE) {
+  session_start();
+}
 if (!isset($_SESSION['user']['id']) || empty($_SESSION['user']['id'])) {
   header('Location: /login.php');
   exit;

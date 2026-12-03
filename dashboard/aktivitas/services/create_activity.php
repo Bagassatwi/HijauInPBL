@@ -1,7 +1,9 @@
 <?php
 
 header('Content-Type: application/json');
-
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 include_once APP_DIR . '/utils/connection.php';
 include_once __DIR__ . '/activity.php';
 

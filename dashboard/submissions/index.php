@@ -1,6 +1,8 @@
 <?php
 require_once APP_DIR . '/dashboard/layout/layoutopen.php';
-
+if (session_status() === PHP_SESSION_NONE) {
+  session_start();
+}
 if (!($_SESSION['user']['is_super_admin'] ?? false)) {
   header('Location: /dashboard');
   exit;
