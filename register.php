@@ -1,5 +1,5 @@
 <?php
-include (__DIR__) . '\\components\\auth\\layouthead.php';
+include (__DIR__) . '/components/auth/layouthead.php';
 $error = $_SESSION['error'] ?? '';
 $success = $_SESSION['success'] ?? '';
 unset($_SESSION['error'], $_SESSION['success']);
