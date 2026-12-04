@@ -1,12 +1,14 @@
-FROM php:8.5-cli
+FROM php:8.3-apache
 
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    libpq-dev \
-    && docker-php-ext-install pgsql pdo pdo_pgsql \
-    && rm -rf /var/lib/apt/lists/*
+RUN a2enmod rewrite expires headers
 
-WORKDIR /app
-COPY . .
+RUN apt-get update && apt-get install -y libpq-dev \
+    && docker-php-ext-install pdo pdo_pgsql
 
-EXPOSE 8080
-CMD ["sh", "-c", "php -S 0.0.0.0:${PORT:-8080} index.php"]
+COPY . /var/www/html/
+
+RUN sed -i 's/AllowOverride None/AllowOverride All/g' /etc/apache2/apache2.conf
+
+EXPOSE 80
+
+CMD sed -i "s/80/${PORT:-80}/g" /etc/apache2/sites-available/000-default.conf /etc/apache2/ports.conf && apache2-foreground
