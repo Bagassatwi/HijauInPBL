@@ -1,6 +1,5 @@
 <?php
-if (session_status() === PHP_SESSION_NONE) {
-  session_start();
+if (session_status() === PHP_SESSION_NONE) {;
 }
 require_once APP_DIR . '/utils/level.php';
 require_once APP_DIR . '/utils/connection.php';
@@ -117,7 +116,7 @@ $navItems = ($_SESSION['user']['is_super_admin']) ? [
 <aside
   class="max-w-70 lg:flex sticky top-0 z-10 flex-col hidden h-screen row-span-2 overflow-y-auto bg-white border-r border-gray-100">
   <div class="flex items-center gap-4 px-6 py-5 mt-4">
-    <img src="/assets/dashboard/logo.png" alt="HijauIn Logo" class="h-13 w-13 object-contain shrink-0" />
+    <img loading="lazy" src="/assets/dashboard/logo.webp" alt="HijauIn Logo" class="h-13 w-13 object-contain shrink-0" />
     <div>
       <h1 class="text-[24px] font-bold leading-none tracking-tight">
         <span class="text-[#0B0F1F]">Hijau</span><span class="text-[#11773D]">In</span>
@@ -158,14 +157,14 @@ $navItems = ($_SESSION['user']['is_super_admin']) ? [
     <p class="relative z-10 mb-4 text-base text-gray-600">
       Setiap aksi kecil berdampak besar untuk masa depan kita.
     </p>
-    <img src="/assets/dashboard/bum.png" alt="Earth" class="opacity-90 relative z-10 object-cover w-full h-32" />
+    <img loading="lazy" src="/assets/dashboard/bum.webp" alt="Earth" class="opacity-90 relative z-10 object-cover w-full h-32" />
   </div>
 
   <!-- User Profile Mini -->
   <div class="p-4 border-t border-gray-100">
     <div class="flex items-center justify-between mb-3">
       <div class="flex items-center gap-3">
-        <img src="<?= htmlspecialchars($userProfile['avatar_url'] ?? '/assets/avatar.png') ?>"
+        <img loading="lazy" src="<?= htmlspecialchars($userProfile['avatar_url'] ?? '/assets/avatar.webp') ?>"
           alt="<?= htmlspecialchars($userProfile['full_name'] ?? 'User') ?>"
           class="shrink-0 object-cover w-12 h-12 rounded-full" />
         <div>

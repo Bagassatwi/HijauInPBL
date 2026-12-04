@@ -357,7 +357,7 @@ include '../includes/Subnavigationcommunity.php';
                 <!-- CARD 1 -->
                 <div class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
                     <div class="relative h-48 w-full overflow-hidden bg-surface-container">
-                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A lively coastal beach cleanup event in Ancol Jakarta..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoiEzR75mO8vAr4jl2aF4xqtmedp_Tj93JbwyQ6P8kHI6rYmkMh0PGjslvWa7C7tW4Td92dbPyQJDEWywQXn095jwUdwFKOChCy5m6RObwDu4V8bytih5cQFAosZ7P2IzmgxcuS0NPvIvumK-NQ3J8fS9FUIFFMJWgFcnwlibKusfYcZuMo2JifxkQgFtwXI5QHUbjOqveAonkEGhaFJQ7_exWtogR56S9261L908xpCv324iHbgFD" />
+                        <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A lively coastal beach cleanup event in Ancol Jakarta..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDoiEzR75mO8vAr4jl2aF4xqtmedp_Tj93JbwyQ6P8kHI6rYmkMh0PGjslvWa7C7tW4Td92dbPyQJDEWywQXn095jwUdwFKOChCy5m6RObwDu4V8bytih5cQFAosZ7P2IzmgxcuS0NPvIvumK-NQ3J8fS9FUIFFMJWgFcnwlibKusfYcZuMo2JifxkQgFtwXI5QHUbjOqveAonkEGhaFJQ7_exWtogR56S9261L908xpCv324iHbgFD" />
                         <div class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container font-label-md text-label-md px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
                             <span class="material-symbols-outlined text-[14px]">waves</span>
                             <span>Bersih Pantai</span>
@@ -415,7 +415,7 @@ include '../includes/Subnavigationcommunity.php';
                 <!-- CARD 2 -->
                 <div class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
                     <div class="relative h-48 w-full overflow-hidden bg-surface-container">
-                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Indonesian community volunteers planting young green mangrove seedlings..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWLvVyWYyNPgFHxbTZ43KnHFB1evjK3LZVzHJ71micRJFPOa_mtBG7Dq_dgvnCMYiFtn5wTH5thjgleD9G8JJwKPxVOjfXtox53uVS2gNtJhzTej8Sf8weRP2Dp9BuP0W1rHfKIjMfaoOe2EG2AxjjeKWc_YPr1_7nzStGXCTVv1yWH2fK-rHsd5vPTF82ZNQTkoEPbT4rZ_xTqIh22GX3-n8ran2sl_ZtKrXiJGE3RH_42JXP6OKh" />
+                        <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Indonesian community volunteers planting young green mangrove seedlings..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWLvVyWYyNPgFHxbTZ43KnHFB1evjK3LZVzHJ71micRJFPOa_mtBG7Dq_dgvnCMYiFtn5wTH5thjgleD9G8JJwKPxVOjfXtox53uVS2gNtJhzTej8Sf8weRP2Dp9BuP0W1rHfKIjMfaoOe2EG2AxjjeKWc_YPr1_7nzStGXCTVv1yWH2fK-rHsd5vPTF82ZNQTkoEPbT4rZ_xTqIh22GX3-n8ran2sl_ZtKrXiJGE3RH_42JXP6OKh" />
                         <div class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container font-label-md text-label-md px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
                             <span class="material-symbols-outlined text-[14px]">forest</span>
                             <span>Tanam Pohon</span>
@@ -473,7 +473,7 @@ include '../includes/Subnavigationcommunity.php';
                 <!-- CARD 3 -->
                 <div class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
                     <div class="relative h-48 w-full overflow-hidden bg-surface-container">
-                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Creative recycling workshop inside a modern bright studio..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCURtYynIldXfRw7GVyLL1sbp2OZ6n_MwL0274jf5kWwnUR6Tg3mIAZtOxxjsl_CEQvGf7jAmnEzoN2ja5Vtt11Udp1NVhBet2p8NTJlCL0yH3WcN52Hfgzpzs518eF3lc2G8N9d9-SFSFyytoSbMjjckHnou8bjjTxTNbg4Skaj3b81iuZg9LVgyRb2iHx9aMuSlwdy3qUXQo5vGF9GDu8GHbnHAx3Uw5veZ2yOQJyzc0fDYJ6VgGG" />
+                        <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Creative recycling workshop inside a modern bright studio..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCURtYynIldXfRw7GVyLL1sbp2OZ6n_MwL0274jf5kWwnUR6Tg3mIAZtOxxjsl_CEQvGf7jAmnEzoN2ja5Vtt11Udp1NVhBet2p8NTJlCL0yH3WcN52Hfgzpzs518eF3lc2G8N9d9-SFSFyytoSbMjjckHnou8bjjTxTNbg4Skaj3b81iuZg9LVgyRb2iHx9aMuSlwdy3qUXQo5vGF9GDu8GHbnHAx3Uw5veZ2yOQJyzc0fDYJ6VgGG" />
                         <div class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container font-label-md text-label-md px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
                             <span class="material-symbols-outlined text-[14px]">recycling</span>
                             <span>Daur Ulang</span>
@@ -531,7 +531,7 @@ include '../includes/Subnavigationcommunity.php';
                 <!-- CARD 4 -->
                 <div class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
                     <div class="relative h-48 w-full overflow-hidden bg-surface-container">
-                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A large group of happy urban cyclists riding bicycles..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBKbznCYq75RHwHdkI584zzJm-ed3Ov-bh4j7Y55RU7_npx4WhhVnTiLwYtGCS2T-vXiKPeHBNqqvr2uVstspk3CsVkeVJg2Z6Qo3qh4P_WQvCU7PUZCEsVo-fWalS510kvtLZm4b7w7WIjcFPaeHDmjNNzE-Ko-A4TjUeaD7dIS4_z7fRL_PsCFYV83BiEKNo_KTQeokmCMxyo6cpQTchHqYy0FvCbfLPpfEBzJ5kfhSVJfjZlgxf" />
+                        <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A large group of happy urban cyclists riding bicycles..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBKbznCYq75RHwHdkI584zzJm-ed3Ov-bh4j7Y55RU7_npx4WhhVnTiLwYtGCS2T-vXiKPeHBNqqvr2uVstspk3CsVkeVJg2Z6Qo3qh4P_WQvCU7PUZCEsVo-fWalS510kvtLZm4b7w7WIjcFPaeHDmjNNzE-Ko-A4TjUeaD7dIS4_z7fRL_PsCFYV83BiEKNo_KTQeokmCMxyo6cpQTchHqYy0FvCbfLPpfEBzJ5kfhSVJfjZlgxf" />
                         <div class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container font-label-md text-label-md px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
                             <span class="material-symbols-outlined text-[14px]">directions_bike</span>
                             <span>Mobilitas Hijau</span>
@@ -589,7 +589,7 @@ include '../includes/Subnavigationcommunity.php';
                 <!-- CARD 5 -->
                 <div class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
                     <div class="relative h-48 w-full overflow-hidden bg-surface-container">
-                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Community garden workshop in Surabaya demonstrating home composting methods..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACfMoNJLhkwUpbGflnsoXSl7Mn2RvFqX4Legr-Mad6CmChLw7CzoaKtrt2pFdHwMOPUNbUoq3orL8ZjqZW-2sRgnyofcOnlExh9WwzjgyMvjJyFdep2opBvO8DBcPZqYXDbe6xnP6dB3u-_MXfj1ObbMPz5H_gH-PxBAh70KeQkTrln2_Ag_2mGqIqEvvvXI_XpOlFSFNdjs6y_wUOQNoHliOL_bNXY2LkeC3Ihi36WsOD9xViYeJ-" />
+                        <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Community garden workshop in Surabaya demonstrating home composting methods..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACfMoNJLhkwUpbGflnsoXSl7Mn2RvFqX4Legr-Mad6CmChLw7CzoaKtrt2pFdHwMOPUNbUoq3orL8ZjqZW-2sRgnyofcOnlExh9WwzjgyMvjJyFdep2opBvO8DBcPZqYXDbe6xnP6dB3u-_MXfj1ObbMPz5H_gH-PxBAh70KeQkTrln2_Ag_2mGqIqEvvvXI_XpOlFSFNdjs6y_wUOQNoHliOL_bNXY2LkeC3Ihi36WsOD9xViYeJ-" />
                         <div class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container font-label-md text-label-md px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
                             <span class="material-symbols-outlined text-[14px]">compost</span>
                             <span>Zero Waste</span>
@@ -647,7 +647,7 @@ include '../includes/Subnavigationcommunity.php';
                 <!-- CARD 6 -->
                 <div class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
                     <div class="relative h-48 w-full overflow-hidden bg-surface-container">
-                        <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Indonesian environmental community volunteers standing along the clean grassy riverbank..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8lTLAQshIXj3OtF7HhGCkRgdvHuiBKHBM7ZF99OLA3oGnYuu6Xr34TY_utT5E0H2Et_BudZegB49D29r-abb8L3TI0JApUdbTmQMfF9ef9jwg524y673BYmW3IgQmLWI1jbUzVWBw8UZWKOsz9vrZT6h5wiV8ogzI_cg-Sd-m1lupqapPLTmGd8kxYD_OdYgdkXUnZArJR3NkQuIQofeU2-IQB8TARRJk1g_R5fbG3ZARn7Cv7ydT" />
+                        <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Indonesian environmental community volunteers standing along the clean grassy riverbank..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8lTLAQshIXj3OtF7HhGCkRgdvHuiBKHBM7ZF99OLA3oGnYuu6Xr34TY_utT5E0H2Et_BudZegB49D29r-abb8L3TI0JApUdbTmQMfF9ef9jwg524y673BYmW3IgQmLWI1jbUzVWBw8UZWKOsz9vrZT6h5wiV8ogzI_cg-Sd-m1lupqapPLTmGd8kxYD_OdYgdkXUnZArJR3NkQuIQofeU2-IQB8TARRJk1g_R5fbG3ZARn7Cv7ydT" />
                         <div class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container font-label-md text-label-md px-3 py-1 rounded-full flex items-center gap-1 shadow-sm">
                             <span class="material-symbols-outlined text-[14px]">water_drop</span>
                             <span>Konservasi Air</span>
@@ -805,7 +805,7 @@ include '../includes/Subnavigationcommunity.php';
                         "HijauIn selalu seru! Event bersih pantai bikin kita sadar betapa rawannya ekosistem laut akibat sampah plastik rumah tangga."
                     </p>
                     <div class="flex items-center gap-space-md mt-space-lg pt-space-md bg-surface-container-low/40 rounded-xl p-space-sm">
-                        <img class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="Portrait of Gina Putri..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgn10LiJRBE6jbDt0FK5srjZfj81e1WcBUSM1QrxcIQ-R6u-AENUHK3wUDHkdaFLzs0O5AzuAjdWaKR6c_rThuiDLssyemY6KAhKqxKfy4eahOEZ736gSp6fMik33Y1DFHOsPNPlf9c8c3VYSli0weY340uuGb_IU7Y5U-H6BkLnbs5WOhDVx-SH1ZrOfTBTTckL8S73GRbseHYRiqTIoIfkqzAeUpPhJ2vkp7X2P6T_OBTvQ2X_36" />
+                        <img loading="lazy" class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="Portrait of Gina Putri..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgn10LiJRBE6jbDt0FK5srjZfj81e1WcBUSM1QrxcIQ-R6u-AENUHK3wUDHkdaFLzs0O5AzuAjdWaKR6c_rThuiDLssyemY6KAhKqxKfy4eahOEZ736gSp6fMik33Y1DFHOsPNPlf9c8c3VYSli0weY340uuGb_IU7Y5U-H6BkLnbs5WOhDVx-SH1ZrOfTBTTckL8S73GRbseHYRiqTIoIfkqzAeUpPhJ2vkp7X2P6T_OBTvQ2X_36" />
                         <div class="flex flex-col min-w-0">
                             <span class="font-headline-sm text-headline-sm text-on-surface truncate">Gina Putri</span>
                             <div class="flex items-center text-primary-container text-[16px]">
@@ -825,7 +825,7 @@ include '../includes/Subnavigationcommunity.php';
                         "Workshop daur ulangnya aplikatif banget! Sekarang saya bisa bikin tatakan gelas estetik dari tutup botol plastik di rumah."
                     </p>
                     <div class="flex items-center gap-space-md mt-space-lg pt-space-md bg-surface-container-low/40 rounded-xl p-space-sm">
-                        <img class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="Portrait of Budi Santoso..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNBpiqWAQMRC3HpAUn0lrincr9rN4Iykl2bxzi8sWcfRZ7-5thd92nJZv3_YHtX4kDeS17pnwbaV_XlNl8v0Q2-s10suNX0fYBzBl4uH4Je7NS28MH8qIAZ1D81zWhfQ1-CkKlDVYHHghBzQl8sNepAZiFW27OhonFsJ0qZLA99KBw4psa2LQxXxkBus0Fbjv32vIj4Z5zsK8Ydgk9Yy0jnl4HkgeqCA8v3v6M9LO0-8OwoZ5uJWj3" />
+                        <img loading="lazy" class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="Portrait of Budi Santoso..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNBpiqWAQMRC3HpAUn0lrincr9rN4Iykl2bxzi8sWcfRZ7-5thd92nJZv3_YHtX4kDeS17pnwbaV_XlNl8v0Q2-s10suNX0fYBzBl4uH4Je7NS28MH8qIAZ1D81zWhfQ1-CkKlDVYHHghBzQl8sNepAZiFW27OhonFsJ0qZLA99KBw4psa2LQxXxkBus0Fbjv32vIj4Z5zsK8Ydgk9Yy0jnl4HkgeqCA8v3v6M9LO0-8OwoZ5uJWj3" />
                         <div class="flex flex-col min-w-0">
                             <span class="font-headline-sm text-headline-sm text-on-surface truncate">Budi Santoso</span>
                             <div class="flex items-center text-primary-container text-[16px]">
@@ -845,7 +845,7 @@ include '../includes/Subnavigationcommunity.php';
                         "Aksi tanam mangrove di Muara Gembong bukan cuma dapat teman baru, tapi rasanya bangga bisa kontribusi nyata buat benteng pesisir."
                     </p>
                     <div class="flex items-center gap-space-md mt-space-lg pt-space-md bg-surface-container-low/40 rounded-xl p-space-sm">
-                        <img class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="Portrait of Sarah Amanda..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWj8Yeu2QuKkucdStW-JIcSgCchgrMavr3NpA9XYPdeK10gZiRdoQCbxEuw8GSBIROL4xcIJHp_Ykj-MIgfSASIXaW16qswO9PKUjFO0_eEGf6Qq_p6tZsfdoWtjHWr9x-o4X3-CwtM6JJZ9KNhULKBSzB6h5UF53yguhlv99iLq1kOwvV__Csvz2na9EQhwsYpTc7AS9_2-E1K-sMk1KpM_uv1-t8r5qUOnk9BRb7tNNkAeXkturT" />
+                        <img loading="lazy" class="w-12 h-12 rounded-full object-cover shrink-0" data-alt="Portrait of Sarah Amanda..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWj8Yeu2QuKkucdStW-JIcSgCchgrMavr3NpA9XYPdeK10gZiRdoQCbxEuw8GSBIROL4xcIJHp_Ykj-MIgfSASIXaW16qswO9PKUjFO0_eEGf6Qq_p6tZsfdoWtjHWr9x-o4X3-CwtM6JJZ9KNhULKBSzB6h5UF53yguhlv99iLq1kOwvV__Csvz2na9EQhwsYpTc7AS9_2-E1K-sMk1KpM_uv1-t8r5qUOnk9BRb7tNNkAeXkturT" />
                         <div class="flex flex-col min-w-0">
                             <span class="font-headline-sm text-headline-sm text-on-surface truncate">Sarah Amanda</span>
                             <div class="flex items-center text-primary-container text-[16px]">
@@ -870,7 +870,7 @@ include '../includes/Subnavigationcommunity.php';
                 <div class="flex items-center gap-space-lg">
                     <div class="hidden sm:block shrink-0">
                         <div class="w-24 h-24 rounded-full overflow-hidden shadow-md">
-                            <img class="w-full h-full object-cover" data-alt="Group of passionate youth environmental activists..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApUHZLyuFsRjsICRhx3TmW91_Ul1O2rhaWZwvIKIVkyv2fsfgjVVWGp4LwhhRy5x8RHh8CKaP8X_esA4SVwdrrG68fWNj5SGbZCSYht-EdInEqqESVWgTq36-ZZK8GC9beyAU8OvcFPCizLii8UQbmTkk8XBh0Ye7JgEH79wrwMY2UzUuuXncmAsycgfVOHXzXlA9-1y6cx2PAfnWnHulRoPPADmZm9FuQs9g8ejtltvBJBSLf57Yt" />
+                            <img loading="lazy" class="w-full h-full object-cover" data-alt="Group of passionate youth environmental activists..." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApUHZLyuFsRjsICRhx3TmW91_Ul1O2rhaWZwvIKIVkyv2fsfgjVVWGp4LwhhRy5x8RHh8CKaP8X_esA4SVwdrrG68fWNj5SGbZCSYht-EdInEqqESVWgTq36-ZZK8GC9beyAU8OvcFPCizLii8UQbmTkk8XBh0Ye7JgEH79wrwMY2UzUuuXncmAsycgfVOHXzXlA9-1y6cx2PAfnWnHulRoPPADmZm9FuQs9g8ejtltvBJBSLf57Yt" />
                         </div>
                     </div>
                     <div class="flex flex-col">

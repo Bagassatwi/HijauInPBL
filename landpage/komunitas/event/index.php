@@ -45,7 +45,7 @@ $eventDescription = ($event['description'] ?? '') ?: 'Deskripsi kegiatan belum t
 $eventLocation = ($event['location'] ?? '') ?: 'Lokasi belum tersedia';
 $communityName = $event['community_name'] ?? 'Komunitas';
 $communityCity = $event['community_city'] ?? '';
-$eventImage = ($event['image'] ?? '') ?: '/assets/komunitas/aksi.png';
+$eventImage = ($event['image'] ?? '') ?: '/assets/komunitas/aksi.webp';
 $participantCount = (int) ($event['participant_count'] ?? 0);
 $eventDate = $event && !empty($event['event_date']) ? new DateTime($event['event_date']) : null;
 if ($eventDate) {
@@ -177,13 +177,13 @@ include '../../includes/navbar.php';
                             <!-- Enrolled Relawan Counter with Avatar -->
                             <div class="flex items-center gap-3">
                                 <div class="hidden flex -space-x-2.5 overflow-hidden">
-                                    <img alt="Relawan 1"
+                                    <img loading="lazy" alt="Relawan 1"
                                         class="inline-block h-8 w-8 rounded-full ring-2 ring-white object-cover"
                                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeFyB-SS1eaXzTQc22546EKl5hJ3sHtwOSu7AQh5ywiYSoJc68zY-BTsrC7lxiuatJDaWrNNgzgqVIdmZ3UMDi4K9P-0l_TGq8jZrNKlo0wFECBMDTFdtdt-fcb1MlGQ9pioQOmRnoTpgtplZEiW4xzbjDoukVxNtqOIf5SzoSyx346lOyc5dnmnGCYJBV92OZV2xVwX_VLfOJCKeFZ1J4OzDIzRRBVJvc6p0Yuoo">
-                                    <img alt="Relawan 2"
+                                    <img loading="lazy" alt="Relawan 2"
                                         class="inline-block h-8 w-8 rounded-full ring-2 ring-white object-cover"
                                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbwdybnIUqxGth67i6MH709xgACIoI7tuLqKNAiGAy7kZVmF-B1BkgscQf4czcSo2QNzwq2_BIlQdIrshsbKrA3-Q8GRxCL3Z37ST3UtQ8p8S-sMkQDYHsblpBJw7PoEK2CKEojX_11Fi5naS8RY5a0hmv2gojyPP3l1iMipvrrO8loEeG27FbjqMzDLEtJqMZKWTWnXcmkE8KDl0Bm4WJH-G9ml3Oo1Ny4XhawJk">
-                                    <img alt="Relawan 3"
+                                    <img loading="lazy" alt="Relawan 3"
                                         class="inline-block h-8 w-8 rounded-full ring-2 ring-white object-cover"
                                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsNyTI0U05TuqbaQ29c9T-wz7Efnc7RLRHTyTrUU27PRhHX6JRlZKsm0N-LD5hpgriI5COlKanAy6VgJTcTs8ji1MjBPoSXUaZbKypxLiBzizgv6bpbiYGFyb19v70_qmJKYN5n4Lo1NAGoHj6nAfc_F-198Fz-bfzelEKwXhag5ithAj8k-yUvFs04pV4-E-MNvYj-JhKwYgMT6yNC_ELaUTOY96TO7NmSXabMqU">
                                 </div>
@@ -196,7 +196,7 @@ include '../../includes/navbar.php';
                     </div>
                     <!-- Right side image -->
                     <div class="lg:col-span-5 h-full flex items-center justify-center">
-                        <img src="<?= htmlspecialchars($eventImage) ?>"
+                        <img loading="lazy" src="<?= htmlspecialchars($eventImage) ?>"
                             alt="<?= htmlspecialchars($eventTitle) ?>"
                             class="w-full h-72 md:h-80 lg:h-full object-cover rounded-2xl shadow-sm border border-gray-100">
                     </div>
@@ -455,8 +455,8 @@ include '../../includes/navbar.php';
                         data-purpose="event-coordinator">
                         <h2 class="text-base font-bold text-gray-900 mb-4">Koordinator Kegiatan</h2>
                         <div class="flex items-center gap-3 mb-5">
-                            <img alt="<?= htmlspecialchars($event['coordinator_name'] ?? 'Panitia Komunitas') ?>" class="w-12 h-12 rounded-full object-cover ring-2 ring-emerald-100"
-                                src="<?= htmlspecialchars(($event['coordinator_avatar'] ?? '') ?: '/assets/avatar.png') ?>" />
+                            <img loading="lazy" alt="<?= htmlspecialchars($event['coordinator_name'] ?? 'Panitia Komunitas') ?>" class="w-12 h-12 rounded-full object-cover ring-2 ring-emerald-100"
+                                src="<?= htmlspecialchars(($event['coordinator_avatar'] ?? '') ?: '/assets/avatar.webp') ?>" />
                             <div>
                                 <div class="text-sm font-bold text-gray-900"><?= htmlspecialchars($event['coordinator_name'] ?? 'Panitia Komunitas') ?></div>
                                 <div class="text-xs text-gray-500"><?= htmlspecialchars($communityName) ?></div>
@@ -518,7 +518,7 @@ include '../../includes/navbar.php';
                     <i class="fa-solid fa-leaf text-hijau-600"></i>
                 </div>
                 <div class="max-w-xl aspect-[4/3] rounded-2xl overflow-hidden shadow-sm">
-                    <img alt="<?= htmlspecialchars($eventTitle) ?>" class="w-full h-full object-cover" src="<?= htmlspecialchars($eventImage) ?>">
+                    <img loading="lazy" alt="<?= htmlspecialchars($eventTitle) ?>" class="w-full h-full object-cover" src="<?= htmlspecialchars($eventImage) ?>">
                 </div>
             </section>
             <section class="hidden bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-sm" data-purpose="legacy-event-gallery" hidden>
@@ -537,25 +537,25 @@ include '../../includes/navbar.php';
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <!-- Photo 1 -->
                     <div class="aspect-[4/3] rounded-2xl overflow-hidden shadow-sm group">
-                        <img alt="Penanaman bibit di lereng bukit"
+                        <img loading="lazy" alt="Penanaman bibit di lereng bukit"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuA39pHIbxSgmA-exLKL_Zt2a0UQMYzPiDyGGNjPKKRcnoece56fZ_zJPij-TJoyHFqfZ3AaIBzF0Eg95um3xN4ZKNGBEwybTWdsEndnCGMnoN8g0aVP01MPstF89zoPqH6x27dx6dnqAzg2OI9kNPZJUII9NzfZhAgCIzTHKwJXhJc7AeZnnEAOzAt1eSF1ugNLPNm3M61PgfvodqIzsxuBz6ja8bq5amF6CDgppi8" />
                     </div>
                     <!-- Photo 2 -->
                     <div class="aspect-[4/3] rounded-2xl overflow-hidden shadow-sm group">
-                        <img alt="Relawan membawa bibit bersama-sama"
+                        <img loading="lazy" alt="Relawan membawa bibit bersama-sama"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYxNwBenLFRWGpDI1ebKseyHZWWQhQd0n1QKirexzwEyY9kNAqH5kKs9WWwAw50HC-GyXavko7mjZazHZ0v1kyMr7gV9HSC67zFnHYprqCRcIz7P0ZVo63oerQ4as9h4RFehKqg5Xbe5oajFLfGbzBHZd8NIQxW7FSFfMlcWTdKQe4l4kBPYtrxUYxSK6j3dy23DWRxTOtlx4psvQxcVkDr3lKXe1ycDxdrO_ewPU" />
                     </div>
                     <!-- Photo 3 -->
                     <div class="aspect-[4/3] rounded-2xl overflow-hidden shadow-sm group">
-                        <img alt="Briefing konservasi dan edukasi tanah"
+                        <img loading="lazy" alt="Briefing konservasi dan edukasi tanah"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuDig0UmBo5BBEq67EpAe0VJ2qA-qLJ1JZoSMoq7Dr6tKfxjFLroZnpVRaiJPowzcZQhNC96pgN0JC204L9vi2L0sNylYqWM199ecnjq5f7xpcCmdg0HVTHdz-Mm3Uku8Elr-SqhRmXFr5-_-QDlYcs7uOO-6HKs06yfjElh5bG9731hSVWNiGRmSv98Hu93as0qY5kmk6bX42Bp9ryak78WdmKhUgB_W7I5b5mVz00" />
                     </div>
                     <!-- Photo 4 -->
                     <div class="aspect-[4/3] rounded-2xl overflow-hidden shadow-sm group">
-                        <img alt="Foto kelompok relawan di area penanaman"
+                        <img loading="lazy" alt="Foto kelompok relawan di area penanaman"
                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuDabTt4NHA2qTNlRSTF2Xn6nO8nQUKe9bIDa8qerW8vy6Wy0FBGR-bxZ_0i_dzaRw8HMzfgVtCS70MhDXUSYtRLwOhhW8f4zXvHWfDe6o1iYNj8JfZI09V-Zta_eAotIauLyElMBcq1a52-IXIzn3mgA5tiTPKlsq4T_Xe4qDMEuSPKt1NcX8zEuEK56IxIXLrRFs-b2GOwUkGJQNcE1Z2qLkcdLR1Aqj6dJEXmMa0" />
                     </div>

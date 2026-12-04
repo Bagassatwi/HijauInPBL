@@ -9,7 +9,7 @@
       <div class="group flex items-center justify-between rounded-[20px] border border-[#EAECF0] px-6 py-5 transition hover:shadow-sm">
         <div class="flex flex-1 items-center gap-6">
           <div class="flex h-[82px] w-[82px] items-center justify-center rounded-full bg-[#EEF4EC]">
-            <img src="<?= htmlspecialchars($item['image']) ?>" alt="<?= htmlspecialchars($item['title']) ?>" class="w-[70px] h-[70px] object-contain" />
+            <img loading="lazy" src="<?= htmlspecialchars($item['image']) ?>" alt="<?= htmlspecialchars($item['title']) ?>" class="w-[70px] h-[70px] object-contain" />
           </div>
           <div>
             <h3 class="text-[20px] font-semibold text-[#101828]"><?= htmlspecialchars($item['title']) ?></h3>
@@ -22,7 +22,7 @@
         <div class="mr-8 flex flex-col items-end gap-4">
           <p class="text-[26px] font-semibold text-[#11773D]">+<?= htmlspecialchars($item['point']) ?> Poin</p>
           <div class="flex items-center gap-2 rounded-full bg-[#F8FAF8] px-4 py-2">
-            <img src="<?= htmlspecialchars($item['badgeImage']) ?>" alt="" class="w-[22px] h-[22px]" />
+            <img loading="lazy" src="<?= htmlspecialchars($item['badgeImage']) ?>" alt="" class="w-[22px] h-[22px]" />
             <span class="text-[15px] font-medium text-[#475467] whitespace-nowrap"><?= htmlspecialchars($item['badge']) ?></span>
           </div>
         </div>
@@ -32,11 +32,11 @@
   </div>
 
   <div class="relative mt-8 rounded-[28px] bg-[#F8FBF8] px-8 py-7 overflow-hidden">
-    <img src="/assets/challange/point.png" alt="" class="absolute right-5 top-0 w-[35px] h-[35px]" />
+    <img loading="lazy" src="/assets/challange/point.webp" alt="" class="absolute right-5 top-0 w-[35px] h-[35px]" />
     <h3 class="mb-6 text-[20px] font-semibold text-[#11773D]">Pencapaian Totalmu</h3>
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
       <div class="flex items-center gap-5 rounded-[20px] bg-white px-7 py-7">
-        <img src="/assets/challange/point.png" alt="" class="w-[52px] h-[52px]" />
+        <img loading="lazy" src="/assets/challange/point.webp" alt="" class="w-[52px] h-[52px]" />
         <div>
           <h4 class="text-[38px] font-semibold leading-none text-[#101828]"><?= number_format($completedChallengeTotalPoints, 0, ',', '.') ?></h4>
           <p class="mt-3 text-[16px] leading-7 text-[#475467]">Total Poin<br />Diperoleh</p>
@@ -44,7 +44,7 @@
       </div>
 
       <div class="flex items-center gap-5 rounded-[20px] bg-white px-7 py-7">
-        <img src="/assets/challange/t.png" alt="" class="w-[52px] h-[52px]" />
+        <img loading="lazy" src="/assets/challange/t.webp" alt="" class="w-[52px] h-[52px]" />
         <div>
           <h4 class="text-[38px] font-semibold leading-none text-[#101828]"><?= htmlspecialchars((string) $completedChallengeCount) ?></h4>
           <p class="mt-3 text-[16px] leading-7 text-[#475467]">Challenge<br />Selesai</p>
@@ -52,7 +52,7 @@
       </div>
 
       <div class="flex items-center gap-5 rounded-[20px] bg-white px-7 py-7">
-        <img src="/assets/challange/g.png" alt="" class="w-[52px] h-[52px]" />
+        <img loading="lazy" src="/assets/challange/g.webp" alt="" class="w-[52px] h-[52px]" />
         <div>
           <h4 class="text-[38px] font-semibold leading-none text-[#101828]"><?= htmlspecialchars((string) $userBadgeCount) ?></h4>
           <p class="mt-3 text-[16px] leading-7 text-[#475467]">Badge<br />Diperoleh</p>

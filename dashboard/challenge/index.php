@@ -28,14 +28,14 @@ $tagColorMap = [
 ];
 
 $badgeImageMap = [
-  'eco warrior' => '/assets/challange/ecowarrior.png',
-  'water saver' => '/assets/challange/water-saver.png',
-  'green starter' => '/assets/challange/green.png',
-  'earth lover' => '/assets/challange/earth.png',
-  'eco hero' => '/assets/challange/ecowarrior.png',
-  'energy saver' => '/assets/challange/listrik.png',
-  'plastic free' => '/assets/challange/30hari.png',
-  'default' => '/assets/challange/ecowarrior.png',
+  'eco warrior' => '/assets/challange/ecowarrior.webp',
+  'water saver' => '/assets/challange/water-saver.webp',
+  'green starter' => '/assets/challange/green.webp',
+  'earth lover' => '/assets/challange/earth.webp',
+  'eco hero' => '/assets/challange/ecowarrior.webp',
+  'energy saver' => '/assets/challange/listrik.webp',
+  'plastic free' => '/assets/challange/30hari.webp',
+  'default' => '/assets/challange/ecowarrior.webp',
 ];
 
 $monthMap = [
@@ -105,7 +105,7 @@ $completedChallenges = [];
 foreach ($challengeRows as $row) {
   $title = trim((string) ($row['title'] ?? 'Challenge'));
   $description = trim((string) ($row['description'] ?? 'Ikuti challenge ini untuk meningkatkan dampak positifmu.'));
-  $image = !empty($row['image']) ? $row['image'] : '/assets/challange/30hari.png';
+  $image = !empty($row['image']) ? $row['image'] : '/assets/challange/30hari.webp';
   $rewardPoint = (int) ($row['reward_point'] ?? 0);
   $duration = max(1, (int) ($row['duration'] ?? 30));
   $progress = (int) ($row['progress'] ?? 0);
@@ -245,10 +245,10 @@ $userBadges = $userBadgeStmt->fetchAll(PDO::FETCH_ASSOC);
 
 if (empty($userBadges)) {
   $userBadges = [
-    ['name' => 'Eco Warrior', 'image' => '/assets/challange/ecowarrior.png'],
-    ['name' => 'Water Saver', 'image' => '/assets/challange/water-saver.png'],
-    ['name' => 'Green Starter', 'image' => '/assets/challange/green.png'],
-    ['name' => 'Earth Lover', 'image' => '/assets/challange/earth.png'],
+    ['name' => 'Eco Warrior', 'image' => '/assets/challange/ecowarrior.webp'],
+    ['name' => 'Water Saver', 'image' => '/assets/challange/water-saver.webp'],
+    ['name' => 'Green Starter', 'image' => '/assets/challange/green.webp'],
+    ['name' => 'Earth Lover', 'image' => '/assets/challange/earth.webp'],
   ];
 }
 

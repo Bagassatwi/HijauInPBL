@@ -25,7 +25,7 @@ try {
 
         $activities[] = [
             'id' => $activity['id'],
-            'img' => $activity['image'] ?: '/assets/beranda/bersihpantai.png',
+            'img' => $activity['image'] ?: '/assets/beranda/bersihpantai.webp',
             'badge' => $activity['community_name'] ?: 'Komunitas Hijau',
             'title' => $activity['title'],
             'peserta' => number_format((int) $activity['participant_count'], 0, ',', '.') . ' peserta',
@@ -40,32 +40,32 @@ try {
 
 $testimonies = [
     [
-        "avatar" => "/assets/ava2.jpg",
+        "avatar" => "/assets/ava2.webp",
         "name" => "Sinta Putri",
         "text" => '"HijauIn membantuku lebih sadar dan konsisten menjaga lingkungan setiap hari."',
     ],
     [
-        "avatar" => "/assets/ava1.jpg",
+        "avatar" => "/assets/ava1.webp",
         "name" => "Budi Santoso",
         "text" => '"Challenge-nya seru dan komunitasnya positif banget!"',
     ],
     [
-        "avatar" => "/assets/ava3.jpg",
+        "avatar" => "/assets/ava3.webp",
         "name" => "Andi Pratama",
         "text" => '"Fitur Eco Score bikin aku lebih termotivasi melakukan aksi ramah lingkungan setiap hari."',
     ],
     [
-        "avatar" => "/assets/ava4.jpg",
+        "avatar" => "/assets/ava4.webp",
         "name" => "Rina Maharani",
         "text" => '"Komunitasnya aktif dan banyak kegiatan seru yang membuatku semakin peduli pada lingkungan."',
     ],
     [
-        "avatar" => "/assets/ava6.jpg",
+        "avatar" => "/assets/ava6.webp",
         "name" => "Dewi Lestari",
         "text" => '"AI Rekomendasi sangat membantu memberikan ide sederhana untuk hidup lebih berkelanjutan."',
     ],
     [
-        "avatar" => "/assets/ava5.jpg",
+        "avatar" => "/assets/ava5.webp",
         "name" => "Fajar Nugroho",
         "text" => '"Aplikasinya mudah digunakan dan challenge mingguan membuatku semakin semangat menjaga bumi."',
     ],
@@ -123,36 +123,36 @@ $slides = array_chunk($testimonies, 2);
                             Belum ada kegiatan komunitas yang tersedia.
                         </div>
                     <?php else: ?>
-                    <?php foreach ($activities as $index => $item):
-                        $delay = $index * 150;
+                        <?php foreach ($activities as $index => $item):
+                            $delay = $index * 150;
                         ?>
-                        <a href="/landpage/komunitas/event?slug=<?= rawurlencode((string) $item['id']) ?>" data-aos="fade-up" data-aos-delay="<?= $delay ?>" class="group block">
-                            <div class="relative overflow-hidden rounded-2xl">
-                                <div class="relative h-[150px] w-full">
-                                    <img src="<?= htmlspecialchars($item['img']) ?>" alt="<?= htmlspecialchars($item['title']) ?>"
-                                        class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                            <a href="/landpage/komunitas/event?slug=<?= rawurlencode((string) $item['id']) ?>" data-aos="fade-up" data-aos-delay="<?= $delay ?>" class="group block">
+                                <div class="relative overflow-hidden rounded-2xl">
+                                    <div class="relative h-[150px] w-full">
+                                        <img loading="lazy" src="<?= htmlspecialchars($item['img']) ?>" alt="<?= htmlspecialchars($item['title']) ?>"
+                                            class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                                    </div>
+                                    <span
+                                        class="absolute bottom-3 left-3 rounded-full bg-[#E8F7EB] px-3 py-1 text-[11px] font-semibold text-[#076635]">
+                                        <?= htmlspecialchars($item['badge']) ?>
+                                    </span>
                                 </div>
-                                <span
-                                    class="absolute bottom-3 left-3 rounded-full bg-[#E8F7EB] px-3 py-1 text-[11px] font-semibold text-[#076635]">
-                                    <?= htmlspecialchars($item['badge']) ?>
-                                </span>
-                            </div>
 
-                            <h4 class="mt-4 text-[16px] font-semibold text-[#0B0F1F]">
-                                <?= htmlspecialchars($item['title']) ?>
-                            </h4>
+                                <h4 class="mt-4 text-[16px] font-semibold text-[#0B0F1F]">
+                                    <?= htmlspecialchars($item['title']) ?>
+                                </h4>
 
-                            <div class="mt-2 flex items-center gap-2 text-[13px] text-[#22A75D]">
-                                <i class="fa-solid fa-users"></i>
-                                <?= htmlspecialchars($item['peserta']) ?>
-                            </div>
+                                <div class="mt-2 flex items-center gap-2 text-[13px] text-[#22A75D]">
+                                    <i class="fa-solid fa-users"></i>
+                                    <?= htmlspecialchars($item['peserta']) ?>
+                                </div>
 
-                            <div class="mt-1 flex items-center gap-2 text-[13px] text-[#667085]">
-                                <i class="fa-solid fa-calendar-alt"></i>
-                                <?= htmlspecialchars($item['date']) ?>
-                            </div>
-                        </a>
-                    <?php endforeach; ?>
+                                <div class="mt-1 flex items-center gap-2 text-[13px] text-[#667085]">
+                                    <i class="fa-solid fa-calendar-alt"></i>
+                                    <?= htmlspecialchars($item['date']) ?>
+                                </div>
+                            </a>
+                        <?php endforeach; ?>
                     <?php endif; ?>
                 </div>
             </div>
@@ -168,11 +168,11 @@ $slides = array_chunk($testimonies, 2);
                             <div class="min-w-full space-y-5">
                                 <?php foreach ($group as $cardIndex => $item):
                                     $cardDelay = $cardIndex * 150;
-                                    ?>
+                                ?>
                                     <div data-aos="fade-left" data-aos-delay="<?= $cardDelay ?>"
                                         class="rounded-2xl bg-[#FCFCFC] p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
                                         <div class="flex items-start gap-4">
-                                            <img src="<?= $item['avatar'] ?>" alt="<?= $item['name'] ?>" width="52" height="52"
+                                            <img loading="lazy" src="<?= $item['avatar'] ?>" alt="<?= $item['name'] ?>" width="52" height="52"
                                                 class="rounded-full object-cover" />
 
                                             <div class="flex-1">

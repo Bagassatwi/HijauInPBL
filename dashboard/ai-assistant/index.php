@@ -39,7 +39,7 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
   <!-- Hero Section -->
   <div class="relative overflow-hidden rounded-3xl border border-[#EAECF0] bg-gradient-to-r from-white via-[#FCFEFC] to-[#F2F9F3] px-8 py-7">
     <div class="absolute right-0 top-0 h-full w-[48%] hidden md:block">
-      <img src="/assets/ai/main.png" alt="Eco AI" class="w-full h-full object-contain object-right" />
+      <img loading="lazy" src="/assets/ai/main.webp" alt="Eco AI" class="w-full h-full object-contain object-right" />
     </div>
 
     <div class="relative z-10 max-w-full md:max-w-[58%]">
@@ -70,13 +70,13 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
       <!-- Suggestions -->
       <div class="mt-5 flex flex-wrap gap-3">
         <button type="button" class="suggestion-btn flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2 text-base font-semibold text-gray-700 hover:border-[#11773D] hover:bg-gray-50" data-text="Cara mengurangi sampah plastik">
-          <img src="/assets/edukasi/daur.png" alt="" class="w-4 h-4" /> Cara mengurangi sampah plastik
+          <img loading="lazy" src="/assets/edukasi/daur.webp" alt="" class="w-4 h-4" /> Cara mengurangi sampah plastik
         </button>
         <button type="button" class="suggestion-btn flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2 text-base font-semibold text-gray-700 hover:border-[#11773D] hover:bg-gray-50" data-text="Tips hemat energi di rumah">
-          <img src="/assets/petir.png" alt="" class="w-4 h-4" /> Tips hemat energi di rumah
+          <img loading="lazy" src="/assets/petir.webp" alt="" class="w-4 h-4" /> Tips hemat energi di rumah
         </button>
         <button type="button" class="suggestion-btn flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2 text-base font-semibold text-gray-700 hover:border-[#11773D] hover:bg-gray-50" data-text="Manfaat naik sepeda">
-          <img src="/assets/dashboard-komunitas/bike.png" alt="" class="w-4 h-4" /> Manfaat naik sepeda
+          <img loading="lazy" src="/assets/dashboard-komunitas/bike.webp" alt="" class="w-4 h-4" /> Manfaat naik sepeda
         </button>
         <button type="button" class="suggestion-btn flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2 text-base font-semibold text-gray-700 hover:border-[#11773D] hover:bg-gray-50" data-text="Berikan rekomendasi gaya hidup hijau lainnya">
           <span class="text-xs text-[#11773D]">➔</span> Lainnya
@@ -96,31 +96,31 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
 
     <div class="grid grid-cols-1 gap-6 md:grid-cols-3 xl:grid-cols-5">
       <div class="flex flex-col items-center rounded-[20px] border border-[#F2F4F7] bg-[#FCFCFC] px-6 py-8 text-center">
-        <img src="/assets/ai/scan.png" alt="Scan" class="mb-6 h-[58px] w-[58px] object-contain" />
+        <img loading="lazy" src="/assets/ai/scan.webp" alt="Scan" class="mb-6 h-[58px] w-[58px] object-contain" />
         <h4 class="text-[22px] font-semibold text-[#0B0F1F]">Scan Sampah</h4>
         <p class="mt-4 text-[16px] leading-8 text-[#667085]">Scan jenis sampah dan dapatkan cara pengelolaan yang tepat.</p>
       </div>
 
       <div class="flex flex-col items-center rounded-[20px] border border-[#F2F4F7] bg-[#FCFCFC] px-6 py-8 text-center">
-        <img src="/assets/ai/analisis.png" alt="Analisis" class="mb-6 h-[58px] w-[58px] object-contain" />
+        <img loading="lazy" src="/assets/ai/analisis.webp" alt="Analisis" class="mb-6 h-[58px] w-[58px] object-contain" />
         <h4 class="text-[22px] font-semibold text-[#0B0F1F]">Analisis Aktivitas</h4>
         <p class="mt-4 text-[16px] leading-8 text-[#667085]">Upload foto aktivitas hijau dan AI akan menganalisisnya.</p>
       </div>
 
       <div class="flex flex-col items-center rounded-[20px] border border-[#F2F4F7] bg-[#FCFCFC] px-6 py-8 text-center">
-        <img src="/assets/ai/tanya.png" alt="Tanya" class="mb-6 h-[58px] w-[58px] object-contain" />
+        <img loading="lazy" src="/assets/ai/tanya.webp" alt="Tanya" class="mb-6 h-[58px] w-[58px] object-contain" />
         <h4 class="text-[22px] font-semibold text-[#0B0F1F]">Tanya Green Coach</h4>
         <p class="mt-4 text-[16px] leading-8 text-[#667085]">Tanyakan seputar gaya hidup hijau dan dapatkan jawabannya.</p>
       </div>
 
       <div class="flex flex-col items-center rounded-[20px] border border-[#F2F4F7] bg-[#FCFCFC] px-6 py-8 text-center">
-        <img src="/assets/ai/insight.png" alt="Insight" class="mb-6 h-[58px] w-[58px] object-contain" />
+        <img loading="lazy" src="/assets/ai/insight.webp" alt="Insight" class="mb-6 h-[58px] w-[58px] object-contain" />
         <h4 class="text-[22px] font-semibold text-[#0B0F1F]">Insight Mingguan</h4>
         <p class="mt-4 text-[16px] leading-8 text-[#667085]">AI akan merangkum kebiasaanmu dan memberi insight bermanfaat.</p>
       </div>
 
       <div class="flex flex-col items-center rounded-[20px] border border-[#F2F4F7] bg-[#FCFCFC] px-6 py-8 text-center">
-        <img src="/assets/ai/rekomendasi.png" alt="Rekomendasi" class="mb-6 h-[58px] w-[58px] object-contain" />
+        <img loading="lazy" src="/assets/ai/rekomendasi.webp" alt="Rekomendasi" class="mb-6 h-[58px] w-[58px] object-contain" />
         <h4 class="text-[22px] font-semibold text-[#0B0F1F]">Rekomendasi</h4>
         <p class="mt-4 text-[16px] leading-8 text-[#667085]">Dapatkan rekomendasi aksi dan challenge yang cocok untukmu.</p>
       </div>
@@ -149,7 +149,7 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
             </div>
           <?php else: ?>
             <div class="flex items-start gap-3">
-              <img src="/assets/ai/robot.png" alt="Eco AI" class="mt-1 h-[38px] w-[38px] shrink-0 object-contain" />
+              <img loading="lazy" src="/assets/ai/robot.webp" alt="Eco AI" class="mt-1 h-[38px] w-[38px] shrink-0 object-contain" />
               <div class="max-w-[72%] rounded-[20px] bg-gray-200 px-5 py-4 markdown-body text-[16px] leading-relaxed text-gray-800">
                 <?= htmlspecialchars($msg['content']) ?>
               </div>
@@ -188,7 +188,7 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
         <h3 class="mb-4 text-lg font-bold text-gray-800">Scan Sampah dengan AI</h3>
         <div class="group flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-gray-200 bg-[#F8F9F5] p-6 text-center">
           <div class="mb-6 flex h-24 w-24 items-center justify-center rounded-full bg-[#EEF8F0]">
-            <img src="/assets/ai/scansampah.png" alt="Scan Camera" class="h-[62px] w-[62px] object-contain" />
+            <img loading="lazy" src="/assets/ai/scansampah.webp" alt="Scan Camera" class="h-[62px] w-[62px] object-contain" />
           </div>
           <p class="mb-6 text-base font-medium leading-relaxed text-gray-600">
             Upload foto sampah untuk mengetahui jenisnya dan cara pengelolaan yang tepat.
@@ -224,7 +224,7 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
   <!-- Footer Banner -->
   <div class="flex items-center justify-between rounded-3xl border border-[#EAECF0] bg-white px-8 py-7">
     <div class="flex w-[60%] items-center gap-6">
-      <img src="/assets/ai/tahukahkamu.png" alt="Earth" class="h-[120px] w-[120px] object-contain shrink-0" />
+      <img loading="lazy" src="/assets/ai/tahukahkamu.webp" alt="Earth" class="h-[120px] w-[120px] object-contain shrink-0" />
       <div>
         <h3 class="mb-2 text-[22px] font-semibold text-[#0B0F1F]">Tahukah kamu?</h3>
         <p class="text-[16px] leading-7 text-[#475467]">
@@ -234,7 +234,7 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
     </div>
     <div class="h-20 w-px bg-[#EAECF0]"></div>
     <div class="flex items-center gap-4">
-      <img src="/assets/ai/da.png" alt="Leaf" class="h-10 w-10 object-contain" />
+      <img loading="lazy" src="/assets/ai/da.webp" alt="Leaf" class="h-10 w-10 object-contain" />
       <div>
         <h4 class="text-[18px] font-semibold text-[#11773D]">Bersama HijauIn,</h4>
         <p class="text-[15px] text-[#475467]">kita ciptakan bumi yang lebih baik.</p>
@@ -255,7 +255,7 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
     <div class="grid gap-5 md:grid-cols-2 h-auto">
       <div class="rounded-2xl border border-[#EAECF0] bg-[#F8F9F5] p-4">
         <div id="scanPreviewWrap" class="hidden overflow-hidden rounded-2xl border border-[#E6F4EB] bg-white">
-          <img id="scanPreview" src="" alt="Preview sampah" class="h-80 w-full object-cover" />
+          <img loading="lazy" id="scanPreview" src="" alt="Preview sampah" class="h-80 w-full object-cover" />
         </div>
         <div id="scanEmptyState" class="flex h-80 items-center justify-center rounded-2xl border-2 border-dashed border-[#D0D5DD] text-center text-sm text-[#667085]">
           Belum ada foto. Pilih gambar sampah untuk mulai analisis.
@@ -315,7 +315,7 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
         row.innerHTML = `
           <div class="flex items-center gap-4">
             <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F8FAF8]">
-              <img src="/assets/ai/rekomendasi.png" class="h-6 w-6 object-contain" alt="" />
+              <img loading="lazy" src="/assets/ai/rekomendasi.webp" class="h-6 w-6 object-contain" alt="" />
             </div>
             <div>
               <h4 class="text-[16px] font-semibold text-[#0B0F1F]">${escapeHtml(item.title || "Rekomendasi")}</h4>
@@ -513,7 +513,7 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
         const aiDiv = document.createElement("div");
         aiDiv.className = "flex items-start gap-3";
         aiDiv.innerHTML = `
-                <img src="/assets/ai/robot.png" alt="Eco AI" class="mt-1 h-[38px] w-[38px] shrink-0 object-contain" />
+                <img loading="lazy" src="/assets/ai/robot.webp" alt="Eco AI" class="mt-1 h-[38px] w-[38px] shrink-0 object-contain" />
                 <div class="max-w-[72%] rounded-[20px] bg-gray-200 px-5 py-4 markdown-body text-[16px] leading-relaxed text-gray-800">
                     ${marked.parse(aiText)}
                 </div>

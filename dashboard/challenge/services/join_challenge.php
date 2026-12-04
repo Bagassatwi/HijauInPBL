@@ -1,7 +1,7 @@
 <?php
 
 header('Content-Type: application/json');
-session_start();
+;
 require_once APP_DIR . '/utils/connection.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

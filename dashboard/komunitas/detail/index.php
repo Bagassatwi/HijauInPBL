@@ -13,7 +13,7 @@ if (!$community) {
     'name' => 'Komunitas Tidak Ditemukan',
     'description' => 'Komunitas yang Anda cari tidak tersedia atau belum dibuat.',
     'city' => 'Indonesia',
-    'image' => '/assets/dashboard-komunitas/bumi.png',
+    'image' => '/assets/dashboard-komunitas/bumi.webp',
     'member_count' => 0,
     'created_at' => date('Y-m-d H:i:s'),
     'caption' => 'Komunitas tidak tersedia.',
@@ -82,7 +82,7 @@ try {
 }
 
 $memberCount = (int) ($community['member_count'] ?? count($communityMembers));
-$websiteBanner = $community['image'] ?: '/assets/dashboard-komunitas/bumi.png';
+$websiteBanner = $community['image'] ?: '/assets/dashboard-komunitas/bumi.webp';
 $communityJoinedAt = $community['created_at'] ? date('d M Y', strtotime($community['created_at'])) : 'Baru dibuat';
 $communityDescription = $community['description'] ?: ($community['caption'] ?: 'Komunitas ramah lingkungan.');
 $userId = $_SESSION['user']['id'] ?? '';
@@ -99,9 +99,9 @@ $weeklyChartData = [
 ];
 
 $upcomingEvents = [
-  ['img' => '/assets/dashboard-komunitas/plant.png', 'title' => 'Aksi Tanam Pohon', 'date' => '25 Mei 2025', 'loc' => 'Bogor, Jawa Barat', 'participants' => '125 peserta'],
-  ['img' => '/assets/dashboard-komunitas/clean.png', 'title' => 'Bersih Pantai Bersama', 'date' => '8 Juni 2025', 'loc' => 'Bali', 'participants' => '210 peserta'],
-  ['img' => '/assets/dashboard-komunitas/energy.png', 'title' => 'Workshop Zero Waste', 'date' => '15 Juni 2025', 'loc' => 'Online (Zoom)', 'participants' => '150 peserta'],
+  ['img' => '/assets/dashboard-komunitas/plant.webp', 'title' => 'Aksi Tanam Pohon', 'date' => '25 Mei 2025', 'loc' => 'Bogor, Jawa Barat', 'participants' => '125 peserta'],
+  ['img' => '/assets/dashboard-komunitas/clean.webp', 'title' => 'Bersih Pantai Bersama', 'date' => '8 Juni 2025', 'loc' => 'Bali', 'participants' => '210 peserta'],
+  ['img' => '/assets/dashboard-komunitas/energy.webp', 'title' => 'Workshop Zero Waste', 'date' => '15 Juni 2025', 'loc' => 'Online (Zoom)', 'participants' => '150 peserta'],
 ];
 
 $isCommunityOwner = isCommunityOwner($userId, $community);
@@ -123,14 +123,14 @@ ensureCommunityFeatureSchema();
   <!-- Community Header Card -->
   <div class="rounded-3xl overflow-hidden bg-white shadow-sm">
     <div class="h-75 relative w-full">
-      <img src="<?= htmlspecialchars($websiteBanner) ?>" alt="Banner" class="w-full h-64 object-cover" />
+      <img loading="lazy" src="<?= htmlspecialchars($websiteBanner) ?>" alt="Banner" class="w-full h-64 object-cover" />
     </div>
 
     <div class="relative px-8 pt-4 pb-8">
       <div class="lg:flex-row lg:items-end flex flex-col items-start justify-between gap-6">
         <div class="lg:flex-row lg:items-center lg:-mt-20 relative flex flex-col items-start gap-6 -mt-24">
           <div class="shrink-0 relative z-10 w-40 h-40 overflow-hidden bg-white border-4 border-white rounded-full shadow-sm">
-            <img src="<?= htmlspecialchars($websiteBanner) ?>" alt="Avatar" class="object-cover w-full h-full" />
+            <img loading="lazy" src="<?= htmlspecialchars($websiteBanner) ?>" alt="Avatar" class="object-cover w-full h-full" />
           </div>
           <div class="lg:mt-16 flex flex-col gap-2 mt-4">
             <h1 class="flex items-center gap-2 text-3xl font-extrabold text-gray-800">
@@ -203,7 +203,7 @@ ensureCommunityFeatureSchema();
                   <div class="community-post flex flex-col gap-4 pb-8 border-b border-gray-100" data-post-id="<?= htmlspecialchars((string) $post['id']) ?>">
                     <div class="flex items-start justify-between">
                       <div class="flex items-center gap-3">
-                        <img src="<?= htmlspecialchars($post['user_avatar'] ?: '/assets/ava1.jpg') ?>" alt="" class="object-cover w-12 h-12 rounded-full" />
+                        <img loading="lazy" src="<?= htmlspecialchars($post['user_avatar'] ?: '/assets/ava1.webp') ?>" alt="" class="object-cover w-12 h-12 rounded-full" />
                         <div>
                           <div class="flex items-center gap-2">
                             <h4 class="text-lg font-bold text-gray-800"><?= htmlspecialchars($post['user_name'] ?: 'Anggota') ?></h4>
@@ -215,7 +215,7 @@ ensureCommunityFeatureSchema();
                     </div>
                     <p class="text-base font-medium leading-relaxed text-gray-800"><?= nl2br(htmlspecialchars($post['caption'] ?? '')) ?></p>
                     <?php if (!empty($post['image'])): ?>
-                      <img src="<?= htmlspecialchars($post['image']) ?>" alt="Post" class="h-40 w-full rounded-xl object-cover" />
+                      <img loading="lazy" src="<?= htmlspecialchars($post['image']) ?>" alt="Post" class="h-40 w-full rounded-xl object-cover" />
                     <?php endif; ?>
                     <div class="flex items-center gap-6 text-sm text-gray-500">
                       <button type="button" class="post-like-btn <?= !empty($post['user_liked']) ? 'text-red-500' : '' ?>" data-post-id="<?= htmlspecialchars((string) $post['id']) ?>">❤️ <span><?= (int) ($post['like_count'] ?? 0) ?></span></button>
@@ -269,7 +269,7 @@ ensureCommunityFeatureSchema();
                 <?php foreach ($communityEvents as $event): ?>
                   <div class="rounded-2xl p-4 border border-gray-100">
                     <div class="flex items-center gap-4">
-                      <img src="<?= htmlspecialchars($event['image'] ?: '/assets/dashboard-komunitas/plant.png') ?>" alt="" class="w-16 h-16 rounded-xl object-cover" />
+                      <img loading="lazy" src="<?= htmlspecialchars($event['image'] ?: '/assets/dashboard-komunitas/plant.webp') ?>" alt="" class="w-16 h-16 rounded-xl object-cover" />
                       <div class="flex-1">
                         <p class="text-lg font-bold text-gray-800"><?= htmlspecialchars($event['title']) ?></p>
                         <p class="text-sm text-gray-500">📅 <?= $event['event_date'] ? htmlspecialchars(date('d M Y H:i', strtotime($event['event_date']))) : 'Tanggal belum ditentukan' ?></p>
@@ -294,7 +294,7 @@ ensureCommunityFeatureSchema();
               <?php else: ?>
                 <?php foreach ($communityMembersDetailed as $index => $member): ?>
                   <div class="flex items-center gap-4 p-4 rounded-2xl border border-gray-100">
-                    <img src="<?= htmlspecialchars($member['avatar_url'] ?: '/assets/ava1.jpg') ?>" alt="" class="h-12 w-12 rounded-full object-cover" />
+                    <img loading="lazy" src="<?= htmlspecialchars($member['avatar_url'] ?: '/assets/ava1.webp') ?>" alt="" class="h-12 w-12 rounded-full object-cover" />
                     <div class="flex-1 min-w-0">
                       <div class="text-sm font-bold text-gray-800"><?= htmlspecialchars($member['full_name'] ?: 'Anggota') ?></div>
                       <div class="text-xs text-gray-500">Eco Score: <?= (int)($member['eco_score'] ?? 0) ?> • <?= $member['role'] === 'owner' ? 'Pemilik' : 'Anggota' ?></div>
@@ -320,7 +320,7 @@ ensureCommunityFeatureSchema();
               <?php else: ?>
                 <?php foreach ($communityLeaderboard as $index => $member): ?>
                   <div class="flex items-center gap-4 p-4 rounded-2xl border border-gray-100">
-                    <img src="<?= htmlspecialchars($member['avatar_url'] ?: '/assets/ava1.jpg') ?>" alt="" class="h-12 w-12 rounded-full object-cover" />
+                    <img loading="lazy" src="<?= htmlspecialchars($member['avatar_url'] ?: '/assets/ava1.webp') ?>" alt="" class="h-12 w-12 rounded-full object-cover" />
                     <div class="flex-1 min-w-0">
                       <div class="text-sm font-bold text-gray-800"><?= htmlspecialchars($member['full_name'] ?: 'Anggota') ?></div>
                       <div class="text-xs text-gray-500">Eco Score: <?= (int) ($member['eco_score'] ?? 0) ?></div>
@@ -380,7 +380,7 @@ ensureCommunityFeatureSchema();
           <?php else: ?>
             <?php foreach ($communityMembers as $index => $member): ?>
               <div class="flex items-center gap-4">
-                <img src="<?= htmlspecialchars($member['avatar_url'] ?: '/assets/ava1.jpg') ?>" alt="" class="h-12 w-12 rounded-full object-cover" />
+                <img loading="lazy" src="<?= htmlspecialchars($member['avatar_url'] ?: '/assets/ava1.webp') ?>" alt="" class="h-12 w-12 rounded-full object-cover" />
                 <div class="flex-1 min-w-0">
                   <div class="text-sm font-bold text-gray-800"><?= htmlspecialchars($member['full_name'] ?: 'Anggota') ?></div>
                   <div class="text-xs text-gray-500">Eco Score: <?= (int) ($member['eco_score'] ?? 0) ?></div>
@@ -397,7 +397,7 @@ ensureCommunityFeatureSchema();
         <div class="flex flex-col gap-5">
           <?php foreach ($upcomingEvents as $ev): ?>
             <div class="flex items-center gap-4">
-              <img src="<?= htmlspecialchars($ev['img']) ?>" alt="" class="w-20 h-20 rounded-xl object-cover shrink-0" />
+              <img loading="lazy" src="<?= htmlspecialchars($ev['img']) ?>" alt="" class="w-20 h-20 rounded-xl object-cover shrink-0" />
               <div>
                 <div class="text-base font-bold text-gray-800"><?= htmlspecialchars($ev['title']) ?></div>
                 <div class="text-sm text-gray-500 font-medium">📅 <?= htmlspecialchars($ev['date']) ?></div>

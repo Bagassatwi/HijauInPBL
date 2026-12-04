@@ -1,12 +1,12 @@
 <?php
 
-// session_start();
+// ;
 require_once APP_DIR . '/utils/connection.php';
 
 function formatCommunityRow(array $community): array {
   return [
     'id' => $community['id'] ?? null,
-    'image' => $community['image'] ?: '/assets/dashboard-komunitas/bumi.png',
+    'image' => $community['image'] ?: '/assets/dashboard-komunitas/bumi.webp',
     'title' => $community['name'] ?: 'Komunitas',
     'members' => number_format((int) ($community['member_count'] ?? $community['joined_members'] ?? 0), 0, ',', '.'),
     'desc' => $community['description'] ?: ($community['caption'] ?: 'Komunitas ramah lingkungan.'),
@@ -153,8 +153,8 @@ function fetchCommunityPosts(string $userId = ''): array {
       return [
         'id' => $row['id'] ?? null,
         'community_id' => $row['community_id'] ?? null,
-        'avatar' => $row['user_avatar'] ?: '/assets/ava1.jpg',
-        'image' => $row['image'] ?: '/assets/dashboard-komunitas/post1.png',
+        'avatar' => $row['user_avatar'] ?: '/assets/ava1.webp',
+        'image' => $row['image'] ?: '/assets/dashboard-komunitas/post1.webp',
         'name' => $row['user_name'] ?: 'Anggota Komunitas',
         'badge' => 'Eco Contributor',
         'community' => $row['community_name'] ?: 'Komunitas',
@@ -282,7 +282,7 @@ function fetchTopCommunityContributors(int $limit = 5): array {
     return array_map(function (array $row): array {
       return [
         'rank' => 0,
-        'avatar' => $row['avatar_url'] ?: '/assets/ava1.jpg',
+        'avatar' => $row['avatar_url'] ?: '/assets/ava1.webp',
         'name' => $row['full_name'] ?: 'Kontributor',
         'badge' => 'Eco Contributor',
         'score' => (string) ($row['eco_score'] ?? 0),
@@ -340,7 +340,7 @@ function createCommunity(string $userId, array $payload): array {
 
   $description = trim((string) ($payload['description'] ?? ''));
   $city = trim((string) ($payload['city'] ?? '')) ?: 'Indonesia';
-  $image = trim((string) ($payload['image'] ?? '')) ?: '/assets/dashboard-komunitas/bumi.png';
+  $image = trim((string) ($payload['image'] ?? '')) ?: '/assets/dashboard-komunitas/bumi.webp';
   $tagsRaw = trim((string) ($payload['tags'] ?? ''));
   $tags = array_values(array_filter(array_map('trim', preg_split('/[,;]/', $tagsRaw) ?: []), fn($tag) => $tag !== ''));
 
@@ -506,7 +506,7 @@ function updateCommunity(string $userId, string $communityId, array $payload): a
   if ($name === '') return ['success' => false, 'message' => 'Nama komunitas wajib diisi.'];
   $description = trim((string) ($payload['description'] ?? ''));
   $city = trim((string) ($payload['city'] ?? '')) ?: 'Indonesia';
-  $image = trim((string) ($payload['image'] ?? '')) ?: '/assets/dashboard-komunitas/bumi.png';
+  $image = trim((string) ($payload['image'] ?? '')) ?: '/assets/dashboard-komunitas/bumi.webp';
   $tags = array_values(array_filter(array_map('trim', preg_split('/[,;]/', (string) ($payload['tags'] ?? '')) ?: [])));
 
   try {

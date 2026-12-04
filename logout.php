@@ -1,5 +1,5 @@
 <?php
-session_start();
+;
 require_once __DIR__ . '/utils/connection.php';
 
 if (isset($_SESSION['refresh_token'])) {

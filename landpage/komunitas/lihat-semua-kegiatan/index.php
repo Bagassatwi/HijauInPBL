@@ -339,8 +339,8 @@ $paginationUrl = static function (int $page) use ($searchTerm): string {
                         <article class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
                             <a href="/landpage/komunitas/event?slug=<?= rawurlencode((string) $event['id']) ?>" class="block">
                                 <div class="relative w-full h-40 overflow-hidden bg-surface-container">
-                                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                        src="<?= htmlspecialchars($event['image'] ?: '/assets/komunitas/aksi.png') ?>"
+                                    <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                        src="<?= htmlspecialchars($event['image'] ?: '/assets/komunitas/aksi.webp') ?>"
                                         alt="<?= htmlspecialchars($event['title']) ?>" />
                                     <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
                                     <span class="absolute top-3 left-3 max-w-[70%] truncate px-2.5 py-1 rounded-full bg-surface-container-lowest/90 text-primary text-label-sm font-bold shadow-sm">
@@ -387,7 +387,7 @@ $paginationUrl = static function (int $page) use ($searchTerm): string {
                         <div>
                             <!-- Thumbnail Header with Badge -->
                             <div class="relative w-full h-40 overflow-hidden bg-surface-container">
-                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     data-alt="A clean vibrant photo of enthusiastic Indonesian university students planting native trees around a modern eco-friendly campus library under bright tropical sunshine, wearing emerald green vests with lush tropical foliage and clean architectural lines."
                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4vjO3o5glpVDZMwpIlArxxzTXIzN-jkkJcunMQ2G2Tx6xtSYxU7uUZDi315uautzwHaso-SVGhdKdZuEVw5dEw4VYlgFIcuHa5hK5Nh90SCcmq6Fo5QYPWYGPY-jmOZbrM5D6vWhRNdo1xl63vXtwDoIg-i_Jom-Tmeqr3Un135Cr4QHc4p2i7L2z4qtW1HraT9OHGt74q1ZnJyQty2_NLyL7uFuDdpZwFB2Sa-c" />
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
@@ -446,7 +446,7 @@ $paginationUrl = static function (int $page) use ($searchTerm): string {
                         class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
                         <div>
                             <div class="relative w-full h-40 overflow-hidden bg-surface-container">
-                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     data-alt="A focused communal composting and bulk refill workshop in a modern minimalist community center in Bandung, showing wooden tables with neat glass jars, organic seeds, and participants learning sustainable living practices, bathed in soft morning light."
                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuD94yez5P9dO8T62kFc3sj8sAR84V5g3Vw6KFerQxrE77L86cWboUgmURdgZfjBZygvst3D5RbG6xOW2imJ03FhRhwA-H_D2zHYbfwSyu8O7xuujnZtb9BUD1jc61QtQybfQbpiyU2SjuH-3iwZBZo9bzk93yk7BOtXc2jRvuomXfDZ7ZBeMZVkSZH6aAdcqttsnaOzoLNW-qTo0-ZOUsHLO3Tr-t6Wd1aCcxvTEkI" />
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
@@ -500,7 +500,7 @@ $paginationUrl = static function (int $page) use ($searchTerm): string {
                         class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
                         <div>
                             <div class="relative w-full h-40 overflow-hidden bg-surface-container">
-                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     data-alt="An energetic urban gardening collective on a lush rooftop garden in central Jakarta with modern skyscrapers in soft focus background, young Indonesian adults tending raised vegetable planter beds with rich dark soil and thriving green mint."
                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuBr5w-sqgg0wkm-l000uPdlgozaHdpTkauDuUi-J7XOnA8JZt9tqjCpLJMvuSSo6a3msUl2y4KjjJe8_b8PNtiICF-drD4bqr-htD01cp5r9fvkw4Kl6m5djsVHejYVqiPtlD-1iaZnpz7Woy1FZlj1Tcz5C_dx09eCCHoEUQMy7EiaDyi0Q_gFE1-zCl0bUv8HiZgjn0cbAU-xvdXg8XzJ6rDiOFlfs2o5oyR35eY" />
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
@@ -554,7 +554,7 @@ $paginationUrl = static function (int $page) use ($searchTerm): string {
                         class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
                         <div>
                             <div class="relative w-full h-40 overflow-hidden bg-surface-container">
-                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     data-alt="A morning bike commute community gathered on an avenue lined with tropical banyan trees in Yogyakarta, smiling cyclists with helmets holding eco-canvases and metal water bottles in warm golden daylight."
                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHDURWvWFMwWnF4SHZ5UJ1K5EqnpEmACFNh1TwF1UjDVNTAkNB6Ce3lPdSxEfKv4U4yc0z56elwHqNGG2g2FVjptJbuHHyG0Uq9P7KQq9ETMR_KoH6bhl2kaQm61JJfYYjvg6t2Je-5xbvIZS3t7LiWlu_g3xTC5FpN8342A3HllmdHJMCSfujvQpYQbMAEJf06c7RBgRsCIg983GMqcNwTy6c_8VviB8Q4nW7bZU" />
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
@@ -608,7 +608,7 @@ $paginationUrl = static function (int $page) use ($searchTerm): string {
                         class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
                         <div>
                             <div class="relative w-full h-40 overflow-hidden bg-surface-container">
-                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     data-alt="A hillside reforestation drive in Sentul Bogor, volunteers in gardening boots planting native tree saplings across gentle misty slopes, soft green moss, rich volcanic earth, and morning overcast lighting."
                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuCG34jfzKNdOxEUA2Kr3reSXY3tIZtsGNVwAkRot_wutsbFsve5Otgdjn6K9IIa2blBjlKMYMUzIx1VLSXSFo9ZtYh3x0mkpUL9-Foi4C_IxCqNooXnhBPx7jG-AT4bNklsl9ovLu-AQeoDbo44DmRgDTX249tBNnK84MPFsoiLNOGYUHrwSsz92D1DBohZnNZ5uvKNrSBV6wAoznXgsSBoljNpx__mWdhQQCBDBNA" />
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
@@ -662,7 +662,7 @@ $paginationUrl = static function (int $page) use ($searchTerm): string {
                         class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
                         <div>
                             <div class="relative w-full h-40 overflow-hidden bg-surface-container">
-                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     data-alt="A clean beach cleanup squad at sunrise on a Balinese coastline, local youth and international eco volunteers gathering ocean plastic in woven burlap sacks along shimmering wet sand and calm turquoise waves."
                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6ixyoJqs-G4iTTlBTGBII0LNGTBYfJ46fTu_MoYmC_tPFXxTn8p9cKGjzquTLfeu8yFUSLG9OhJ5kdXVL1NzLBDq7f-2k9mfHTti9iamWKKcHoozL_ymMvUdQb2-0p2xohvLsqqtR5Xr4S4X61IAiuBzpjYVoSupUPJv2YqkCyyflC-w4kDgCt8xuUzOKloYKwaFOiDzMksspTTeX4DYw4SfvYDHWgKImal7SfOs" />
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
@@ -716,7 +716,7 @@ $paginationUrl = static function (int $page) use ($searchTerm): string {
                         class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
                         <div>
                             <div class="relative w-full h-40 overflow-hidden bg-surface-container">
-                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     data-alt="Young technology enthusiasts in an eco-innovation workshop analyzing miniature solar panels and renewable wind turbine models with bright natural window light in an Indonesian smart green incubator."
                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK4DI-82JFxwiSQSJMucqJGz3E385rcaiyLtgu7SPwHgUQ1d-TvKmb6vzkef8ihppGI8DHclzeEMBE3EnpdqUX86wDGlHI2trIclHmniI7uvQwBs2gy-ipk4ggIShZgDtgwYUQtQ2_jUjTpdrIqCTx_TNYUvPSTIzH8J4DsWkqvlZHJPW6Cc2J-mTISpbxhPr4vBFGS3CFCbWIkIZKDZOCliiaCYcRB-JF6GleNmE" />
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">
@@ -770,7 +770,7 @@ $paginationUrl = static function (int $page) use ($searchTerm): string {
                         class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col justify-between">
                         <div>
                             <div class="relative w-full h-40 overflow-hidden bg-surface-container">
-                                <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                     data-alt="A sunny neighborhood communal permaculture garden in Surabaya, featuring a neat row of hydroponic lettuces and community members picking fresh leafy vegetables into bamboo baskets."
                                     src="https://lh3.googleusercontent.com/aida-public/AB6AXuC615rQCc57J0LS7zXgt56w7Qkj7w1onFLm_jy-XqlXFaHZ6Ymmm3YnNQISI0vLUbA-Rq-viDSknhu0ds5XeQio98V4g1aeFuWf7yzxMj8Z20_rdnwaD8Gxg1e4IJJWhKQVSuSKu-cpFdC4MUHkej40trkGrXappcRRh-ktSckK_u4IUl_ijd4ZRRojhU8TBFL4JIoo5ti_n7nK9NLTZdlrgbhRkT2ZwIr78aNmxxU" />
                                 <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20">

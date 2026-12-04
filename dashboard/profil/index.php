@@ -1,7 +1,9 @@
 <?php
 require_once APP_DIR . '/utils/connection.php';
 require_once APP_DIR . '/utils/level.php';
-session_start();
+if (session_status() === PHP_SESSION_NONE) {
+  session_start();
+}
 
 $userId = $_SESSION['user']['id'] ?? null;
 if (!$userId) {
@@ -22,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'updat
   }
 
   try {
-    $defaultAvatar = 'https://bzmrlrsyezgogcjhcytz.supabase.co/storage/v1/object/public/image/ava1.png';
+    $defaultAvatar = 'https://bzmrlrsyezgogcjhcytz.supabase.co/storage/v1/object/public/image/ava1.webp';
     $upsertStmt = $pdo->prepare("
       INSERT INTO public.profiles (id, full_name, city, bio, avatar_url)
       VALUES (:id, :full_name, :city, :bio, :avatar_url)
@@ -71,7 +73,7 @@ $emailStmt->execute([':id' => $userId]);
 $emailRow = $emailStmt->fetch(PDO::FETCH_ASSOC);
 
 $fullName = $userProfile['full_name'] ?? $_SESSION['user']['full_name'] ?? $_SESSION['user']['name'] ?? 'User';
-$avatarUrl = !empty($userProfile['avatar_url']) ? $userProfile['avatar_url'] : '/assets/avatar.png';
+$avatarUrl = !empty($userProfile['avatar_url']) ? $userProfile['avatar_url'] : '/assets/avatar.webp';
 $email = $emailRow['email'] ?? ($_SESSION['user']['email'] ?? '-');
 $phone = $_SESSION['user']['phone'] ?? '-';
 $city = !empty($userProfile['city']) ? $userProfile['city'] : 'Indonesia';
@@ -125,13 +127,13 @@ $recentActivities = $recentActivitiesStmt->fetchAll(PDO::FETCH_ASSOC);
     <div class="lg:col-span-2 flex flex-col gap-6">
       <!-- Main Profile Card -->
       <div class="relative overflow-hidden rounded-[28px] border border-[#E7EFE6] bg-[#F8FCF7] px-8 lg:px-14 py-10">
-        <img src="/assets/profil/main.png" alt="" class="pointer-events-none absolute right-0 bottom-0 max-h-full object-contain object-bottom-right" />
+        <img loading="lazy" src="/assets/profil/main.webp" alt="" class="pointer-events-none absolute right-0 bottom-0 max-h-full object-contain object-bottom-right" />
 
         <div class="relative z-10 flex flex-col md:flex-row items-center gap-8 lg:gap-12">
           <!-- Avatar -->
           <div class="relative shrink-0">
             <div class="relative h-37.5 w-37.5 overflow-hidden rounded-full border-4 border-white bg-white">
-              <img src="<?= htmlspecialchars($avatarUrl) ?>" alt="<?= htmlspecialchars($fullName) ?>" class="w-full h-full object-cover" />
+              <img loading="lazy" src="<?= htmlspecialchars($avatarUrl) ?>" alt="<?= htmlspecialchars($fullName) ?>" class="w-full h-full object-cover" />
             </div>
             <button type="button" data-open-profile-modal class="absolute bottom-2 -right-2 flex h-13 w-13 items-center justify-center rounded-full bg-white shadow-md transition hover:bg-gray-50">
               ✏️
@@ -189,7 +191,7 @@ $recentActivities = $recentActivitiesStmt->fetchAll(PDO::FETCH_ASSOC);
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
               <div class="rounded-[22px] border border-[#EAECF0] bg-white px-5 py-6 text-center">
                 <div class="mb-4 flex items-center justify-center gap-2">
-                  <img src="/assets/challange/point.png" alt="" class="w-8 h-8 object-contain" />
+                  <img loading="lazy" src="/assets/challange/point.webp" alt="" class="w-8 h-8 object-contain" />
                   <h4 class="text-[28px] font-semibold text-[#101828]"><?= number_format($xp) ?></h4>
                 </div>
                 <p class="text-[15px] font-medium text-[#475467]">Total Poin</p>
@@ -197,7 +199,7 @@ $recentActivities = $recentActivitiesStmt->fetchAll(PDO::FETCH_ASSOC);
 
               <div class="rounded-[22px] border border-[#EAECF0] bg-white px-5 py-6 text-center">
                 <div class="mb-4 flex items-center justify-center gap-2">
-                  <img src="/assets/challange/t.png" alt="" class="w-8 h-8 object-contain" />
+                  <img loading="lazy" src="/assets/challange/t.webp" alt="" class="w-8 h-8 object-contain" />
                   <h4 class="text-[28px] font-semibold text-[#101828]"><?= $challengeCount ?></h4>
                 </div>
                 <p class="text-[15px] font-medium text-[#475467]">Challenge Selesai</p>
@@ -205,7 +207,7 @@ $recentActivities = $recentActivitiesStmt->fetchAll(PDO::FETCH_ASSOC);
 
               <div class="rounded-[22px] border border-[#EAECF0] bg-white px-5 py-6 text-center">
                 <div class="mb-4 flex items-center justify-center gap-2">
-                  <img src="/assets/challange/eco.png" alt="" class="w-8 h-8 object-contain" />
+                  <img loading="lazy" src="/assets/challange/eco.webp" alt="" class="w-8 h-8 object-contain" />
                   <h4 class="text-[28px] font-semibold text-[#101828]"><?= $badgeCount ?></h4>
                 </div>
                 <p class="text-[15px] font-medium text-[#475467]">Badge Dimiliki</p>
@@ -213,7 +215,7 @@ $recentActivities = $recentActivitiesStmt->fetchAll(PDO::FETCH_ASSOC);
 
               <div class="rounded-[22px] border border-[#EAECF0] bg-white px-5 py-6 text-center">
                 <div class="mb-4 flex items-center justify-center gap-2">
-                  <img src="/assets/profil/calendar.png" alt="" class="w-8 h-8 object-contain" />
+                  <img loading="lazy" src="/assets/profil/calendar.webp" alt="" class="w-8 h-8 object-contain" />
                   <h4 class="text-[28px] font-semibold text-[#101828]"><?= $streak ?></h4>
                 </div>
                 <p class="text-[15px] font-medium text-[#475467]">Hari Aktif Konsisten</p>
@@ -264,7 +266,7 @@ $recentActivities = $recentActivitiesStmt->fetchAll(PDO::FETCH_ASSOC);
                 Setiap langkah kecilmu membawa perubahan besar.
               </p>
             </div>
-            <img src="/assets/profil/bumi.png" alt="" class="absolute bottom-0 right-8 w-48 object-contain" />
+            <img loading="lazy" src="/assets/profil/bumi.webp" alt="" class="absolute bottom-0 right-8 w-48 object-contain" />
           </div>
         </div>
 
@@ -283,7 +285,7 @@ $recentActivities = $recentActivitiesStmt->fetchAll(PDO::FETCH_ASSOC);
         <h3 class="mb-8 text-[20px] font-semibold text-[#101828]">Level & Progress</h3>
 
         <div class="mb-8 flex items-center gap-4">
-          <img src="<?php echo $levelInfo['photo']; ?>" alt="Level Badge" class="size-25 object-contain" />
+          <img loading="lazy" src="<?php echo $levelInfo['photo']; ?>" alt="Level Badge" class="size-25 object-contain" />
           <div>
             <h2 class="text-[30px] font-semibold leading-none text-[#101828]">Level <?= $level ?></h2>
             <p class="mt-3 text-[20px] font-medium text-[#344054]">Eco Guardian</p>
@@ -331,7 +333,7 @@ $recentActivities = $recentActivitiesStmt->fetchAll(PDO::FETCH_ASSOC);
             <?php foreach ($badges as $badge): ?>
               <div class="flex flex-col items-center text-center">
                 <div class="flex h-20 w-20 items-center justify-center rounded-full bg-[#F6FAF5]">
-                  <img src="<?= htmlspecialchars($badge['image'] ?: '/assets/profil/eco-warrior.png') ?>" alt="<?= htmlspecialchars($badge['name'] ?? 'Badge') ?>" class="w-16 h-16 object-contain" />
+                  <img loading="lazy" src="<?= htmlspecialchars($badge['image'] ?: '/assets/profil/eco-warrior.webp') ?>" alt="<?= htmlspecialchars($badge['name'] ?? 'Badge') ?>" class="w-16 h-16 object-contain" />
                 </div>
                 <p class="mt-3 text-[15px] font-medium text-[#475467]"><?= htmlspecialchars($badge['name'] ?? 'Badge') ?></p>
               </div>
@@ -359,11 +361,11 @@ $recentActivities = $recentActivitiesStmt->fetchAll(PDO::FETCH_ASSOC);
               $action = $act['description'] ?? 'Mencatat aktivitas';
               $time = !empty($act['activity_date']) ? date('H:i, d M', strtotime($act['activity_date'])) : (!empty($act['created_at']) ? date('H:i, d M', strtotime($act['created_at'])) : 'Baru saja');
               $pt = isset($act['point']) ? (int)$act['point'] : 0;
-              $image = $act['image_url'] ?? '/assets/tumbler.png';
+              $image = $act['image_url'] ?? '/assets/tumbler.webp';
               ?>
               <div class="grid grid-cols-[auto_1fr_auto] gap-4 items-center">
                 <div class="flex h-14 w-14 items-center justify-center rounded-full bg-[#EEF4EC] p-2">
-                  <img src="<?= htmlspecialchars($image) ?>" alt="" class="size-full object-contain" />
+                  <img loading="lazy" src="<?= htmlspecialchars($image) ?>" alt="" class="size-full object-contain" />
                 </div>
                 <div>
                   <h4 class="mt-0.5 text-[18px] font-semibold text-[#344054]"><?= htmlspecialchars($title) ?></h4>

@@ -2,7 +2,9 @@
 
 require_once APP_DIR . '/dashboard/layout/layoutopen.php';
 require_once APP_DIR . '/utils/connection.php';
-
+if (session_status() === PHP_SESSION_NONE) {
+  session_start();
+}
 if (!isset($_SESSION['user']['id']) || empty($_SESSION['user']['id'])) {
   header('Location: /login.php');
   exit;
@@ -14,7 +16,7 @@ $leaderboardStmt = $pdo->prepare("
   SELECT
     p.id,
     p.full_name,
-    COALESCE(p.avatar_url, '/assets/avatar.png') AS avatar_url,
+    COALESCE(p.avatar_url, '/assets/avatar.webp') AS avatar_url,
     COALESCE(p.eco_score, 0) AS eco_score,
     COALESCE(p.xp, 0) AS xp,
     COALESCE(p.level, 1) AS level,
@@ -59,7 +61,7 @@ if (!$currentUserSummary) {
     SELECT
       p.id,
       p.full_name,
-      COALESCE(p.avatar_url, '/assets/avatar.png') AS avatar_url,
+      COALESCE(p.avatar_url, '/assets/avatar.webp') AS avatar_url,
       COALESCE(p.eco_score, 0) AS eco_score,
       COALESCE(p.xp, 0) AS xp,
       COALESCE(p.level, 1) AS level
@@ -71,7 +73,7 @@ if (!$currentUserSummary) {
   $currentUserSummary = $currentUserProfileStmt->fetch(PDO::FETCH_ASSOC) ?: [
     'id' => $userId,
     'full_name' => $_SESSION['user']['full_name'] ?? 'User',
-    'avatar_url' => '/assets/avatar.png',
+    'avatar_url' => '/assets/avatar.webp',
     'eco_score' => 0,
     'xp' => 0,
     'level' => 1,
@@ -119,7 +121,7 @@ $podiumMeta = [
               </div>
             </div>
             <p class="text-sm font-semibold uppercase tracking-wide text-[#667085]"><?= htmlspecialchars($meta['label']) ?></p>
-            <img src="<?= htmlspecialchars($entry['avatar_url'] ?? '/assets/avatar.png') ?>" alt="<?= htmlspecialchars($entry['full_name'] ?? 'User') ?>" class="mx-auto my-4 h-20 w-20 rounded-full object-cover border-4 border-white shadow-sm" />
+            <img loading="lazy" src="<?= htmlspecialchars($entry['avatar_url'] ?? '/assets/avatar.webp') ?>" alt="<?= htmlspecialchars($entry['full_name'] ?? 'User') ?>" class="mx-auto my-4 h-20 w-20 rounded-full object-cover border-4 border-white shadow-sm" />
             <h3 class="truncate text-lg font-bold text-[#0B0F1F]"><?= htmlspecialchars($entry['full_name'] ?? 'User') ?></h3>
             <p class="mt-2 text-sm font-medium text-[#475467]">Level <?= (int) ($entry['level'] ?? 1) ?></p>
             <div class="mt-4 rounded-2xl bg-[#F0F9F3] px-4 py-3">
@@ -168,7 +170,7 @@ $podiumMeta = [
                 </td>
                 <td class="px-5 py-4">
                   <div class="flex items-center gap-3">
-                    <img src="<?= htmlspecialchars($entry['avatar_url'] ?? '/assets/avatar.png') ?>" alt="<?= htmlspecialchars($entry['full_name'] ?? 'User') ?>" class="h-11 w-11 rounded-full object-cover" />
+                    <img loading="lazy" src="<?= htmlspecialchars($entry['avatar_url'] ?? '/assets/avatar.webp') ?>" alt="<?= htmlspecialchars($entry['full_name'] ?? 'User') ?>" class="h-11 w-11 rounded-full object-cover" />
                     <div>
                       <p class="text-base font-bold text-[#0B0F1F]">
                         <?= htmlspecialchars($entry['full_name'] ?? 'User') ?>

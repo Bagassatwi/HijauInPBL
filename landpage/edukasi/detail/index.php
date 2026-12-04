@@ -105,7 +105,7 @@ include '../../includes/navbar.php';
     </header>
     <!-- Hero Banner Image with Graphic Overlay -->
     <section class="relative mb-12 rounded-3xl overflow-hidden shadow-lg aspect-[16/9] md:aspect-[21/8] bg-emerald-900">
-      <img alt="Reusable eco products canvas bag, bottle, glass meal box"
+      <img loading="lazy" alt="Reusable eco products canvas bag, bottle, glass meal box"
         class="w-full h-full object-cover object-center opacity-85"
         src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBp5yawSAP8mC5NOLs7syn8FBmTEIADm39exqWKl28spMlYECYFD53Yhf4FP8pavYy61b4091VDXfnNVH9ij5XyKtTR0cS2dQOkV3UouScyyGD-tgAOHAoU1oCCQQ9hkZXcNIPnnJ0lSfu2S_5YsM0KvT73h6f_nOUByrLp4AyjCIQRgiH1y-qGUT3FwDCs30rt-WNNWFubpYlWObUIfv4jUQXoj51affMD0dcxdL3QEWbnpEDZE1X" />
       <div
@@ -262,7 +262,7 @@ include '../../includes/navbar.php';
           <div class="relative z-10 flex items-start gap-4">
             <div
               class="w-12 h-12 rounded-full bg-emerald-600/10 flex items-center justify-center flex-shrink-0 overflow-hidden">
-              <img src="../../../assets/icon.png" alt="HijauIn" width="60" height="60"
+              <img loading="lazy" src="../../../assets/icon.webp" alt="HijauIn" width="60" height="60"
                 class="w-full h-full object-contain p-1 priority" />
             </div>
             <div>
@@ -291,7 +291,7 @@ include '../../includes/navbar.php';
           <div class="flex items-center gap-3.5">
             <div
               class="w-16 h-16 rounded-full border-2 border-emerald-500 bg-brand-50 flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
-              <img src="../../../assets/icon.png" alt="HijauIn" width="60" height="60"
+              <img loading="lazy" src="../../../assets/icon.webp" alt="HijauIn" width="60" height="60"
                 class="w-full h-full object-contain p-1 priority" />
             </div>
             <div>
@@ -353,7 +353,7 @@ include '../../includes/navbar.php';
           <div class="space-y-4">
             <!-- Item 1 -->
             <a class="flex gap-3.5 group" href="#">
-              <img alt="Jenis sampah daur ulang"
+              <img loading="lazy" alt="Jenis sampah daur ulang"
                 class="w-20 h-16 rounded-xl object-cover flex-shrink-0 group-hover:opacity-90 transition-opacity"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIsB9DpddTXojsdGy0Lb4FkzPJi2DVKFaV9aGxUNVaj_sM5RUyRGu74pHq7mjC673sTfNPznyGJNz16q0YxWiuuBpwXlQrSHq1yZjmB4qBV3OhT3ymv-HZ87Q3x46CH9c6NhGoruxn4W0qcZ3EH35U39w53s0x9QvtoJ5_FGQER3Ab_XNF--pQbkRq3oWTnZkYbr81iZtgVjkQuKSXZonop_W_3_mWMs3gG0fITMjzuV8CcIA8wPkO" />
               <div>
@@ -372,7 +372,7 @@ include '../../includes/navbar.php';
             </a>
             <!-- Item 2 -->
             <a class="flex gap-3.5 group" href="#">
-              <img alt="Eco energy lamp"
+              <img loading="lazy" alt="Eco energy lamp"
                 class="w-20 h-16 rounded-xl object-cover flex-shrink-0 group-hover:opacity-90 transition-opacity"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3F-2jJtWW9DNF458GMEK6E702jhu7nz9l5YrMczd2NZacie4dgyGfIYS3EKa9GrdXjQkWCenrnKBTpPtFDWMyWsPOkV_hFGTOusx4oD0uRzAVyFWa6NxfTu6q4R1W3DjKuX0I1ojg03Vgk2Dyb_rxB3jR3UPRzibc28k7n_5l2JPvWKDuavSQIIjfc_CBQ5nAss0_3z-IDputofOYYKEOyG5Jmlw_FyqmF43f6PLuZ9Jy2w7BpBrE" />
               <div>
@@ -391,7 +391,7 @@ include '../../includes/navbar.php';
             </a>
             <!-- Item 3 -->
             <a class="flex gap-3.5 group" href="#">
-              <img alt="Penyu laut dan terumbu karang"
+              <img loading="lazy" alt="Penyu laut dan terumbu karang"
                 class="w-20 h-16 rounded-xl object-cover flex-shrink-0 group-hover:opacity-90 transition-opacity"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuASZ_K9bLduV6x3lIVrOebHRkozIJVB7lcvtHWKxLeJl3grcZfm1N8TyeKKurnGkewmX7wd0ZALGtk-41FfMuRG0GSqwsTMKsybFn3EnpA0n02_PGSl6vvveLDXwr8hflaYyYWQ19KZTiCmmE2s0KcGP77-ELOhVZEsEXK3A7pN82y3q2SUK_w1Le0EK4Fzhj1MBUX1kbwvy-gy4op1W8yDSV_bhIAXX3G0hmlnnCvIu4f7qsFkwQs9" />
               <div>
@@ -454,7 +454,7 @@ include '../../includes/navbar.php';
         <article
           class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow group flex flex-col">
           <div class="relative h-44 overflow-hidden">
-            <img alt="Menanam pohon"
+            <img loading="lazy" alt="Menanam pohon"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM0H4p9g-pQh15lXN9jTUIeOltIm_HRAVYOA3a9D2sstP_SfZrIYZDvdSyPVzsCvkg0dMtdCJALtW7wKPZyVqCvx_n5tQmGgpzSqun-yqQDY5Dkul4JEpyvsIJMNrllSaTWbHrthuYi7icFGsn2Rnc5NljJRs0aNe-ofgcoXKd1GJ89O7HwPcykOKS1ICB63a__SKC0PTuxWhuV5qXHUB50pQfckJ87RTcBT0uCA3v6PaJDNOnT2zQ" />
             <span
@@ -480,7 +480,7 @@ include '../../includes/navbar.php';
         <article
           class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow group flex flex-col">
           <div class="relative h-44 overflow-hidden">
-            <img alt="Pesisir pantai bersih"
+            <img loading="lazy" alt="Pesisir pantai bersih"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtlhumuupS6Q4Unb2fM_e0h9tU3qwT1ebd84eNFj3xWoY805y3BcaDTbPkQu99vFw2g6fXGRDfM36vtQnjmFXCFl4TF1P0TJ4Kq5gFqx6siPZiY374Slqu2-qpUC4A_Kf_lMCyVn9nsurRhUNzq2iuUkoZ65o81Vp1QMIrYl98xXid3qaVN3i371W4sSPoWLy6g4kJg2WU-eJagFa8BUFcV3Bw_oFMVwadNLbZITx4OaGHr91lLntn" />
             <span
@@ -506,7 +506,7 @@ include '../../includes/navbar.php';
         <article
           class="bg-white rounded-2xl overflow-hidden border border-gray-100 shadow-sm hover:shadow-md transition-shadow group flex flex-col">
           <div class="relative h-44 overflow-hidden">
-            <img alt="Daur ulang sampah"
+            <img loading="lazy" alt="Daur ulang sampah"
               class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
               src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzgVHb6hzRrIj-LyPLCRzTRXB6ChHSyOxCTQ5Ht07ZvMqCu5WO5Uto6YQ-K7m_Yr4Z4GR6IQlprCM_GTvoPSl-vbKGi0UrgcI6kGexciiYfDK0nwe7D5GnKirWpH4PcW0p2ld2j6ZaYvXlmFGWSJoHr9BRmINZpfzSJQpNtmACFw4ZWX8QmScoSCOdF5CznJ_F62OQGxNtUTSiLlGXaRN2fulJ178qKa1lSdFwkKcNXE622b1diRX_" />
             <span

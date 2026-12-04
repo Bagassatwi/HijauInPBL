@@ -4,7 +4,7 @@ require_once dirname(__DIR__, 2) . '/utils/landing_page.php';
 $steps = [
     [
         "num" => "1",
-        "src" => "/assets/beranda/catataksi3.png",
+        "src" => "/assets/beranda/catataksi3.webp",
         "width" => 100,
         "height" => 100,
         "mt" => 2,
@@ -13,7 +13,7 @@ $steps = [
     ],
     [
         "num" => "2",
-        "src" => "/assets/beranda/dapatkanpoin.png",
+        "src" => "/assets/beranda/dapatkanpoin.webp",
         "width" => 200,
         "height" => 200,
         "mt" => 20,
@@ -22,7 +22,7 @@ $steps = [
     ],
     [
         "num" => "3",
-        "src" => "/assets/beranda/pantaudampak.png",
+        "src" => "/assets/beranda/pantaudampak.webp",
         "width" => 95,
         "height" => 95,
         "mt" => 0,
@@ -31,7 +31,7 @@ $steps = [
     ],
     [
         "num" => "4",
-        "src" => "/assets/beranda/ikutchallange.png",
+        "src" => "/assets/beranda/ikutchallange.webp",
         "width" => 88,
         "height" => 88,
         "mt" => 4,
@@ -40,7 +40,7 @@ $steps = [
     ],
     [
         "num" => "5",
-        "src" => "/assets/beranda/berdampakdunia.png",
+        "src" => "/assets/beranda/berdampakdunia.webp",
         "width" => 90,
         "height" => 90,
         "mt" => 1,
@@ -59,17 +59,16 @@ $steps = fetchLandingPageContent('home', 'steps', $steps);
 
     <!-- Steps -->
     <div class="mt-12 flex flex-col items-center gap-8 lg:mt-20 lg:flex-row lg:justify-between lg:gap-0">
-        <?php foreach ($steps as $index => $step): 
+        <?php foreach ($steps as $index => $step):
             $delay = $index * 180;
         ?>
             <div class="flex flex-col items-center lg:flex-row">
                 <!-- Item -->
-                <div 
-                    data-aos="fade-up" 
-                    data-aos-delay="<?= $delay ?>" 
-                    data-aos-duration="700" 
-                    class="group relative flex w-full max-w-[220px] flex-col items-center"
-                >
+                <div
+                    data-aos="fade-up"
+                    data-aos-delay="<?= $delay ?>"
+                    data-aos-duration="700"
+                    class="group relative flex w-full max-w-[220px] flex-col items-center">
                     <!-- Number -->
                     <div class="absolute left-3 top-0 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-[#076635] text-sm font-bold text-white shadow-md">
                         <?= $step['num'] ?>
@@ -79,15 +78,14 @@ $steps = fetchLandingPageContent('home', 'steps', $steps);
                     <div class="relative flex h-[120px] w-[120px] items-center justify-center">
                         <div class="absolute inset-0 rounded-full bg-[radial-gradient(circle,#F8FCF6_0%,#EEF8EC_55%,#E3F2DF_100%)] shadow-[0_8px_30px_rgba(109,170,94,0.12)]"></div>
                         <div class="absolute left-1/2 top-1/2 h-[88px] w-[88px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white/35 blur-md"></div>
-                        
-                        <img 
-                            src="<?= $step['src'] ?>" 
-                            alt="<?= $step['title'] ?>" 
-                            width="280" 
-                            height="280" 
-                            class="relative z-10 object-contain transition-transform duration-300 group-hover:scale-105" 
-                            style="width: <?= $step['width'] ?>px; height: <?= $step['height'] ?>px; margin-top: <?= $step['mt'] ?>px;"
-                        />
+
+                        <img loading="lazy"
+                            src="<?= $step['src'] ?>"
+                            alt="<?= $step['title'] ?>"
+                            width="280"
+                            height="280"
+                            class="relative z-10 object-contain transition-transform duration-300 group-hover:scale-105"
+                            style="width: <?= $step['width'] ?>px; height: <?= $step['height'] ?>px; margin-top: <?= $step['mt'] ?>px;" />
                     </div>
 
                     <!-- Title -->
@@ -102,15 +100,14 @@ $steps = fetchLandingPageContent('home', 'steps', $steps);
                 </div>
 
                 <!-- Connector -->
-                <?php if ($index !== count($steps) - 1): 
+                <?php if ($index !== count($steps) - 1):
                     $connectorDelay = $delay + 100;
                 ?>
-                    <div 
-                        data-aos="fade-right" 
-                        data-aos-delay="<?= $connectorDelay ?>" 
-                        data-aos-duration="600" 
-                        class="hidden lg:mx-6 lg:mt-[42px] lg:flex lg:items-center"
-                    >
+                    <div
+                        data-aos="fade-right"
+                        data-aos-delay="<?= $connectorDelay ?>"
+                        data-aos-duration="600"
+                        class="hidden lg:mx-6 lg:mt-[42px] lg:flex lg:items-center">
                         <div class="w-14 border-t-2 border-dashed border-[#22A75D]"></div>
                         <i class="fa-solid fa-arrow-right ml-2 text-[#22A75D]"></i>
                     </div>

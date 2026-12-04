@@ -3,37 +3,37 @@ require_once dirname(__DIR__, 3) . '/utils/landing_page.php';
 
 $impacts = [
     [
-        "icon" => "/assets/fitur/daun.png",
+        "icon" => "/assets/fitur/daun.webp",
         "value" => "—",
         "label" => "Aksi Hijau Terverifikasi",
     ],
     [
-        "icon" => "/assets/fitur/co2.png",
+        "icon" => "/assets/fitur/co2.webp",
         "value" => "—",
         "label" => "CO₂ Berhasil Dikurangi",
     ],
     [
-        "icon" => "/assets/fitur/air.png",
+        "icon" => "/assets/fitur/air.webp",
         "value" => "—",
         "label" => "Air Berhasil Dihemat",
     ],
     [
-        "icon" => "/assets/fitur/petir.png",
+        "icon" => "/assets/fitur/petir.webp",
         "value" => "—",
         "label" => "Energi Berhasil Dihemat",
     ],
     [
-        "icon" => "/assets/fitur/pohon.png",
+        "icon" => "/assets/fitur/pohon.webp",
         "value" => "—",
         "label" => "Aksi Tanam/Pohon Tercatat",
     ],
     [
-        "icon" => "/assets/fitur/person.png",
+        "icon" => "/assets/fitur/person.webp",
         "value" => "—",
         "label" => "Pengguna Terdaftar",
     ],
     [
-        "icon" => "/assets/fitur/bank.png",
+        "icon" => "/assets/fitur/bank.webp",
         "value" => "—",
         "label" => "Komunitas Terdaftar",
     ],
@@ -89,23 +89,21 @@ try {
         <!-- Impact Grid -->
         <div class="mt-12 grid grid-cols-2 lg:grid-cols-7 gap-y-8 lg:gap-y-0">
             <?php foreach ($impacts as $index => $item): ?>
-                <?php 
-                    // Menambahkan border kanan pada layar besar (lg) kecuali untuk item terakhir
-                    $isNotLast = ($index !== count($impacts) - 1);
-                    $borderClass = $isNotLast ? "lg:border-r lg:border-gray-200" : "";
+                <?php
+                // Menambahkan border kanan pada layar besar (lg) kecuali untuk item terakhir
+                $isNotLast = ($index !== count($impacts) - 1);
+                $borderClass = $isNotLast ? "lg:border-r lg:border-gray-200" : "";
                 ?>
                 <div
-                    class="flex flex-col items-center text-center px-4 py-2 <?php echo $borderClass; ?>"
-                >
+                    class="flex flex-col items-center text-center px-4 py-2 <?php echo $borderClass; ?>">
                     <!-- Icon -->
                     <div class="mb-3 flex h-12 w-12 items-center justify-center">
-                        <img
+                        <img loading="lazy"
                             src="<?php echo htmlspecialchars($item['icon']); ?>"
                             alt="<?php echo htmlspecialchars($item['label']); ?>"
                             width="180"
                             height="180"
-                            class="object-contain mb-10"
-                        />
+                            class="object-contain mb-10" />
                     </div>
 
                     <!-- Number -->

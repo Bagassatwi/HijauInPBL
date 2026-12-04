@@ -19,7 +19,7 @@ $stats = hijauin_get_home_data()['stats'];
                 data-aos-duration="700"
                 class="flex flex-col items-center justify-center gap-3 rounded-2xl p-3 text-center sm:flex-row sm:justify-start sm:text-left lg:p-4">
                 <!-- Icon -->
-                <img
+                <img loading="lazy"
                     src="<?= $item['icon'] ?>"
                     alt="<?= $item['line1'] ?>"
                     width="150"

@@ -268,7 +268,7 @@ include '../includes/Subnavigationcommunity.php';
     <div class="bg-surface-container-lowest rounded-lg shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12 gap-0 group">
       <!-- Visual Column -->
       <div class="lg:col-span-7 relative min-h-[340px] lg:min-h-[460px] overflow-hidden">
-        <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A massive sunny community coastal beach cleanup in Ancol Jakarta with five hundred enthusiastic volunteers wearing emerald green shirts and gloves collecting plastic trash along the coast with bright sunlight, natural sand, blue sea background, modern documentary style editorial photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVrOY1WxynkTU1m0NCc5qR4q4PiDQkdd9rk4_1YH6aBXlcQCj-bGhka1eQ4Dxr47E6KyBGaC9-NpzLarccVDbPwgCw8t8-R3_TJ-R_4YvYJttt8PN3z01zHqNf8jHyM1ZRxbHCb3DRjNXCMtAKH0ACUC17zIMU9LtwsIBFhwQGbpr6xnDyZbL30Q2qg8N7WrnWHurP5dzNw0rdKDT3qOWxDc-uMUYCjyPP0cu-3ivGrAxARbsqAGn8" />
+        <img loading="lazy" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A massive sunny community coastal beach cleanup in Ancol Jakarta with five hundred enthusiastic volunteers wearing emerald green shirts and gloves collecting plastic trash along the coast with bright sunlight, natural sand, blue sea background, modern documentary style editorial photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVrOY1WxynkTU1m0NCc5qR4q4PiDQkdd9rk4_1YH6aBXlcQCj-bGhka1eQ4Dxr47E6KyBGaC9-NpzLarccVDbPwgCw8t8-R3_TJ-R_4YvYJttt8PN3z01zHqNf8jHyM1ZRxbHCb3DRjNXCMtAKH0ACUC17zIMU9LtwsIBFhwQGbpr6xnDyZbL30Q2qg8N7WrnWHurP5dzNw0rdKDT3qOWxDc-uMUYCjyPP0cu-3ivGrAxARbsqAGn8" />
         <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
         <div class="absolute top-space-md left-space-md flex flex-wrap gap-2">
           <span class="bg-primary text-on-primary font-label-md text-label-md px-space-md py-1 rounded-full shadow-md flex items-center gap-1">
@@ -308,7 +308,7 @@ include '../includes/Subnavigationcommunity.php';
           <!-- Author & Badges Strip -->
           <div class="flex items-center justify-between bg-surface-container-low rounded-DEFAULT p-space-sm">
             <div class="flex items-center gap-space-sm min-w-0">
-              <img class="w-11 h-11 rounded-full object-cover shrink-0" data-alt="Close up warm outdoor portrait of young Indonesian female environmental activist Dina Putri smiling confident wearing green linen shirt with nature garden background warm morning sun" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa4w1ry6LdXT21gJ-Je5CrivGgM3IxMD4fxm2WjM1RxuXPRcWpgs1YQln6Wm-EdeuEl987kCTGrogdSZS6_F1zoGewdkmVjg5gj3u7SgUoSpOIqzO1zUHED-8M2gfMX7OTm7vH8T987OiytB4-Y0dXzGduZVWqrw-5EIA0SaWv8bcdMe-r5uzMHSFYQJ8LsPmhmxWEQLAfuPriOdFsh_uCReQsdWwux_so3v1ylAPmedr6v9Ag1OCo" />
+              <img loading="lazy" class="w-11 h-11 rounded-full object-cover shrink-0" data-alt="Close up warm outdoor portrait of young Indonesian female environmental activist Dina Putri smiling confident wearing green linen shirt with nature garden background warm morning sun" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDa4w1ry6LdXT21gJ-Je5CrivGgM3IxMD4fxm2WjM1RxuXPRcWpgs1YQln6Wm-EdeuEl987kCTGrogdSZS6_F1zoGewdkmVjg5gj3u7SgUoSpOIqzO1zUHED-8M2gfMX7OTm7vH8T987OiytB4-Y0dXzGduZVWqrw-5EIA0SaWv8bcdMe-r5uzMHSFYQJ8LsPmhmxWEQLAfuPriOdFsh_uCReQsdWwux_so3v1ylAPmedr6v9Ag1OCo" />
               <div class="flex flex-col min-w-0">
                 <span class="font-headline-sm text-label-lg text-on-surface truncate">Dina Putri</span>
                 <span class="font-body-sm text-label-md text-tertiary truncate">Pegiat Lingkungan • 18 Mei 2026</span>
@@ -393,7 +393,7 @@ include '../includes/Subnavigationcommunity.php';
       <!-- Post 1 -->
       <article class="bg-surface-container-lowest rounded-DEFAULT shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
         <div class="relative h-52 overflow-hidden">
-          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A clean modern indoor home composting bin with organic kitchen fruit peelings rich dark organic soil and small green sprout clean Scandinavian aesthetic warm daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp0MM83p3wgpxu3g2fhIqoP0H1LzcBs5Sl_rorkULrH0BFZlV_oNGypKXbNKi3ERCzZXAn7yNiBwfdlTJz5quOOTPb-q1VkiWpbZyccKYfcqnEen8Nn_G-kCHoRqGFwW0dpSDJeJtMFKZMDznURuOM-sY4VZgeK7vhXSJuNQhGiGfoaqA8R6UJiqOrMPuM7TZS9kcisnkb0CPUbPHS-rkK9faCbBCs8G8vVfN8rKZN7e46kKzF745l" />
+          <img loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A clean modern indoor home composting bin with organic kitchen fruit peelings rich dark organic soil and small green sprout clean Scandinavian aesthetic warm daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp0MM83p3wgpxu3g2fhIqoP0H1LzcBs5Sl_rorkULrH0BFZlV_oNGypKXbNKi3ERCzZXAn7yNiBwfdlTJz5quOOTPb-q1VkiWpbZyccKYfcqnEen8Nn_G-kCHoRqGFwW0dpSDJeJtMFKZMDznURuOM-sY4VZgeK7vhXSJuNQhGiGfoaqA8R6UJiqOrMPuM7TZS9kcisnkb0CPUbPHS-rkK9faCbBCs8G8vVfN8rKZN7e46kKzF745l" />
           <span class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container font-label-md text-label-md px-3 py-1 rounded-full shadow-sm">
             Tips Praktis
           </span>
@@ -429,7 +429,7 @@ include '../includes/Subnavigationcommunity.php';
       <!-- Post 2 -->
       <article class="bg-surface-container-lowest rounded-DEFAULT shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
         <div class="relative h-52 overflow-hidden">
-          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A smartphone screen displaying a sleek green carbon footprint tracker app interface with graphs eco-score badge next to a reusable coffee tumbler on a bright minimalist wooden desk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqdUCldJUyLxuJXSdW-3SepdJJ1wr3QfhfS654Lj71mVjI44tt-kYx4OlgqqBOCnqRw-myEQWewINyvxDDsd55796CTY1TkPkp1hABuQxrN2gjA8lRRVxQitf0uTcjgFhUpj8q9Mt7drQ1L9s_ggiUi4lQV_WTCr-Ut0Y9IAaaF2ZwlSR88BonUOyUP1EKa3D9j40sDK-S2fHTsKe_NkGw9Z0HEcMxxlwvsEdnHVLgrLbin-W-26RO" />
+          <img loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A smartphone screen displaying a sleek green carbon footprint tracker app interface with graphs eco-score badge next to a reusable coffee tumbler on a bright minimalist wooden desk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqdUCldJUyLxuJXSdW-3SepdJJ1wr3QfhfS654Lj71mVjI44tt-kYx4OlgqqBOCnqRw-myEQWewINyvxDDsd55796CTY1TkPkp1hABuQxrN2gjA8lRRVxQitf0uTcjgFhUpj8q9Mt7drQ1L9s_ggiUi4lQV_WTCr-Ut0Y9IAaaF2ZwlSR88BonUOyUP1EKa3D9j40sDK-S2fHTsKe_NkGw9Z0HEcMxxlwvsEdnHVLgrLbin-W-26RO" />
           <span class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container font-label-md text-label-md px-3 py-1 rounded-full shadow-sm">
             Edukasi Hijau
           </span>
@@ -465,7 +465,7 @@ include '../includes/Subnavigationcommunity.php';
       <!-- Post 3 -->
       <article class="bg-surface-container-lowest rounded-DEFAULT shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
         <div class="relative h-52 overflow-hidden">
-          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Dense lush green mangrove forest along an Indonesian tidal estuary with clear water reflection intertwined roots and blue sky aerial drone photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyttOMMGXiOLFkaW-91fB6bhlSvd2DXNIrXlgjvPJ3p424-Z9YZHPedxceVlPAood5hzGXYcWkyjLQdHltGynF6UKxQ7pURf1Hxm4BbJ-uHgTScqvj05Nb0yAPCZaUd24617JwAHrafg3IWKWI2s9RzKPS8kr1m4tm0jlKK7lhdwrvYIW9hsDrfu_Xx695Rb6ef1mpb61KDxexJ0W9gwMi_FKRteHv6nmJwk3MKIrWjm4-1G5ea3D-" />
+          <img loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Dense lush green mangrove forest along an Indonesian tidal estuary with clear water reflection intertwined roots and blue sky aerial drone photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyttOMMGXiOLFkaW-91fB6bhlSvd2DXNIrXlgjvPJ3p424-Z9YZHPedxceVlPAood5hzGXYcWkyjLQdHltGynF6UKxQ7pURf1Hxm4BbJ-uHgTScqvj05Nb0yAPCZaUd24617JwAHrafg3IWKWI2s9RzKPS8kr1m4tm0jlKK7lhdwrvYIW9hsDrfu_Xx695Rb6ef1mpb61KDxexJ0W9gwMi_FKRteHv6nmJwk3MKIrWjm4-1G5ea3D-" />
           <span class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container font-label-md text-label-md px-3 py-1 rounded-full shadow-sm">
             Konservasi
           </span>
@@ -501,7 +501,7 @@ include '../includes/Subnavigationcommunity.php';
       <!-- Post 4 -->
       <article class="bg-surface-container-lowest rounded-DEFAULT shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
         <div class="relative h-52 overflow-hidden">
-          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A stylish young professional carrying a canvas tote bag stainless steel water bottle and reusable glass lunch box in a sunlit modern eco-friendly co-working space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFCCcZ8xbooUOApQ3yZ-zxuuqQlS_MlpwsDRLOgYIxkbLPuleIKLCJ-q5x-wOu2KTiPPEmfF7QAQHQClYcKSd6CFhiR0XJObIi86ibedpWpEre3K6jLWDOar7baam-2pY_22dXEz0JzHHzYzaTot-6vlRKtfzKFBD3ONPKHG9ZsTf3WMS0_9HD36akC1DvmmcWF21ewGYXup9rDK5Kv7xF6DxmEKmIPkTwh12M6Eej_dLmZRQZwLrr" />
+          <img loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A stylish young professional carrying a canvas tote bag stainless steel water bottle and reusable glass lunch box in a sunlit modern eco-friendly co-working space" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFCCcZ8xbooUOApQ3yZ-zxuuqQlS_MlpwsDRLOgYIxkbLPuleIKLCJ-q5x-wOu2KTiPPEmfF7QAQHQClYcKSd6CFhiR0XJObIi86ibedpWpEre3K6jLWDOar7baam-2pY_22dXEz0JzHHzYzaTot-6vlRKtfzKFBD3ONPKHG9ZsTf3WMS0_9HD36akC1DvmmcWF21ewGYXup9rDK5Kv7xF6DxmEKmIPkTwh12M6Eej_dLmZRQZwLrr" />
           <span class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container font-label-md text-label-md px-3 py-1 rounded-full shadow-sm">
             Gaya Hidup
           </span>
@@ -537,7 +537,7 @@ include '../includes/Subnavigationcommunity.php';
       <!-- Post 5 -->
       <article class="bg-surface-container-lowest rounded-DEFAULT shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
         <div class="relative h-52 overflow-hidden">
-          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Indonesian youth volunteer group operating digital weighing scale sorting plastic bottles and cardboard boxes in a lively community waste bank center in Yogyakarta" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJz24SGm2S2CWfTSBHf5Bn23rlRi9Z1BlFoxpe9lC8cfDU8_SSiYafohb9e2dWuBiJF0e1GK5h0Jtb1anKW5TD_uEtfbzkqZMWrgs-aGUREbfdJA4na_913bxIce9yDFpylS3FZpdgXtOHkiPNjqXJ-RLx_uoqgFaApxuKe19Fhy7x1486QvZU46qUOYzCv6CGjduuoIbIP6-UY_M6fdPZPQWi9V9-IkhQqAfjcYadcuev3dB7QBsG" />
+          <img loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Indonesian youth volunteer group operating digital weighing scale sorting plastic bottles and cardboard boxes in a lively community waste bank center in Yogyakarta" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJz24SGm2S2CWfTSBHf5Bn23rlRi9Z1BlFoxpe9lC8cfDU8_SSiYafohb9e2dWuBiJF0e1GK5h0Jtb1anKW5TD_uEtfbzkqZMWrgs-aGUREbfdJA4na_913bxIce9yDFpylS3FZpdgXtOHkiPNjqXJ-RLx_uoqgFaApxuKe19Fhy7x1486QvZU46qUOYzCv6CGjduuoIbIP6-UY_M6fdPZPQWi9V9-IkhQqAfjcYadcuev3dB7QBsG" />
           <span class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container font-label-md text-label-md px-3 py-1 rounded-full shadow-sm">
             Cerita Komunitas
           </span>
@@ -573,7 +573,7 @@ include '../includes/Subnavigationcommunity.php';
       <!-- Post 6 -->
       <article class="bg-surface-container-lowest rounded-DEFAULT shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
         <div class="relative h-52 overflow-hidden">
-          <img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Conceptual artistic image of circular economy symbol surrounded by clean repurposed glass jars cloth bags and bamboo utensils minimal clean green studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhxqunXDnvO84XCN-Cm_aGueiVuJViquuguwJiZrNrDshg1wRtOCXTC-_Zjcnemp1d1lmuKui8_fWj1Z3voVhUC6sV-3YCr-RHj265Ir1Vv2HxqoxJEKaO_B6PaiIgnS1JBfK8d8bDiYPza72MS-Sl2QESVlwzPWVuFf4dx-hgcOlty9AyMxn8iyeln3mNKtyCdwDCeqQepDgaGtEW-uujOi7jM3E-DqKFFjG8Bk692qaoBLQdUWVP" />
+          <img loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Conceptual artistic image of circular economy symbol surrounded by clean repurposed glass jars cloth bags and bamboo utensils minimal clean green studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhxqunXDnvO84XCN-Cm_aGueiVuJViquuguwJiZrNrDshg1wRtOCXTC-_Zjcnemp1d1lmuKui8_fWj1Z3voVhUC6sV-3YCr-RHj265Ir1Vv2HxqoxJEKaO_B6PaiIgnS1JBfK8d8bDiYPza72MS-Sl2QESVlwzPWVuFf4dx-hgcOlty9AyMxn8iyeln3mNKtyCdwDCeqQepDgaGtEW-uujOi7jM3E-DqKFFjG8Bk692qaoBLQdUWVP" />
           <span class="absolute top-3 left-3 bg-secondary-container text-on-secondary-container font-label-md text-label-md px-3 py-1 rounded-full shadow-sm">
             Wawasan
           </span>
