@@ -22,8 +22,7 @@ $stmt = $pdo->prepare("select * from auth.users where email = :email");
 $stmt->execute(["email" => $email]);
 $user = $stmt->fetch(PDO::FETCH_ASSOC);
 // $user = $user->fetch();
-echo print_r($user);
-if (!password_verify($password, $user["encrypted_password"])) {
+if (!$user || !password_verify($password, $user["encrypted_password"])) {
   $_SESSION['error'] = 'Kredensial tidak valid.';
   header('Location: login.php');
   exit;
