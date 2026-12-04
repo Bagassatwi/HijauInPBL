@@ -3,7 +3,7 @@ if (session_status() === PHP_SESSION_NONE) {
   session_start();
 }
 include_once __DIR__ . '/connection.php';
-if (trim($_COOKIE['remember_me']) == '' || !isset($_COOKIE['remember_me'])) {
+if (!isset($_COOKIE['remember_me']) || trim($_COOKIE['remember_me']) == '') {
   header('Location: /login.php');
   exit;
 }
