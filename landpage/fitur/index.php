@@ -43,7 +43,7 @@ include '../includes/navbar.php';
             <div class="mx-auto flex items-center justify-between overflow-hidden rounded-[32px] border border-green-100 px-8 py-6" style="background: linear-gradient(90deg, #F8FCF8 0%, #FFFFFF 45%, #F8FCF8 100%);" data-aos="zoom-in" data-aos-duration="1000">
 
                 <div class="relative w-[360px] shrink-0" data-aos="fade-right" data-aos-delay="200">
-                    <img src="/assets/cara-kerja/siapmulai.webp" alt="" width="360" height="260" class="h-[240px] w-auto object-contain" />
+                    <img loading="lazy" src="/assets/cara-kerja/siapmulai.webp" alt="" width="360" height="260" class="h-[240px] w-auto object-contain" />
                 </div>
 
                 <div class="mx-8 flex-1" data-aos="fade-up" data-aos-delay="400">

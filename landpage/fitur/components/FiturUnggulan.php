@@ -53,8 +53,7 @@ $features = fetchLandingPageContent('fitur', 'features', $features);
         <h2
             data-aos="fade-up"
             data-aos-duration="800"
-            class="text-[40px] font-bold leading-none text-[#111827]"
-        >
+            class="text-[40px] font-bold leading-none text-[#111827]">
             Fitur Unggulan <span class="text-[#11773D]">HijauIn</span>
         </h2>
 
@@ -62,8 +61,7 @@ $features = fetchLandingPageContent('fitur', 'features', $features);
             data-aos="fade-up"
             data-aos-delay="150"
             data-aos-duration="800"
-            class="mt-4 text-[17px] text-[#667085]"
-        >
+            class="mt-4 text-[17px] text-[#667085]">
             Berbagai fitur inovatif untuk membantumu hidup lebih hijau setiap hari.
         </p>
     </div>
@@ -71,24 +69,22 @@ $features = fetchLandingPageContent('fitur', 'features', $features);
     <!-- Grid -->
     <div class="grid grid-cols-4 gap-3">
         <?php foreach ($features as $index => $item): ?>
-            <?php 
-                // Kalkulasi delay AOS dinamis (menggantikan index * 100 dari TS)
-                $aosDelay = $index * 100; 
+            <?php
+            // Kalkulasi delay AOS dinamis (menggantikan index * 100 dari TS)
+            $aosDelay = $index * 100;
             ?>
             <div
                 key="<?php echo htmlspecialchars($item['title']); ?>"
                 data-aos="fade-up"
                 data-aos-delay="<?php echo $aosDelay; ?>"
                 data-aos-duration="700"
-                class="group flex h-[300px] flex-col items-center rounded-[24px] border border-[#EEF2F0] bg-white px-8 pt-8 text-center shadow-[0_6px_24px_rgba(16,24,40,0.05)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_12px_32px_rgba(16,24,40,0.08)]"
-            >
-                <!-- Icon (Menggunakan tag <img> biasa menggantikan Next/Image) -->
+                class="group flex h-[300px] flex-col items-center rounded-[24px] border border-[#EEF2F0] bg-white px-8 pt-8 text-center shadow-[0_6px_24px_rgba(16,24,40,0.05)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_12px_32px_rgba(16,24,40,0.08)]">
+                <!-- Icon (Menggunakan tag <img loading="lazy"> biasa menggantikan Next/Image) -->
                 <div class="relative mb-5 h-[100px] w-[100px]">
-                    <img
+                    <img loading="lazy"
                         src="<?php echo htmlspecialchars($item['src']); ?>"
                         alt="<?php echo htmlspecialchars($item['title']); ?>"
-                        class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110"
-                    />
+                        class="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110" />
                 </div>
 
                 <!-- Title -->

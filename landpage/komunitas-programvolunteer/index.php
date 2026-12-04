@@ -231,9 +231,9 @@ include '../includes/Subnavigationcommunity.php';
       <!-- Social Proof Micro Badge -->
       <div class="flex items-center gap-space-md pt-space-sm">
         <div class="flex -space-x-3 overflow-hidden">
-          <img class="inline-block h-10 w-10 rounded-full ring-2 ring-surface-container-lowest object-cover" data-alt="Close up portrait of enthusiastic smiling Indonesian female eco-volunteer wearing green HijauIn hat in soft morning daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeVQe0WPp0b0qZ88UZdMI8rNFPob41SXYvbrKLpCedEkcsRPkNW4R-3rWvkNtnAD-FFrWEIXpTAD1AI6qd_xlctemKOJUi4tL-90Sb6MnRsp8ht9C5397f87C-Kezulk8ZY3OCE4Y-67V32UFa0MYFKwsJKCCAC9lwPqzVLtV1CQbo718iaRktmLqSQwaAWbX5PHEUx35P1uBuXe3nfrHWXg-mNE3hzns20_KObnQ3QiGCmTmet4jP" />
-          <img class="inline-block h-10 w-10 rounded-full ring-2 ring-surface-container-lowest object-cover" data-alt="Portrait of young Southeast Asian male volunteer smiling outdoors with lush tropical trees background, wearing HijauIn volunteer jersey." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTwDIpRsDv4oY7o75vmi_rN4ptIO8dOYAXyJI5JvK-f2YQH-ohwZLB0OUr6fUbsvpNrcQJ0cIrYAM0c8PwIZAXE0jNFTkPX5bIyLI9GenMudPeRgWNUua0Em2wtiszczgpOgiitExdqKiNk6z7rXfvAzorBZ8Whz4yTEp3m-c8emkDM5RGznzS1jGNY_OuF-lZshQpRtmCbXNHDxLndRdCpKvheLTOvYRo7QrVz7RcUki62OcdiVdw" />
-          <img class="inline-block h-10 w-10 rounded-full ring-2 ring-surface-container-lowest object-cover" data-alt="Warm portrait of young Indonesian female student volunteer smiling outdoors holding eco-friendly planting tote bag." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1JsIYegkO7SR090eAV9CknJfgznS_u414yP9RpZHa4_8lS78rel00QzMQmOabzj2XlCLIfpzxt6Snr1c7-AlOKrQHuX86EhZhUan0JGJ9AFwMMS3Sts5YTPAettTJ_32DfX-NICRD_V0cHuV7rpjWQIjDRn4pJ070GK0PJCjUX8Vch2aLDfDmGNjHFUdSRxLF7tHenG18tWP1jWakN9OdRfuz7Yj0a2bunnw-CyTR_P4TEPQY2to_" />
+          <img loading="lazy" class="inline-block h-10 w-10 rounded-full ring-2 ring-surface-container-lowest object-cover" data-alt="Close up portrait of enthusiastic smiling Indonesian female eco-volunteer wearing green HijauIn hat in soft morning daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeVQe0WPp0b0qZ88UZdMI8rNFPob41SXYvbrKLpCedEkcsRPkNW4R-3rWvkNtnAD-FFrWEIXpTAD1AI6qd_xlctemKOJUi4tL-90Sb6MnRsp8ht9C5397f87C-Kezulk8ZY3OCE4Y-67V32UFa0MYFKwsJKCCAC9lwPqzVLtV1CQbo718iaRktmLqSQwaAWbX5PHEUx35P1uBuXe3nfrHWXg-mNE3hzns20_KObnQ3QiGCmTmet4jP" />
+          <img loading="lazy" class="inline-block h-10 w-10 rounded-full ring-2 ring-surface-container-lowest object-cover" data-alt="Portrait of young Southeast Asian male volunteer smiling outdoors with lush tropical trees background, wearing HijauIn volunteer jersey." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTwDIpRsDv4oY7o75vmi_rN4ptIO8dOYAXyJI5JvK-f2YQH-ohwZLB0OUr6fUbsvpNrcQJ0cIrYAM0c8PwIZAXE0jNFTkPX5bIyLI9GenMudPeRgWNUua0Em2wtiszczgpOgiitExdqKiNk6z7rXfvAzorBZ8Whz4yTEp3m-c8emkDM5RGznzS1jGNY_OuF-lZshQpRtmCbXNHDxLndRdCpKvheLTOvYRo7QrVz7RcUki62OcdiVdw" />
+          <img loading="lazy" class="inline-block h-10 w-10 rounded-full ring-2 ring-surface-container-lowest object-cover" data-alt="Warm portrait of young Indonesian female student volunteer smiling outdoors holding eco-friendly planting tote bag." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1JsIYegkO7SR090eAV9CknJfgznS_u414yP9RpZHa4_8lS78rel00QzMQmOabzj2XlCLIfpzxt6Snr1c7-AlOKrQHuX86EhZhUan0JGJ9AFwMMS3Sts5YTPAettTJ_32DfX-NICRD_V0cHuV7rpjWQIjDRn4pJ070GK0PJCjUX8Vch2aLDfDmGNjHFUdSRxLF7tHenG18tWP1jWakN9OdRfuz7Yj0a2bunnw-CyTR_P4TEPQY2to_" />
           <div class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary-container text-on-primary font-label-md text-label-md ring-2 ring-surface-container-lowest">
             +4k
           </div>
@@ -261,7 +261,7 @@ include '../includes/Subnavigationcommunity.php';
       <!-- Visual Hero Composition -->
       <div class="relative w-full max-w-[460px] rounded-lg overflow-hidden bg-surface-container-lowest shadow-2xl p-space-sm flex flex-col gap-space-sm">
         <div class="relative w-full h-[320px] rounded-DEFAULT overflow-hidden">
-          <img class="w-full h-full object-cover" data-alt="Vibrant group of young Indonesian volunteers planting mangrove trees along the coast at golden hour, teamwork, joyful expressions, wearing green volunteer vests and gloves." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXo_u_vhKrWMz8hkRXBpAtSYyHGmOHNLB_VYAl013vyzKSwCEUTPHVIWizalIuackwG6aNw_voNDExwQvqKf5K3wYtQjvhCHDoWfPcIM5jcBqtTf0L2F7Zt3dopxRd36HXK6kzx27YxCicEtAjJVJcadqQPp72wA_pyOfMANJJgUvwafY8EiSpUch5y0u9haJSoQH_sNrqXG1j_L4-cbrSK4rGgcTRUJtewlRQx5f10WrTXIthlaGq" />
+          <img loading="lazy" class="w-full h-full object-cover" data-alt="Vibrant group of young Indonesian volunteers planting mangrove trees along the coast at golden hour, teamwork, joyful expressions, wearing green volunteer vests and gloves." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXo_u_vhKrWMz8hkRXBpAtSYyHGmOHNLB_VYAl013vyzKSwCEUTPHVIWizalIuackwG6aNw_voNDExwQvqKf5K3wYtQjvhCHDoWfPcIM5jcBqtTf0L2F7Zt3dopxRd36HXK6kzx27YxCicEtAjJVJcadqQPp72wA_pyOfMANJJgUvwafY8EiSpUch5y0u9haJSoQH_sNrqXG1j_L4-cbrSK4rGgcTRUJtewlRQx5f10WrTXIthlaGq" />
           <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-space-md">
             <div class="flex items-center gap-space-sm text-white">
               <span class="p-2 rounded-full bg-primary-container text-on-primary">
@@ -512,7 +512,7 @@ include '../includes/Subnavigationcommunity.php';
         <div class="flex flex-col gap-space-md">
           <!-- Image & Badges -->
           <div class="relative w-full h-48 rounded-DEFAULT overflow-hidden">
-            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Active environmental volunteers picking up plastic waste along ocean shore in Jakarta, bright clear sunny morning with trash bags and bamboo tongs." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM0ZAmu-30fBe0hkst7OyHP8MAxVsGxvPwf_GRXrIwLKFu65s06Zh-3CesnvCiYXZJIYs0zjE-hxE6OMrR2uCK8RdsIM9Ff9mt40Wojh7cP01h5Talc8SSd98alj9H8NrSwF4iGfo8SUVJO7e8S_UOJhm7R98Rne6ApjD1JB0dOjQftKUVQnEDdrJSPZ5vXV72ZSJBV3Q9OKZai6xc4IBrFtJSBn3oQpfnVGqPTW86LhUYURiMRJHF" />
+            <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Active environmental volunteers picking up plastic waste along ocean shore in Jakarta, bright clear sunny morning with trash bags and bamboo tongs." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM0ZAmu-30fBe0hkst7OyHP8MAxVsGxvPwf_GRXrIwLKFu65s06Zh-3CesnvCiYXZJIYs0zjE-hxE6OMrR2uCK8RdsIM9Ff9mt40Wojh7cP01h5Talc8SSd98alj9H8NrSwF4iGfo8SUVJO7e8S_UOJhm7R98Rne6ApjD1JB0dOjQftKUVQnEDdrJSPZ5vXV72ZSJBV3Q9OKZai6xc4IBrFtJSBn3oQpfnVGqPTW86LhUYURiMRJHF" />
             <div class="absolute top-3 left-3 flex gap-2">
               <span class="px-3 py-1 rounded-full bg-primary text-on-primary font-label-md text-label-md">Aksi Lapangan</span>
               <span class="px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary font-label-md text-label-md flex items-center gap-1">
@@ -568,7 +568,7 @@ include '../includes/Subnavigationcommunity.php';
         <div class="flex flex-col gap-space-md">
           <!-- Image & Badges -->
           <div class="relative w-full h-48 rounded-DEFAULT overflow-hidden">
-            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Indonesian female youth volunteer joyfully teaching primary school children about sorting trash with illustrated colorful flashcards in classroom." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmAtWu7eIhQ4M0RaC8YemLwXoBfCZm8Qn46e22CiTE_nKN8-__wpyYD2nI1xUYpLmd-TUe9JfHKra8kwQ5Rriy9VHI49DOP1NDuL0gslsEnifmumb6i_v1SURIMW8og9D8jiwmLJ84NSejiG8qSTCLI0UWHQnImDqjJK49nFhb1JtHWASCMD2R48aAkJIKXW-BS95S2Y3_-DaNKm3M9ghROClhIggoqYiu4LpnnSAGDOfKQyC3jVZ7" />
+            <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Indonesian female youth volunteer joyfully teaching primary school children about sorting trash with illustrated colorful flashcards in classroom." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmAtWu7eIhQ4M0RaC8YemLwXoBfCZm8Qn46e22CiTE_nKN8-__wpyYD2nI1xUYpLmd-TUe9JfHKra8kwQ5Rriy9VHI49DOP1NDuL0gslsEnifmumb6i_v1SURIMW8og9D8jiwmLJ84NSejiG8qSTCLI0UWHQnImDqjJK49nFhb1JtHWASCMD2R48aAkJIKXW-BS95S2Y3_-DaNKm3M9ghROClhIggoqYiu4LpnnSAGDOfKQyC3jVZ7" />
             <div class="absolute top-3 left-3 flex gap-2">
               <span class="px-3 py-1 rounded-full bg-secondary text-on-secondary font-label-md text-label-md">Edukasi Anak</span>
               <span class="px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary font-label-md text-label-md flex items-center gap-1">
@@ -624,7 +624,7 @@ include '../includes/Subnavigationcommunity.php';
         <div class="flex flex-col gap-space-md">
           <!-- Image & Badges -->
           <div class="relative w-full h-48 rounded-DEFAULT overflow-hidden">
-            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Volunteer hands inspecting rich organic dark compost soil in a green urban farming greenhouse in Yogyakarta with herbs and seedlings." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiQgbakLElbz_I5i7f-PwzzbIm0NBx_vt2Bmy9AiYLHRozpNj5RNsnp9bzEh1l9rs21Z6C49bkZkI86v88tmINALWozWs1nL2NR-AT4aHEytiLUyIBTPmmFn17xxVtuLtaB6PHHreBJfcy9kJHkUIphbdnMu1d4RLtkW0Sj1lllhT6_5WJ8kKuxGzN5GVQQUnvDNzW7sGRrZIUurhLTQCqPs0RAGM0CNvu_47zIot8lRZ7F96RxCFo" />
+            <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Volunteer hands inspecting rich organic dark compost soil in a green urban farming greenhouse in Yogyakarta with herbs and seedlings." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiQgbakLElbz_I5i7f-PwzzbIm0NBx_vt2Bmy9AiYLHRozpNj5RNsnp9bzEh1l9rs21Z6C49bkZkI86v88tmINALWozWs1nL2NR-AT4aHEytiLUyIBTPmmFn17xxVtuLtaB6PHHreBJfcy9kJHkUIphbdnMu1d4RLtkW0Sj1lllhT6_5WJ8kKuxGzN5GVQQUnvDNzW7sGRrZIUurhLTQCqPs0RAGM0CNvu_47zIot8lRZ7F96RxCFo" />
             <div class="absolute top-3 left-3 flex gap-2">
               <span class="px-3 py-1 rounded-full bg-primary text-on-primary font-label-md text-label-md">Komposting &amp; Agrikultur</span>
               <span class="px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary font-label-md text-label-md flex items-center gap-1">
@@ -680,7 +680,7 @@ include '../includes/Subnavigationcommunity.php';
         <div class="flex flex-col gap-space-md">
           <!-- Image & Badges -->
           <div class="relative w-full h-48 rounded-DEFAULT overflow-hidden">
-            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Young content creator filming documentary footage with a mirrorless camera and microphone outdoors in nature park, documentary filmmaking." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs7xjFVwZvLKkSu74AiYWxxUIST5alnoeGM8C97qoS1Fv9K8M-9mJhsGNpMNScceE5jS-cBgbYyTpSGBiPtMCkQGoC2YlS_7gskGmjtHQfcj9HMePE7vEw5cxpMPprOImCwUs9Rm7VpqMFZ-Im1I0VAEmm0cU7GyC2Y7DASCOmTK4C3qFjQr0jn84ZFm_F6q3KZWw6_s2SY7XNJMaU6zR0YbSc-mKgXJBvcuoV2uZULZrNX7dALnx8" />
+            <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="Young content creator filming documentary footage with a mirrorless camera and microphone outdoors in nature park, documentary filmmaking." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs7xjFVwZvLKkSu74AiYWxxUIST5alnoeGM8C97qoS1Fv9K8M-9mJhsGNpMNScceE5jS-cBgbYyTpSGBiPtMCkQGoC2YlS_7gskGmjtHQfcj9HMePE7vEw5cxpMPprOImCwUs9Rm7VpqMFZ-Im1I0VAEmm0cU7GyC2Y7DASCOmTK4C3qFjQr0jn84ZFm_F6q3KZWw6_s2SY7XNJMaU6zR0YbSc-mKgXJBvcuoV2uZULZrNX7dALnx8" />
             <div class="absolute top-3 left-3 flex gap-2">
               <span class="px-3 py-1 rounded-full bg-tertiary text-on-tertiary font-label-md text-label-md">Remote &amp; Media</span>
               <span class="px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-sm text-primary font-label-md text-label-md flex items-center gap-1">
@@ -764,7 +764,7 @@ include '../includes/Subnavigationcommunity.php';
           </p>
         </div>
         <div class="flex items-center gap-space-sm pt-space-xs">
-          <img class="w-12 h-12 rounded-full object-cover" data-alt="Warm smiling headshot of young Indonesian female university student in clean casual attire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc_YigaoCHUY0rFTLxW3Gd04L7CY86DXnJLq7c1GA3UNi6ZvV1tBhNWlD81AdGXRlLEYFu-LXDHeI2HhI8BBVmymeZrUFsMiDEiVR1L85XOCSAmy8ohKnOQUbdU-zqH4798bWeDNioYJKT1_0Z0CnWLd1f6CGzLObbqgROXQec85BtE6Yx0WaOoGkYHFrlsCD1_oxICJTZtpEfPk9PMZvmxSJL_93JZh4RHj0suVIz8aiVa_qq-WUb" />
+          <img loading="lazy" class="w-12 h-12 rounded-full object-cover" data-alt="Warm smiling headshot of young Indonesian female university student in clean casual attire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBc_YigaoCHUY0rFTLxW3Gd04L7CY86DXnJLq7c1GA3UNi6ZvV1tBhNWlD81AdGXRlLEYFu-LXDHeI2HhI8BBVmymeZrUFsMiDEiVR1L85XOCSAmy8ohKnOQUbdU-zqH4798bWeDNioYJKT1_0Z0CnWLd1f6CGzLObbqgROXQec85BtE6Yx0WaOoGkYHFrlsCD1_oxICJTZtpEfPk9PMZvmxSJL_93JZh4RHj0suVIz8aiVa_qq-WUb" />
           <div class="flex flex-col">
             <span class="font-headline-sm text-headline-sm text-on-surface">Annisa Pramesti</span>
             <span class="font-body-sm text-body-sm text-tertiary">Relawan Restorasi Mangrove 2024</span>
@@ -786,7 +786,7 @@ include '../includes/Subnavigationcommunity.php';
           </p>
         </div>
         <div class="flex items-center gap-space-sm pt-space-xs">
-          <img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of Indonesian young male professional wearing casual polo shirt smiling outdoors with lush greenery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj7sGAKRnjiORclraRCljb5Nk8ApeNzakuDufQb-ZriOHobbUf51x1Vgu-84kHZOcrW-MxXjMvjn-Hn15hclMd7Dz8HR0-m-Fta6nUb0j19jUJbmvmWpIHc7nOmBHclXHUTSw14Sxxzkcy4a5bqZKWGZRtpcpF_A0uUzyLW8klq8Q4X6gp19faux3kx3ZFxqrC9XJEZClFvoN9vO1RHTr21zftBe8F0knFqNlyF8VVF_pGQZqNteab" />
+          <img loading="lazy" class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of Indonesian young male professional wearing casual polo shirt smiling outdoors with lush greenery." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCj7sGAKRnjiORclraRCljb5Nk8ApeNzakuDufQb-ZriOHobbUf51x1Vgu-84kHZOcrW-MxXjMvjn-Hn15hclMd7Dz8HR0-m-Fta6nUb0j19jUJbmvmWpIHc7nOmBHclXHUTSw14Sxxzkcy4a5bqZKWGZRtpcpF_A0uUzyLW8klq8Q4X6gp19faux3kx3ZFxqrC9XJEZClFvoN9vO1RHTr21zftBe8F0knFqNlyF8VVF_pGQZqNteab" />
           <div class="flex flex-col">
             <span class="font-headline-sm text-headline-sm text-on-surface">Reza Mahardika</span>
             <span class="font-body-sm text-body-sm text-tertiary">Fasilitator Bank Sampah Sleman</span>
@@ -808,7 +808,7 @@ include '../includes/Subnavigationcommunity.php';
           </p>
         </div>
         <div class="flex items-center gap-space-sm pt-space-xs">
-          <img class="w-12 h-12 rounded-full object-cover" data-alt="Creative young Southeast Asian creator holding camera outdoor sunny morning smiling friendly." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR_8yff90DhY7lkUog6uwOtVcvsxm6VbW3MYqw9DZ1eG-13oxvRZZh_II2lO-vae4MWBAXhabySqx9bwEa3u54YYa_LIuA8iIEMnG9WqyMiYGhRKw4tuy9OBC1MG5sX0zQ7krTAE1rbxRTJsfkJVa-8HZyr8krtZ33Xs6pJ5jJYRC6Dh4nkwuw3MM6GJgIDrLiC7Z-qpPuZ6UWu2ae6zRknox4H_eRqFmbHb2FtlqgbX9KUgazaoJf" />
+          <img loading="lazy" class="w-12 h-12 rounded-full object-cover" data-alt="Creative young Southeast Asian creator holding camera outdoor sunny morning smiling friendly." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDR_8yff90DhY7lkUog6uwOtVcvsxm6VbW3MYqw9DZ1eG-13oxvRZZh_II2lO-vae4MWBAXhabySqx9bwEa3u54YYa_LIuA8iIEMnG9WqyMiYGhRKw4tuy9OBC1MG5sX0zQ7krTAE1rbxRTJsfkJVa-8HZyr8krtZ33Xs6pJ5jJYRC6Dh4nkwuw3MM6GJgIDrLiC7Z-qpPuZ6UWu2ae6zRknox4H_eRqFmbHb2FtlqgbX9KUgazaoJf" />
           <div class="flex flex-col">
             <span class="font-headline-sm text-headline-sm text-on-surface">Nadira Zahra</span>
             <span class="font-body-sm text-body-sm text-tertiary">Dokumenter &amp; Kreator Hijau</span>
@@ -876,7 +876,7 @@ include '../includes/Subnavigationcommunity.php';
       <!-- Circle Photo Cluster on Left -->
       <div class="lg:col-span-4 flex justify-center items-center relative">
         <div class="relative w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden shadow-lg ring-8 ring-secondary-container/40">
-          <img class="w-full h-full object-cover" data-alt="Inspiring circular portrait of diverse Indonesian youth volunteers holding hands around miniature globe, smiling happily, unity in green environmental action." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsnh8XPB1AfE7yYbT_C7cxta_d38DCRBG3aNpwMPxjBdimGmAQDqLPGEmEM28nLe8phZ6ywAvlbyERhCePl-zUsXtVylj4BkFXZPfW7n0Zl-U2DpxSgPvWaREEML6LTYQo2iBHmxfm19Rr7-1xEqmK5NnSwLWWhTiSxOpp9vJpxYI3yDqCq7IL082zL_7SGtpSjbG0DVfvAVi4MP_whG1SKbYnpjKBsecynd5fbkXmWeluMvGKjeKi" />
+          <img loading="lazy" class="w-full h-full object-cover" data-alt="Inspiring circular portrait of diverse Indonesian youth volunteers holding hands around miniature globe, smiling happily, unity in green environmental action." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsnh8XPB1AfE7yYbT_C7cxta_d38DCRBG3aNpwMPxjBdimGmAQDqLPGEmEM28nLe8phZ6ywAvlbyERhCePl-zUsXtVylj4BkFXZPfW7n0Zl-U2DpxSgPvWaREEML6LTYQo2iBHmxfm19Rr7-1xEqmK5NnSwLWWhTiSxOpp9vJpxYI3yDqCq7IL082zL_7SGtpSjbG0DVfvAVi4MP_whG1SKbYnpjKBsecynd5fbkXmWeluMvGKjeKi" />
           <div class="absolute bottom-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-primary text-on-primary font-label-md text-label-md text-nowrap shadow-md">
             Aksi Nyata
           </div>

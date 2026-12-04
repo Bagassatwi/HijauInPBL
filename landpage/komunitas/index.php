@@ -184,7 +184,7 @@ $impacts = [
         <section class="relative w-full h-[700px] flex items-center px-16 bg-white overflow-hidden">
             <!-- Background & Gradasi Manual -->
             <div class="absolute inset-0 z-0">
-                <img src="/assets/komunitas/hero.webp" alt="Community Hero" class="w-full h-full object-cover" />
+                <img loading="lazy" src="/assets/komunitas/hero.webp" alt="Community Hero" class="w-full h-full object-cover" />
 
                 <!-- Menggunakan style linear-gradient langsung agar hasilnya konsisten -->
                 <div class="absolute inset-0 z-10"
@@ -273,7 +273,7 @@ $impacts = [
                                 data-aos-delay="<?php echo $idx * 150; ?>" data-aos-duration="800"
                                 class="group relative overflow-hidden rounded-[18px] border border-[#E8ECEA] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg cursor-pointer">
                                 <div class="relative h-[195px] overflow-hidden rounded-t-[18px]">
-                                    <img src="<?php echo htmlspecialchars($com['image']); ?>"
+                                    <img loading="lazy" src="<?php echo htmlspecialchars($com['image']); ?>"
                                         alt="<?php echo htmlspecialchars($com['name']); ?>"
                                         class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
                                 </div>
@@ -335,7 +335,7 @@ $impacts = [
                             data-aos="fade-up" data-aos-delay="<?php echo $idx * 150; ?>" data-aos-duration="800"
                             class="group flex flex-col overflow-hidden rounded-[18px] border border-[#E8ECEA] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg cursor-pointer">
                             <div class="relative h-[205px] overflow-hidden">
-                                <img src="<?php echo htmlspecialchars($act['img']); ?>"
+                                <img loading="lazy" src="<?php echo htmlspecialchars($act['img']); ?>"
                                     alt="<?php echo htmlspecialchars($act['title']); ?>"
                                     class="w-full h-full object-cover transition duration-500 group-hover:scale-105" />
                                 <div
@@ -401,7 +401,7 @@ $impacts = [
                                 <div
                                     class="mb-6 flex h-[100px] w-[100px] items-center justify-center rounded-full bg-[#F2FAF4]">
                                     <div class="flex h-[58px] w-[58px] items-center justify-center rounded-full">
-                                        <img src="<?php echo htmlspecialchars($item['icon']); ?>" alt="Icon" width="55"
+                                        <img loading="lazy" src="<?php echo htmlspecialchars($item['icon']); ?>" alt="Icon" width="55"
                                             height="55" class="object-contain" />
                                     </div>
                                 </div>
@@ -429,7 +429,7 @@ $impacts = [
                 <!-- 1. LEFT IMAGE (Gambar Relawan) -->
                 <div data-aos="fade-right" data-aos-duration="900"
                     class="relative w-[34%] h-full min-h-[420px] overflow-hidden">
-                    <img src="/assets/komunitas/yukjadi.webp" alt="Join Community" class="w-full h-full object-cover" />
+                    <img loading="lazy" src="/assets/komunitas/yukjadi.webp" alt="Join Community" class="w-full h-full object-cover" />
 
                     <!-- Kurva lengkung di sebelah kanan gambar -->
                     <div class="absolute -right-16 top-0 h-full w-32 rounded-l-full bg-[#0D4E2E] z-10"></div>

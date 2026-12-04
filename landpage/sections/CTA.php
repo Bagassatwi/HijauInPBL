@@ -28,16 +28,16 @@ $features = fetchLandingPageContent('home', 'cta_features', $features);
 
 <section data-aos="fade-up" class="px-4 py-9 sm:px-8 lg:px-16">
     <div class="relative overflow-hidden rounded-4xl bg-[#F1F6EA] p-6 sm:p-8 lg:p-16">
-        
+
         <!-- ================= ORNAMENT ================= -->
-        <img src="/assets/beranda/daunbesar.webp" alt="" width="300" height="300" class="pointer-events-none absolute -right-20 -bottom-10 z-0 animate-float" />
-        <img src="/assets/beranda/daunkecil.webp" alt="" width="250" height="250" class="pointer-events-none absolute -bottom-15 left-[73.75%] z-0 opacity-90 animate-float" />
-        <img src="/assets/beranda/daunkecil.webp" alt="" width="100" height="100" class="pointer-events-none absolute left-[110px] top-5 rotate-12 opacity-80 animate-float" />
-        <img src="/assets/beranda/daunkecil.webp" alt="" width="28" height="28" class="pointer-events-none absolute right-6 top-8 opacity-70 animate-float" />
+        <img loading="lazy" src="/assets/beranda/daunbesar.webp" alt="" width="300" height="300" class="pointer-events-none absolute -right-20 -bottom-10 z-0 animate-float" />
+        <img loading="lazy" src="/assets/beranda/daunkecil.webp" alt="" width="250" height="250" class="pointer-events-none absolute -bottom-15 left-[73.75%] z-0 opacity-90 animate-float" />
+        <img loading="lazy" src="/assets/beranda/daunkecil.webp" alt="" width="100" height="100" class="pointer-events-none absolute left-[110px] top-5 rotate-12 opacity-80 animate-float" />
+        <img loading="lazy" src="/assets/beranda/daunkecil.webp" alt="" width="28" height="28" class="pointer-events-none absolute right-6 top-8 opacity-70 animate-float" />
 
         <!-- ================= CONTENT ================= -->
         <div class="relative z-10 flex flex-col gap-8 xl:flex-row xl:items-center">
-            
+
             <!-- LEFT -->
             <div class="w-full xl:w-[38%]">
                 <i data-aos="fade-right" data-aos-duration="700" class="fa-solid fa-leaf mb-6 text-sm text-[#076635] block"></i>
@@ -68,12 +68,12 @@ $features = fetchLandingPageContent('home', 'cta_features', $features);
             <!-- RIGHT -->
             <div data-aos="fade-left" data-aos-duration="900" class="relative z-10 w-full overflow-hidden rounded-[28px] border border-white/40 bg-white/30 p-3 shadow-[0_10px_30px_rgba(0,0,0,0.04)] backdrop-blur-md xl:w-[60%]">
                 <div class="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                    <?php foreach ($features as $idx => $feature): 
+                    <?php foreach ($features as $idx => $feature):
                         $featureDelay = $idx * 150;
                     ?>
                         <div data-aos="fade-up" data-aos-delay="<?= $featureDelay ?>" class="group flex min-h-[280px] flex-col items-center justify-start rounded-2xl border border-[#EEF2EE] bg-white/80 px-5 py-8 text-center">
-                            <img src="<?= $feature['src'] ?>" alt="<?= $feature['title'] ?>" width="180" height="180" class="transition-transform duration-300 group-hover:scale-105" />
-                            
+                            <img loading="lazy" src="<?= $feature['src'] ?>" alt="<?= $feature['title'] ?>" width="180" height="180" class="transition-transform duration-300 group-hover:scale-105" />
+
                             <h3 class="mt-4 text-[20px] font-semibold text-[#0B0F1F]">
                                 <?= $feature['title'] ?>
                             </h3>

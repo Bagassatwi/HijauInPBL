@@ -91,7 +91,7 @@
 
           <div id="proofPreviewWrapper" class="mt-4 hidden">
             <div class="overflow-hidden rounded-2xl border border-gray-200 bg-white p-3 shadow-sm">
-              <img id="proofPreview" alt="Preview bukti aktivitas" class="h-48 w-full rounded-xl object-cover" />
+              <img loading="lazy" id="proofPreview" alt="Preview bukti aktivitas" class="h-48 w-full rounded-xl object-cover" />
             </div>
           </div>
         </div>

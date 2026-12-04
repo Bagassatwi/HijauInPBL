@@ -274,7 +274,7 @@ $pageUrl = static function (int $page) use ($search): string {
                                 href="/landpage/edukasi/detail?detail=<?= rawurlencode((string) $article['slug']) ?>"
                                 aria-label="Baca <?= htmlspecialchars((string) $article['title'], ENT_QUOTES, 'UTF-8') ?>">
                                 <div class="relative w-full h-48 overflow-hidden bg-surface-container">
-                                    <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                         src="<?= htmlspecialchars($thumbnail !== '' ? $thumbnail : '/assets/daun.webp', ENT_QUOTES, 'UTF-8') ?>"
                                         alt="<?= htmlspecialchars((string) $article['title'], ENT_QUOTES, 'UTF-8') ?>" />
                                     <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-fixed-variant text-label-sm font-label-sm font-bold shadow-sm">

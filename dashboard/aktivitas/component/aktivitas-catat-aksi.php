@@ -10,6 +10,6 @@
     </button>
   </div>
   <div class="flex w-full justify-end lg:w-[58%]">
-    <img src="/assets/aktivitas/catat.webp" alt="Illustration" class="w-[420px] h-[280px] object-contain" />
+    <img loading="lazy" src="/assets/aktivitas/catat.webp" alt="Illustration" class="w-[420px] h-[280px] object-contain" />
   </div>
 </div>

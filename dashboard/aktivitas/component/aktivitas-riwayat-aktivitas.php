@@ -60,7 +60,7 @@
                 <div class="flex w-full items-center justify-between py-2">
                   <div class="flex items-center gap-4">
                     <div class="flex h-14 w-14 items-center justify-center rounded-full <?= $badge['bg'] ?>">
-                      <img src="<?= htmlspecialchars($imgSrc) ?>" alt="" class="w-7 h-7 object-contain" />
+                      <img loading="lazy" src="<?= htmlspecialchars($imgSrc) ?>" alt="" class="w-7 h-7 object-contain" />
                     </div>
                     <div class="flex flex-col md:flex-row md:items-center gap-3">
                       <div>

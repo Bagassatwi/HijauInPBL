@@ -198,7 +198,7 @@ include '../includes/navbar.php';
                 <!-- Box Foto Ruang Kolaborasi -->
                 <div class="bg-white rounded-3xl border border-gray-100 shadow-sm p-3 relative overflow-hidden group">
                     <div class="rounded-2xl overflow-hidden h-48 bg-gray-100 relative">
-                        <img src="../assets/images/hub-jember.webp" alt="Ruang Kolaborasi HijauIn Hub Jember" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80'">
+                        <img loading="lazy" src="../assets/images/hub-jember.webp" alt="Ruang Kolaborasi HijauIn Hub Jember" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80'">
                         <div class="absolute bottom-3 left-3 bg-black/60 backdrop-blur-md text-white text-[11px] px-3 py-1 rounded-full flex items-center gap-1.5">
                             <i class="fa-solid fa-camera"></i> Ruang Kolaborasi HijauIn Hub Malang
                         </div>

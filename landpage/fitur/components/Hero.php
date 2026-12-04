@@ -59,8 +59,7 @@ $features = fetchLandingPageContent('fitur', 'hero_features', $features);
         <div
             data-aos="fade-right"
             data-aos-duration="700"
-            class="inline-flex items-center gap-2 rounded-full bg-[#F2FAF3] px-4 py-2"
-        >
+            class="inline-flex items-center gap-2 rounded-full bg-[#F2FAF3] px-4 py-2">
             <i class="fa-solid fa-leaf text-base text-[#11773D]"></i>
 
             <span class="text-base font-semibold text-[#11773D]">
@@ -73,8 +72,7 @@ $features = fetchLandingPageContent('fitur', 'hero_features', $features);
             data-aos="fade-up"
             data-aos-delay="150"
             data-aos-duration="800"
-            class="mt-8 text-[56px] font-bold leading-[1.15] tracking-[-1px] text-[#111827]"
-        >
+            class="mt-8 text-[56px] font-bold leading-[1.15] tracking-[-1px] text-[#111827]">
             Semua Fitur HijauIn
             <br />
             Dalam <span class="text-[#11773D]">Satu Platform</span>
@@ -85,8 +83,7 @@ $features = fetchLandingPageContent('fitur', 'hero_features', $features);
             data-aos="fade-up"
             data-aos-delay="300"
             data-aos-duration="800"
-            class="mt-8 max-w-[430px] text-[18px] leading-9 text-[#667085]"
-        >
+            class="mt-8 max-w-[430px] text-[18px] leading-9 text-[#667085]">
             Dirancang untuk membantumu mencatat aksi ramah lingkungan, memantau dampak, mendapatkan insight AI, dan terhubung dengan komunitas yang peduli bumi.
         </p>
 
@@ -95,8 +92,7 @@ $features = fetchLandingPageContent('fitur', 'hero_features', $features);
             data-aos="zoom-in"
             data-aos-delay="450"
             data-aos-duration="700"
-            class="group mt-10 flex h-[54px] items-center gap-3 rounded-xl border border-[#9FD4AF] bg-white px-7 text-[16px] font-semibold text-[#076635] transition-all duration-300 hover:-translate-y-1 hover:bg-[#F5FBF6] hover:shadow-lg cursor-pointer"
-        >
+            class="group mt-10 flex h-[54px] items-center gap-3 rounded-xl border border-[#9FD4AF] bg-white px-7 text-[16px] font-semibold text-[#076635] transition-all duration-300 hover:-translate-y-1 hover:bg-[#F5FBF6] hover:shadow-lg cursor-pointer">
             <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#EAF8EE] transition-transform duration-300 group-hover:scale-110">
                 <i class="fa-solid fa-leaf text-[13px]"></i>
             </span>
@@ -110,14 +106,12 @@ $features = fetchLandingPageContent('fitur', 'hero_features', $features);
         data-aos="fade-left"
         data-aos-delay="200"
         data-aos-duration="1000"
-        class="relative w-[58%]"
-    >
-        <img
+        class="relative w-[58%]">
+        <img loading="lazy"
             src="/assets/fitur/her.webp"
             alt="Semua Fitur HijauIn"
             width="2000"
             height="2000"
-            class="h-auto w-full object-contain animate-float"
-        />
+            class="h-auto w-full object-contain animate-float" />
     </div>
 </section>

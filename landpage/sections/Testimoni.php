@@ -129,7 +129,7 @@ $slides = array_chunk($testimonies, 2);
                             <a href="/landpage/komunitas/event?slug=<?= rawurlencode((string) $item['id']) ?>" data-aos="fade-up" data-aos-delay="<?= $delay ?>" class="group block">
                                 <div class="relative overflow-hidden rounded-2xl">
                                     <div class="relative h-[150px] w-full">
-                                        <img src="<?= htmlspecialchars($item['img']) ?>" alt="<?= htmlspecialchars($item['title']) ?>"
+                                        <img loading="lazy" src="<?= htmlspecialchars($item['img']) ?>" alt="<?= htmlspecialchars($item['title']) ?>"
                                             class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" />
                                     </div>
                                     <span
@@ -172,7 +172,7 @@ $slides = array_chunk($testimonies, 2);
                                     <div data-aos="fade-left" data-aos-delay="<?= $cardDelay ?>"
                                         class="rounded-2xl bg-[#FCFCFC] p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
                                         <div class="flex items-start gap-4">
-                                            <img src="<?= $item['avatar'] ?>" alt="<?= $item['name'] ?>" width="52" height="52"
+                                            <img loading="lazy" src="<?= $item['avatar'] ?>" alt="<?= $item['name'] ?>" width="52" height="52"
                                                 class="rounded-full object-cover" />
 
                                             <div class="flex-1">

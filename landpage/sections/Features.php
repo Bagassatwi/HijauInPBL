@@ -65,7 +65,7 @@ $features = fetchLandingPageContent('home', 'features', $features);
                 data-aos-duration="700"
                 class="grid grid-rows-[2.31fr_auto_1fr] rounded-2xl border border-[#ECECEC] bg-white shadow-[0_6px_20px_rgba(0,0,0,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-xl p-4 gap-4 min-w-0 w-full">
                 <!-- Icon -->
-                <img
+                <img loading="lazy"
                     src="<?= $feature['src'] ?>"
                     alt="<?= $feature['title'] ?>"
                     width="260"

@@ -14,7 +14,7 @@
         Pertahankan konsistensimu<br />untuk bumi yang lebih baik.
       </p>
     </div>
-    <img src="/assets/aktivitas/bumi.webp" alt="Earth" class="w-[135px] h-[135px] object-contain" />
+    <img loading="lazy" src="/assets/aktivitas/bumi.webp" alt="Earth" class="w-[135px] h-[135px] object-contain" />
   </div>
 
   <div class="rounded-[20px] bg-[#F7FBF8] px-5 py-6">

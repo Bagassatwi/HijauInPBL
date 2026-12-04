@@ -207,7 +207,7 @@ $filteredArticles = array_filter($articles, function ($item) use ($search) {
 
             <!-- Right Content -->
             <div class="relative mb-20 flex w-[45%] items-center justify-end" data-aos="fade-left" data-aos-delay="300">
-                <img src="/assets/edukasi/hero.webp" alt="Education Hero" width="650" height="650"
+                <img loading="lazy" src="/assets/edukasi/hero.webp" alt="Education Hero" width="650" height="650"
                     class="h-auto w-full object-contain" />
             </div>
         </section>
@@ -232,7 +232,7 @@ $filteredArticles = array_filter($articles, function ($item) use ($search) {
                             class="group block cursor-pointer overflow-hidden rounded-[18px] border border-[#E8ECEA] bg-white transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
                             <!-- Image -->
                             <div class="relative h-[320px] overflow-hidden">
-                                <img src="<?php echo htmlspecialchars($item['image']); ?>"
+                                <img loading="lazy" src="<?php echo htmlspecialchars($item['image']); ?>"
                                     alt="<?php echo htmlspecialchars($item['title']); ?>"
                                     class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                                 <div
@@ -295,7 +295,7 @@ $filteredArticles = array_filter($articles, function ($item) use ($search) {
                             class="group flex h-[190px] cursor-pointer flex-col items-center justify-center rounded-[18px] border border-[#EEF2F1] bg-[#F5F8F6] px-5 py-6 text-center transition-all duration-300 hover:-translate-y-2 hover:border-[#11773D]/20 hover:shadow-lg">
                             <div
                                 class="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-[#F2F8F3] transition-all duration-300 group-hover:bg-[#E6F5E9]">
-                                <img src="<?php echo htmlspecialchars($cat['icon']); ?>"
+                                <img loading="lazy" src="<?php echo htmlspecialchars($cat['icon']); ?>"
                                     alt="<?php echo htmlspecialchars($cat['name']); ?>" width="48" height="48"
                                     class="object-contain transition-transform duration-300 group-hover:scale-110" />
                             </div>
@@ -328,7 +328,7 @@ $filteredArticles = array_filter($articles, function ($item) use ($search) {
                     <div data-aos="fade-up" data-aos-delay="<?php echo $idx * 150; ?>" data-aos-duration="800"
                         class="group h-[340px] cursor-pointer overflow-hidden rounded-[18px] bg-[#F7F9F6] transition-all duration-300 hover:-translate-y-2 hover:shadow-lg">
                         <div class="relative h-[195px] overflow-hidden rounded-[18px]">
-                            <img src="<?php echo htmlspecialchars($vid['img']); ?>" alt="Video"
+                            <img loading="lazy" src="<?php echo htmlspecialchars($vid['img']); ?>" alt="Video"
                                 class="w-full h-full rounded-[18px] object-cover transition-transform duration-500 group-hover:scale-105" />
                             <div
                                 class="absolute inset-0 flex items-center justify-center bg-black/15 transition-all duration-300 group-hover:bg-black/25">
@@ -383,7 +383,7 @@ $filteredArticles = array_filter($articles, function ($item) use ($search) {
                             </div>
                         </div>
                         <div class="absolute bottom-5 right-0 transition-transform duration-300 group-hover:scale-105">
-                            <img src="<?php echo htmlspecialchars($info['img']); ?>" alt="Infographic" width="150"
+                            <img loading="lazy" src="<?php echo htmlspecialchars($info['img']); ?>" alt="Infographic" width="150"
                                 height="150" class="object-contain" />
                         </div>
                     </div>
@@ -434,7 +434,7 @@ $filteredArticles = array_filter($articles, function ($item) use ($search) {
                 <!-- Right -->
                 <div class="mt-10 flex w-[30%] justify-end self-end" data-aos="fade-left" data-aos-delay="400"
                     data-aos-duration="900">
-                    <img src="/assets/edukasi/belajar.webp" alt="Newsletter" width="260" height="240"
+                    <img loading="lazy" src="/assets/edukasi/belajar.webp" alt="Newsletter" width="260" height="240"
                         class="object-contain" />
                 </div>
             </div>

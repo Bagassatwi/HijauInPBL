@@ -276,7 +276,7 @@ $usageText = $todayActionsCount > 0
           </div>
 
           <div class="relative mt-4">
-            <img src="/assets/dashboard/ecoguardian.webp" alt="Eco Guardian" class="w-22.5 h-30 object-contain" />
+            <img loading="lazy" src="/assets/dashboard/ecoguardian.webp" alt="Eco Guardian" class="w-22.5 h-30 object-contain" />
             <div class="absolute -bottom-2 left-1/2 flex h-7 w-7 -translate-x-1/2 items-center justify-center rounded-full bg-[#11773D] text-[12px] font-bold text-white">
               <?= (int) $level ?>
             </div>
@@ -331,25 +331,25 @@ $usageText = $todayActionsCount > 0
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 *:grid *:grid-rows-[1fr_1fr_auto] *:*:m-auto text-center">
         <div>
-          <img src="/assets/co2.webp" alt="CO2" class="mb-4 h-15 w-15 object-contain" />
+          <img loading="lazy" src="/assets/co2.webp" alt="CO2" class="mb-4 h-15 w-15 object-contain" />
           <p class="text-[14px] font-medium text-[#667085]">CO₂ Dihindari</p>
           <p class="mt-3 text-[20px] font-bold text-[#11773D]"><?= number_format((float) ($todayStats['co2_saved'] ?? 0), 1, ',', '.') ?> kg</p>
         </div>
 
         <div>
-          <img src="/assets/air.webp" alt="Air" class="h-9.5 w-9.5 object-contain text-center" />
+          <img loading="lazy" src="/assets/air.webp" alt="Air" class="h-9.5 w-9.5 object-contain text-center" />
           <p class="text-[14px] font-medium text-[#667085]">Air Dihemat</p>
           <p class="mt-3 text-[20px] font-bold text-[#11773D]"><?= number_format((float) ($todayStats['water_saved'] ?? 0), 0, ',', '.') ?> L</p>
         </div>
 
         <div>
-          <img src="/assets/dashboard/petir.webp" alt="Energi" class="mb-4 h-9.5 w-9.5 object-contain" />
+          <img loading="lazy" src="/assets/dashboard/petir.webp" alt="Energi" class="mb-4 h-9.5 w-9.5 object-contain" />
           <p class="text-[14px] font-medium text-[#667085]">Energi Dihemat</p>
           <p class="mt-3 text-[20px] font-bold text-[#11773D]"><?= number_format((float) ($todayStats['energy_saved'] ?? 0), 1, ',', '.') ?> kWh</p>
         </div>
 
         <div>
-          <img src="/assets/pohon.webp" alt="Pohon" class="mb-4 h-15 w-15 object-contain" />
+          <img loading="lazy" src="/assets/pohon.webp" alt="Pohon" class="mb-4 h-15 w-15 object-contain" />
           <p class="text-[14px] font-medium text-[#667085]">Pohon Ditanam</p>
           <p class="mt-3 text-[20px] font-bold text-[#11773D]"><?= min(99, (int) round((float) ($todayStats['co2_saved'] ?? 0) / 1.2)) ?> Pohon</p>
         </div>
@@ -371,7 +371,7 @@ $usageText = $todayActionsCount > 0
         <p class="font-medium leading-relaxed text-[#667085]">Pertahankan streak-mu!</p>
       </div>
       <div class="flex items-end">
-        <img src="/assets/dashboard/streak.webp" alt="Streak" class="w-25 h-50 object-contain" />
+        <img loading="lazy" src="/assets/dashboard/streak.webp" alt="Streak" class="w-25 h-50 object-contain" />
       </div>
     </div>
   </div>
@@ -443,7 +443,7 @@ $usageText = $todayActionsCount > 0
 
       <div class="flex flex-1 flex-col justify-between">
         <div class="flex gap-4">
-          <img src="/assets/dashboard/ai.webp" alt="AI Robot" class="w-20 h-20 object-contain shrink-0" />
+          <img loading="lazy" src="/assets/dashboard/ai.webp" alt="AI Robot" class="w-20 h-20 object-contain shrink-0" />
           <div class="relative rounded-[20px] bg-[#F8FAFC] p-4 text-[13px] leading-relaxed text-[#667085]">
             <h4 class="mb-1 text-[16px] font-bold text-[#101828]">Halo <?= htmlspecialchars(explode(' ', $fullName)[0]) ?>! 👋</h4>
             <p>
@@ -472,7 +472,7 @@ $usageText = $todayActionsCount > 0
       </div>
       <div class="flex items-center gap-6">
         <div class="flex h-32 w-32 shrink-0 items-center justify-center rounded-full bg-[#F1F8F3]">
-          <img src="<?= htmlspecialchars($challengeImage) ?>" alt="Challenge" class="h-24 w-24 object-cover" />
+          <img loading="lazy" src="<?= htmlspecialchars($challengeImage) ?>" alt="Challenge" class="h-24 w-24 object-cover" />
         </div>
         <div class="flex-1">
           <h4 class="mb-1 text-xl font-bold"><?= htmlspecialchars($challengeTitle) ?></h4>
@@ -499,7 +499,7 @@ $usageText = $todayActionsCount > 0
       <div class="grid grid-cols-4 gap-2 text-center">
         <?php foreach (array_slice($badges, 0, 4) as $badge): ?>
           <div>
-            <img src="<?= htmlspecialchars($badge['image'] ?? '/assets/dashboard/earth.webp') ?>" alt="<?= htmlspecialchars($badge['name'] ?? 'Badge') ?>" class="mx-auto h-16 w-16 object-contain" />
+            <img loading="lazy" src="<?= htmlspecialchars($badge['image'] ?? '/assets/dashboard/earth.webp') ?>" alt="<?= htmlspecialchars($badge['name'] ?? 'Badge') ?>" class="mx-auto h-16 w-16 object-contain" />
             <h4 class="mt-2 text-xs font-semibold text-[#344054]"><?= htmlspecialchars($badge['name'] ?? 'Badge') ?></h4>
             <p class="mt-1 text-xs font-medium text-[#11773D]">Diperoleh</p>
           </div>
@@ -517,7 +517,7 @@ $usageText = $todayActionsCount > 0
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-3">
               <div class="rounded-xl bg-[#EEF8F0] p-2.5">
-                <img src="<?= htmlspecialchars($activity['icon']) ?>" alt="<?= htmlspecialchars($activity['title']) ?>" class="h-6 w-6 object-contain" />
+                <img loading="lazy" src="<?= htmlspecialchars($activity['icon']) ?>" alt="<?= htmlspecialchars($activity['title']) ?>" class="h-6 w-6 object-contain" />
               </div>
               <div>
                 <div class="text-sm font-bold text-[#0B0F1F]"><?= htmlspecialchars($activity['title']) ?></div>

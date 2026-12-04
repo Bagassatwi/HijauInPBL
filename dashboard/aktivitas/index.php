@@ -105,7 +105,7 @@ $weeklyInsight = getWeeklyActivityInsight($pdo, $userId);
     </div>
 
     <div id="activityDetailProofWrapper" class="mb-5 hidden overflow-hidden rounded-2xl border border-gray-200 bg-gray-50">
-      <img id="activityDetailProof" src="" alt="Bukti aktivitas" class="hidden h-64 w-full object-contain" />
+      <img loading="lazy" id="activityDetailProof" src="" alt="Bukti aktivitas" class="hidden h-64 w-full object-contain" />
       <div id="activityDetailProofPlaceholder" class="hidden h-64 w-full items-center justify-center bg-[#F7FBF8] text-center text-[#667085]">
         <div>
           <div class="mb-3 text-4xl">📷</div>
@@ -179,7 +179,7 @@ $weeklyInsight = getWeeklyActivityInsight($pdo, $userId);
         <button type="button" class="category-filter-option flex w-full items-center justify-between rounded-2xl border border-gray-200 px-4 py-3 text-left hover:border-[#11773D] hover:bg-[#F2FAF4]" data-category="<?= htmlspecialchars($categoryName) ?>">
           <span class="flex items-center gap-3">
             <span class="flex h-10 w-10 items-center justify-center rounded-full bg-[#EEF8F0]">
-              <img src="<?= htmlspecialchars($category['icon'] ?: '/assets/tumbler.webp') ?>" alt="<?= htmlspecialchars($categoryName) ?>" class="h-6 w-6 object-contain" />
+              <img loading="lazy" src="<?= htmlspecialchars($category['icon'] ?: '/assets/tumbler.webp') ?>" alt="<?= htmlspecialchars($categoryName) ?>" class="h-6 w-6 object-contain" />
             </span>
             <span class="font-semibold text-[#101828]"><?= htmlspecialchars($categoryName) ?></span>
           </span>

@@ -114,7 +114,7 @@ $suggestions = [
                     data-location="<?= htmlspecialchars(strtolower((string) ($pop['city'] ?? 'indonesia'))) ?>"
                     data-search="<?= htmlspecialchars(strtolower((string) ($pop['title'] ?? '') . ' ' . ($pop['desc'] ?? '') . ' ' . ($pop['city'] ?? ''))) ?>">
                     <div class="mx-auto mb-5 flex h-24 w-24 items-center justify-center rounded-full bg-[#EEF4EC]">
-                      <img src="<?= htmlspecialchars($pop['image']) ?>" alt="<?= htmlspecialchars($pop['title']) ?>" class="w-20.5 h-20.5 object-contain" />
+                      <img loading="lazy" src="<?= htmlspecialchars($pop['image']) ?>" alt="<?= htmlspecialchars($pop['title']) ?>" class="w-20.5 h-20.5 object-contain" />
                     </div>
                     <h4 class="text-[20px] font-semibold text-[#101828]"><?= htmlspecialchars($pop['title']) ?></h4>
                     <p class="mt-5 text-[15px] text-[#667085]"><?= htmlspecialchars($pop['members']) ?> anggota</p>
@@ -147,7 +147,7 @@ $suggestions = [
                   <div class="flex items-start justify-between border-b border-[#EAECF0] py-7 last:border-b-0">
                     <div class="flex flex-1 gap-4">
                       <div class="relative h-13 w-13 shrink-0 overflow-hidden rounded-full">
-                        <img src="<?= htmlspecialchars($post['avatar']) ?>" alt="<?= htmlspecialchars($post['name']) ?>" class="w-full h-full object-cover" />
+                        <img loading="lazy" src="<?= htmlspecialchars($post['avatar']) ?>" alt="<?= htmlspecialchars($post['name']) ?>" class="w-full h-full object-cover" />
                       </div>
                       <div class="flex-1">
                         <div class="flex items-center gap-3">
@@ -174,7 +174,7 @@ $suggestions = [
                       </div>
                     </div>
                     <div class="ml-8 flex flex-col items-end">
-                      <img src="<?= htmlspecialchars($post['image']) ?>" alt="" class="w-47.5 h-30 rounded-xl object-cover" />
+                      <img loading="lazy" src="<?= htmlspecialchars($post['image']) ?>" alt="" class="w-47.5 h-30 rounded-xl object-cover" />
                     </div>
                   </div>
                 <?php endforeach; ?>
@@ -219,7 +219,7 @@ $suggestions = [
                     data-location="<?= htmlspecialchars(strtolower((string) ($item['city'] ?? 'indonesia'))) ?>">
                     <div class="flex flex-1 items-center gap-5">
                       <div class="flex h-18.5 w-18.5 items-center justify-center rounded-full bg-[#EEF4EC]">
-                        <img src="<?= htmlspecialchars($item['image']) ?>" alt="" class="w-17 h-17 object-contain" />
+                        <img loading="lazy" src="<?= htmlspecialchars($item['image']) ?>" alt="" class="w-17 h-17 object-contain" />
                       </div>
                       <div>
                         <h3 class="text-[24px] font-semibold text-[#101828]"><?= htmlspecialchars($item['title']) ?></h3>
@@ -269,7 +269,7 @@ $suggestions = [
                     data-location="<?= htmlspecialchars(strtolower((string) ($item['city'] ?? 'indonesia'))) ?>">
                     <div class="flex flex-1 items-center gap-5">
                       <div class="flex h-18.5 w-18.5 items-center justify-center rounded-full bg-[#EEF4EC]">
-                        <img src="<?= htmlspecialchars($item['image']) ?>" alt="" class="w-17 h-17 object-contain" />
+                        <img loading="lazy" src="<?= htmlspecialchars($item['image']) ?>" alt="" class="w-17 h-17 object-contain" />
                       </div>
                       <div>
                         <div class="flex items-center gap-2">
@@ -330,7 +330,7 @@ $suggestions = [
               <?php foreach ($categories as $cat): ?>
                 <div class="flex h-50.5 min-w-35 flex-col items-center justify-center rounded-[18px] border border-[#EAECF0] bg-white px-4 transition hover:shadow-sm">
                   <div class="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-[#EEF4EC]">
-                    <img src="<?= htmlspecialchars($cat['image']) ?>" alt="" class="w-10 h-10 object-contain" />
+                    <img loading="lazy" src="<?= htmlspecialchars($cat['image']) ?>" alt="" class="w-10 h-10 object-contain" />
                   </div>
                   <h4 class="text-center text-[16px] font-semibold leading-6 text-[#101828]"><?= htmlspecialchars($cat['title']) ?></h4>
                   <p class="mt-2 text-center text-[15px] text-[#667085]"><?= htmlspecialchars($cat['count']) ?></p>
@@ -357,7 +357,7 @@ $suggestions = [
                     data-location="<?= htmlspecialchars(strtolower((string) ($disc['loc'] ?? 'indonesia'))) ?>">
                     <div class="flex flex-1 items-center gap-6">
                       <div class="flex h-20.5 w-20.5 items-center justify-center rounded-full bg-[#EEF4EC]">
-                        <img src="<?= htmlspecialchars($disc['image']) ?>" alt="" class="w-18.5 h-18.5 object-contain" />
+                        <img loading="lazy" src="<?= htmlspecialchars($disc['image']) ?>" alt="" class="w-18.5 h-18.5 object-contain" />
                       </div>
                       <div class="max-w-107.5">
                         <div class="flex items-center gap-2">
@@ -486,7 +486,7 @@ $suggestions = [
               <div class="flex items-center justify-between py-2">
                 <div class="flex items-center gap-5">
                   <span class="font-bold text-[#16A34A]"><?= (int) ($con['rank'] ?? 0) ?></span>
-                  <img src="<?= htmlspecialchars($con['avatar'] ?? '/assets/ava1.webp') ?>" alt="" class="w-13 h-13 rounded-full object-cover" />
+                  <img loading="lazy" src="<?= htmlspecialchars($con['avatar'] ?? '/assets/ava1.webp') ?>" alt="" class="w-13 h-13 rounded-full object-cover" />
                   <div>
                     <h4 class="text-[18px] font-semibold text-[#101828]"><?= htmlspecialchars($con['name'] ?? 'Kontributor') ?></h4>
                     <p class="text-[14px] text-[#667085]"><?= htmlspecialchars($con['badge'] ?? 'Eco Contributor') ?></p>

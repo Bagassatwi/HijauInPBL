@@ -12,7 +12,7 @@
       ?>
       <div class="flex items-center gap-5">
         <div class="flex h-14 w-14 items-center justify-center rounded-full bg-[#EEF8F0]">
-          <img src="<?= htmlspecialchars($stat['icon']) ?>" alt="<?= htmlspecialchars($catName) ?>" class="w-7 h-7 object-contain" />
+          <img loading="lazy" src="<?= htmlspecialchars($stat['icon']) ?>" alt="<?= htmlspecialchars($catName) ?>" class="w-7 h-7 object-contain" />
         </div>
 
         <div class="w-[160px]">

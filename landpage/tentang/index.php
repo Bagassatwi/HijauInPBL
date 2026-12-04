@@ -213,7 +213,7 @@ $features = fetchLandingPageContent('tentang', 'features', $features);
                     <!-- Decorative Background Blob -->
                     <div class="absolute top-1/2 left-1/2 -z-10 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#EAF7EF] blur-3xl"></div>
 
-                    <img
+                    <img loading="lazy"
                         src="/assets/tentang-kami/hero.webp"
                         alt="Sustainable City"
                         class="w-full h-full object-contain" />
@@ -241,7 +241,7 @@ $features = fetchLandingPageContent('tentang', 'features', $features);
                             class="flex gap-5 p-8 <?php echo $borderClass; ?>">
                             <!-- Icon -->
                             <div class="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full bg-[#F2FAF4]">
-                                <img
+                                <img loading="lazy"
                                     src="<?php echo htmlspecialchars($item['icon']); ?>"
                                     alt="<?php echo htmlspecialchars($item['title']); ?>"
                                     width="40"
@@ -294,7 +294,7 @@ $features = fetchLandingPageContent('tentang', 'features', $features);
                                 <!-- Header (Icon & Title) -->
                                 <div class="mb-6 flex items-center gap-4">
                                     <div class="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-full bg-[#F2FAF4]">
-                                        <img
+                                        <img loading="lazy"
                                             src="<?php echo htmlspecialchars($item['icon']); ?>"
                                             alt="<?php echo htmlspecialchars($item['title']); ?>"
                                             width="38"
@@ -365,7 +365,7 @@ $features = fetchLandingPageContent('tentang', 'features', $features);
                                 class="flex flex-col items-center text-center px-2">
                                 <!-- Circle -->
                                 <div class="relative z-10 mb-5 flex h-[94px] w-[94px] items-center justify-center rounded-full border border-[#EEF2F1] bg-white shadow-md">
-                                    <img
+                                    <img loading="lazy"
                                         src="<?php echo htmlspecialchars($item['icon']); ?>"
                                         alt="<?php echo htmlspecialchars($item['year']); ?>"
                                         width="60"
@@ -418,7 +418,7 @@ $features = fetchLandingPageContent('tentang', 'features', $features);
                                 data-aos-duration="800"
                                 class="flex items-center gap-4 px-6 py-7 <?php echo $borderClass; ?>">
                                 <!-- Icon -->
-                                <img
+                                <img loading="lazy"
                                     src="<?php echo htmlspecialchars($item['icon']); ?>"
                                     alt="<?php echo htmlspecialchars($item['label']); ?>"
                                     width="75"
@@ -448,7 +448,7 @@ $features = fetchLandingPageContent('tentang', 'features', $features);
                     data-aos="fade-right"
                     data-aos-duration="1000"
                     class="relative h-[550px] w-1/2 shrink-0">
-                    <img
+                    <img loading="lazy"
                         src="/assets/tentang-kami/hp.webp"
                         alt="App Preview"
                         class="w-full h-full object-contain" />
@@ -478,7 +478,7 @@ $features = fetchLandingPageContent('tentang', 'features', $features);
                                 class="flex items-center rounded-[18px] border border-[#E8ECEA] bg-white px-6 py-4 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
                                 <!-- Icon -->
                                 <div class="mr-5 flex h-[54px] w-[54px] shrink-0 items-center justify-center rounded-full bg-[#F2FAF4]">
-                                    <img
+                                    <img loading="lazy"
                                         src="<?php echo htmlspecialchars($item['icon']); ?>"
                                         alt="<?php echo htmlspecialchars($item['title']); ?>"
                                         width="38"
@@ -515,7 +515,7 @@ $features = fetchLandingPageContent('tentang', 'features', $features);
                         data-aos="fade-right"
                         data-aos-duration="1000"
                         class="absolute bottom-0 left-8 z-10 h-[350px] w-[280px]">
-                        <img
+                        <img loading="lazy"
                             src="/assets/tentang-kami/cta.webp"
                             alt="CTA"
                             class="w-full h-full object-contain object-bottom" />
@@ -562,7 +562,7 @@ $features = fetchLandingPageContent('tentang', 'features', $features);
                     </div>
 
                     <!-- Right Leaves -->
-                    <img
+                    <img loading="lazy"
                         data-aos="fade-left"
                         data-aos-delay="500"
                         data-aos-duration="900"

@@ -7,7 +7,7 @@
   <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
     <?php foreach ($userBadges as $badge): ?>
       <div class="flex flex-col items-center">
-        <img src="<?= htmlspecialchars($badge['image'] ?? '/assets/challange/ecowarrior.webp') ?>" alt="<?= htmlspecialchars($badge['name'] ?? 'Badge') ?>" class="mb-4 w-[78px] h-[78px] object-contain" />
+        <img loading="lazy" src="<?= htmlspecialchars($badge['image'] ?? '/assets/challange/ecowarrior.webp') ?>" alt="<?= htmlspecialchars($badge['name'] ?? 'Badge') ?>" class="mb-4 w-[78px] h-[78px] object-contain" />
         <p class="text-center text-[16px] font-medium text-[#344054]"><?= htmlspecialchars($badge['name'] ?? 'Badge') ?></p>
       </div>
     <?php endforeach; ?>

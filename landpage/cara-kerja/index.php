@@ -198,7 +198,7 @@ $features = fetchLandingPageContent('cara-kerja', 'features', $features);
                 </button>
             </div>
             <div class="h-[600px] relative w-1/2 mx-auto overflow-hidden" data-aos="fade-left" data-aos-delay="200">
-                <img src="/assets/cara-kerja/her.webp" alt="App Mockup" class="absolute inset-0 h-full w-full object-cover" />
+                <img loading="lazy" src="/assets/cara-kerja/her.webp" alt="App Mockup" class="absolute inset-0 h-full w-full object-cover" />
             </div>
         </section>
 
@@ -225,7 +225,7 @@ $features = fetchLandingPageContent('cara-kerja', 'features', $features);
                         </div>
 
                         <div class="mb-6 flex h-28 w-28 items-center justify-center rounded-full bg-[#F1F8F2] shadow-sm transition-transform duration-300 hover:scale-110">
-                            <img src="<?= $step['icon'] ?>" alt="<?= $step['title'] ?>" width="68" height="68" class="object-contain" />
+                            <img loading="lazy" src="<?= $step['icon'] ?>" alt="<?= $step['title'] ?>" width="68" height="68" class="object-contain" />
                         </div>
 
                         <h3 class="mb-3 text-xl font-bold text-gray-900">
@@ -258,7 +258,7 @@ $features = fetchLandingPageContent('cara-kerja', 'features', $features);
                     <div class="flex items-start">
                         <div class="flex w-40 flex-col items-center text-center" data-aos="zoom-in" data-aos-delay="<?= $delay ?>">
                             <div class="flex h-24 w-24 items-center justify-center rounded-full bg-[#F2F8F2]">
-                                <img src="<?= $item['icon'] ?>" alt="<?= $item['title'] ?>" width="56" height="56" class="object-contain" />
+                                <img loading="lazy" src="<?= $item['icon'] ?>" alt="<?= $item['title'] ?>" width="56" height="56" class="object-contain" />
                             </div>
 
                             <h3 class="mt-5 text-xl font-bold text-gray-900">
@@ -308,7 +308,7 @@ $features = fetchLandingPageContent('cara-kerja', 'features', $features);
                                 </div>
 
                                 <div class="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#F3F8F2]">
-                                    <img src="<?= $item['icon'] ?>" alt="<?= $item['day'] ?>" width="52" height="52" />
+                                    <img loading="lazy" src="<?= $item['icon'] ?>" alt="<?= $item['day'] ?>" width="52" height="52" />
                                 </div>
 
                                 <h3 class="mt-5 text-center text-lg font-bold leading-7 text-gray-900">
@@ -335,7 +335,7 @@ $features = fetchLandingPageContent('cara-kerja', 'features', $features);
                 <div class="absolute left-0 top-1/2 h-56 w-[1020px] -translate-y-1/2 rounded-full bg-[#EEF8EE]"></div>
 
                 <div class="relative z-10 flex items-center gap-6">
-                    <img src="/assets/cara-kerja/daun.webp" alt="" width="120" height="120" class="-ml-5" />
+                    <img loading="lazy" src="/assets/cara-kerja/daun.webp" alt="" width="120" height="120" class="-ml-5" />
 
                     <div>
                         <p class="text-lg -mt-8 text-gray-500">Total Mingguan</p>
@@ -349,7 +349,7 @@ $features = fetchLandingPageContent('cara-kerja', 'features', $features);
                     </p>
                 </div>
 
-                <img src="/assets/cara-kerja/bumi2.webp" alt="" width="200" height="200" class="relative z-10" />
+                <img loading="lazy" src="/assets/cara-kerja/bumi2.webp" alt="" width="200" height="200" class="relative z-10" />
             </div>
         </section>
 
@@ -369,7 +369,7 @@ $features = fetchLandingPageContent('cara-kerja', 'features', $features);
                                 <?php if ($item['is_html']): ?>
                                     <?= $item['icon'] ?>
                                 <?php else: ?>
-                                    <img src="<?= $item['icon'] ?>" alt="<?= $item['title'] ?>" width="28" height="28" class="object-contain" />
+                                    <img loading="lazy" src="<?= $item['icon'] ?>" alt="<?= $item['title'] ?>" width="28" height="28" class="object-contain" />
                                 <?php endif; ?>
                             </div>
 
@@ -391,7 +391,7 @@ $features = fetchLandingPageContent('cara-kerja', 'features', $features);
             <div class="mx-auto flex items-center justify-between overflow-hidden rounded-[32px] border border-green-100 px-8 py-6" style="background: linear-gradient(90deg, #F8FCF8 0%, #FFFFFF 45%, #F8FCF8 100%);" data-aos="zoom-in" data-aos-duration="1000">
 
                 <div class="relative w-[360px] shrink-0" data-aos="fade-right" data-aos-delay="200">
-                    <img src="/assets/cara-kerja/siapmulai.webp" alt="" width="360" height="260" class="h-[240px] w-auto object-contain" />
+                    <img loading="lazy" src="/assets/cara-kerja/siapmulai.webp" alt="" width="360" height="260" class="h-[240px] w-auto object-contain" />
                 </div>
 
                 <div class="mx-8 flex-1" data-aos="fade-up" data-aos-delay="400">

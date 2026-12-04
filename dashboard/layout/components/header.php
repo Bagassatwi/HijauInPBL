@@ -97,7 +97,7 @@ $currentConfig = $headerConfig[$pathname] ?? $headerConfig['/dashboard'];
 
     <!-- <?php if (!empty($currentConfig['src'])): ?>
       <div class="lg:w-1/2 absolute right-60 -z-10 hidden lg:flex justify-end w-full h-full">
-        <img
+        <img loading="lazy"
           src="<?= htmlspecialchars($currentConfig['src']) ?>"
           alt="Nature landscape"
           class="object-contain w-full h-full" />
@@ -200,7 +200,7 @@ $currentConfig = $headerConfig[$pathname] ?? $headerConfig['/dashboard'];
         id="profileDropdownBtn"
         type="button"
         class="flex cursor-pointer items-center gap-3 focus:outline-none">
-        <img
+        <img loading="lazy"
           src="<?= htmlspecialchars($userProfile['avatar_url'] ?? '/assets/avatar.webp') ?>"
           alt="Profile"
           class="h-10 w-10 rounded-full object-cover" />

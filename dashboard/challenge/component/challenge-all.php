@@ -34,7 +34,7 @@
         data-point="<?= (int)$item['point'] ?>">
         <div class="flex flex-1 items-center gap-6">
           <div class="flex h-[86px] w-[86px] items-center justify-center rounded-full bg-[#EEF4EC]">
-            <img src="<?= htmlspecialchars($item['image']) ?>" alt="<?= htmlspecialchars($item['title']) ?>" class="w-[70px] h-[70px] object-contain" />
+            <img loading="lazy" src="<?= htmlspecialchars($item['image']) ?>" alt="<?= htmlspecialchars($item['title']) ?>" class="w-[70px] h-[70px] object-contain" />
           </div>
           <div>
             <h3 class="text-[20px] font-semibold text-[#101828]"><?= htmlspecialchars($item['title']) ?></h3>
@@ -55,12 +55,12 @@
           </div>
           <div class="mt-4 flex items-center gap-8">
             <div class="flex items-center gap-2">
-              <img src="/assets/challange/point.webp" alt="" width="18" height="18" />
+              <img loading="lazy" src="/assets/challange/point.webp" alt="" width="18" height="18" />
               <span class="text-[18px] font-semibold text-[#11773D]"><?= htmlspecialchars($item['point']) ?></span>
               <span class="text-[15px] w-[100px] text-[#667085]">XP</span>
             </div>
             <div class="flex items-center -ml-5 gap-2">
-              <img src="<?= htmlspecialchars($item['badgeImage']) ?>" alt="" width="18" height="18" />
+              <img loading="lazy" src="<?= htmlspecialchars($item['badgeImage']) ?>" alt="" width="18" height="18" />
               <span class="text-[15px] w-[200px] font-medium text-[#475467]"><?= htmlspecialchars($item['badge']) ?></span>
             </div>
           </div>
