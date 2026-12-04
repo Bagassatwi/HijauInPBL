@@ -12,7 +12,7 @@ if (isset($_SESSION['user'])) {
 
   $sessionUserId = $user['id'] ?? null;
   if ($sessionUserId) {
-    $profileStmt = $pdo->prepare("SELECT * FROM public.profiles WHERE id = :id LIMIT 1");
+    $profileStmt = $pdo->prepare("SELECT pp.*, au.is_super_admin FROM public.profiles pp join auth.users au on au.id = pp.id WHERE pp.id = :id LIMIT 1");
     $profileStmt->execute([':id' => $sessionUserId]);
     $latestProfile = $profileStmt->fetch(PDO::FETCH_ASSOC);
 
@@ -22,7 +22,7 @@ if (isset($_SESSION['user'])) {
     }
   }
 } else {
-  $stmt = $pdo->prepare('select pp.* from auth.refresh_tokens art join public.profiles pp on pp.id = art.user_id::uuid where art.token = :token');
+  $stmt = $pdo->prepare('select pp.*, au.is_super_admin from auth.refresh_tokens art join public.profiles pp on pp.id = art.user_id::uuid join auth.users au on au.id = pp.id where art.token = :token');
   $stmt->execute(
     ['token' => hash('sha256', $_COOKIE['remember_me'])]
   );
