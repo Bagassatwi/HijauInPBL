@@ -7,22 +7,27 @@ include __DIR__ . '/utils/connection.php';
 
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $fullPath = APP_DIR . $path;
-if ($path !== '' && is_file($fullPath)) {
-  return false;
+if (is_file($fullPath) && pathinfo($fullPath, PATHINFO_EXTENSION) === 'php') {
+  chdir(dirname($fullPath));
+  require $fullPath;
+  exit;
 }
 if ($path == '/') {
   require APP_DIR . '/landpage/index.php';
   exit;
 }
-if (is_dir(__DIR__ . $path)) {
-  $target = is_dir($fullPath) ? $fullPath . '/index.php' : $fullPath . '.php';
+if (is_file($fullPath . '.php')) {
+  $target = $fullPath . '.php';
   chdir(dirname($target));
   require $target;
   exit;
-} else {
-?>
-  404 not found
-<?php
-  http_response_code(404);
-  return '404';
 }
+if (is_dir($fullPath) && is_file($fullPath . '/index.php')) {
+  $target = $fullPath . '/index.php';
+  chdir(dirname($target));
+  require $target;
+  exit;
+}
+
+http_response_code(404);
+echo '404 not found';
