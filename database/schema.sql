@@ -315,6 +315,15 @@ CREATE TABLE IF NOT EXISTS public.landing_form_submissions (
   CONSTRAINT landing_form_submissions_pkey PRIMARY KEY (id)
 );
 
+CREATE TABLE public.password_reset_otps (
+  user_id uuid NOT NULL,
+  otp_hash character varying NOT NULL,
+  expires_at timestamp with time zone NOT NULL,
+  attempts smallint NOT NULL DEFAULT 0,
+  created_at timestamp with time zone NOT NULL DEFAULT now(),
+  CONSTRAINT password_reset_otps_pkey PRIMARY KEY (user_id),
+  CONSTRAINT password_reset_otps_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+);
 
 CREATE INDEX IF NOT EXISTS landing_form_submissions_lookup_idx
   ON public.landing_form_submissions (form_key, created_at DESC);

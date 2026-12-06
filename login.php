@@ -83,7 +83,7 @@ unset($_SESSION['error'], $_SESSION['success']);
             </div>
 
             <div class="flex justify-end">
-              <a href="#" class="text-[#11773D] hover:underline text-base font-bold">Lupa kata sandi?</a>
+              <a href="forgot_password.php" class="text-[#11773D] hover:underline text-base font-bold">Lupa kata sandi?</a>
             </div>
 
             <button type="submit" class="flex w-full items-center justify-center gap-3 rounded-2xl bg-[#11773D] py-4 text-base font-bold text-white transition hover:bg-[#0b5f31]">
