@@ -53,10 +53,10 @@ function sendGmailWithCurl(string $to, string $subject, string $body): array {
     CURLOPT_UPLOAD         => true,
     CURLOPT_INFILESIZE     => strlen($rawMessage),
     CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_CONNECTTIMEOUT => 10,
-    CURLOPT_TIMEOUT        => 30,
-    CURLOPT_SSL_VERIFYPEER => true,
-    CURLOPT_SSL_VERIFYHOST => 2,
+    // CURLOPT_CONNECTTIMEOUT => 10,
+    // CURLOPT_TIMEOUT        => 30,
+    // CURLOPT_SSL_VERIFYPEER => true,
+    // CURLOPT_SSL_VERIFYHOST => 2,
     CURLOPT_CAINFO => APP_DIR . '/cacert-2026-09-25.pem',
   ]);
 

@@ -5,7 +5,7 @@ $success = $_SESSION['success'] ?? '';
 unset($_SESSION['error'], $_SESSION['success']);
 ?>
 
-<div class="min-h-screen w-full relative overflow-hidden bg-gradient-to-br from-green-50 via-white to-green-50">
+<div class="min-h-screen w-full relative overflow-hidden bg-linear-to-br from-green-50 via-white to-green-50">
   <div class="absolute -bottom-32 -left-32 w-96 h-96 bg-[#11773D]/20 rounded-full blur-3xl pointer-events-none"></div>
   <div class="absolute -top-24 -right-24 w-80 h-80 bg-[#11773D]/10 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -35,7 +35,7 @@ unset($_SESSION['error'], $_SESSION['success']);
           </p>
         </div>
 
-        <div class="relative w-full h-[520px] lg:h-[680px]">
+        <div class="relative w-full h-130 lg:h-170">
           <img loading="lazy" src="/assets/login/main.webp" alt="Eco Illustration" class="w-full h-full object-contain mix-blend-multiply" />
         </div>
       </div>
@@ -97,12 +97,9 @@ unset($_SESSION['error'], $_SESSION['success']);
             </div>
 
             <div class="flex gap-4">
-              <button type="button" class="rounded-2xl hover:bg-gray-50 flex items-center justify-center flex-1 gap-3 py-4 text-base font-bold text-gray-700 transition-colors bg-white border border-gray-200">
+              <a href="/google_oauth_start.php" class="rounded-2xl hover:bg-gray-50 flex items-center justify-center flex-1 gap-3 py-4 text-base font-bold text-gray-700 transition-colors bg-white border border-gray-200">
                 <i class="fa-brands fa-google text-red-500"></i> Google
-              </button>
-              <button type="button" class="rounded-2xl hover:bg-gray-50 flex items-center justify-center flex-1 gap-3 py-4 text-base font-bold text-gray-700 transition-colors bg-white border border-gray-200">
-                <i class="fa-brands fa-apple"></i> Apple
-              </button>
+              </a>
             </div>
 
             <p class="mt-4 text-base font-semibold text-center text-gray-600">

@@ -34,12 +34,14 @@ $tokenStmt = $pdo->prepare("
             instance_id,
             token,
             user_id,
-            revoked
+            revoked,
+            created_at
         ) VALUES (
             '00000000-00000000-00000000-00000000',
             :token,
             :user_id,
-            FALSE
+            FALSE,
+            NOW()
         )
     ");
 

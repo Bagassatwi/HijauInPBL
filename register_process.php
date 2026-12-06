@@ -72,9 +72,14 @@ try {
             email,
             encrypted_password,
             email_confirmed_at,
+            confirmation_token,
+            recovery_token,
+            email_change,
+            email_change_token_new,
             raw_app_meta_data,
             raw_user_meta_data,
-            created_at
+            created_at,
+            updated_at,
         ) VALUES (
             '00000000-00000000-00000000-00000000',
             :id,
@@ -83,8 +88,13 @@ try {
             :email,
             :password,
             NOW(),
+            '',
+            '',
+            '',
+            '',
             '{\"provider\":\"email\",\"providers\":[\"email\"]}',
             :user_metadata,
+            NOW(),
             NOW()
         )
     ");
@@ -95,6 +105,34 @@ try {
     'password'      => $hashedPassword,
     'user_metadata' => $rawUserMetaData
   ]);
+  $identityStmt = $pdo->prepare("
+    INSERT INTO auth.identities (
+        id,
+        user_id,
+        provider_id,
+        identity_data,
+        provider,
+        last_sign_in_at,
+        created_at,
+        updated_at
+    ) VALUES (
+        :id,
+        :user_id,
+        :provider_id,
+        :identity_data::jsonb,
+        'email',
+        NOW(),
+        NOW(),
+        NOW()
+    )
+");
+
+  $identityStmt->execute([
+    'id'            => $userId,
+    'user_id'       => $userId,
+    'provider_id'   => $userId,
+    'identity_data' => json_encode(['sub' => $userId, 'email' => $email])
+  ]);
 
   $refreshToken = bin2hex(random_bytes(32));
   $hashedToken = hash('sha256', $refreshToken);
@@ -104,12 +142,14 @@ try {
           instance_id,
           token,
           user_id,
-          revoked
+          revoked,
+          created_at
       ) VALUES (
           '00000000-00000000-00000000-00000000',
           :token,
           :user_id,
-          FALSE
+          FALSE,
+          NOW()
       )
   ");
 
