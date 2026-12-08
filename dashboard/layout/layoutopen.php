@@ -6,10 +6,10 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once APP_DIR . '/utils/level.php';
 
-if (!isset($_SESSION['user']) || empty($_SESSION['user'])) {
-  header('Location: /login.php');
-  exit();
-}
+// if (!isset($_SESSION['user']) || empty($_SESSION['user'])) {
+//   header('Location: /login.php');
+//   exit();
+// }
 
 $userProfiles = $_SESSION['user'];
 $notifications = getNotifications($userProfiles['id'] ?? '');
