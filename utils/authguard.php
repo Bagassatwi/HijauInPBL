@@ -35,7 +35,7 @@ if (isset($_SESSION['user'])) {
       'httponly' => true,
       'samesite' => 'Strict'
     ]);
-    header('Location: login.php');
+    header('Location: /login.php');
     exit;
   }
   $_SESSION['user'] = $user;
