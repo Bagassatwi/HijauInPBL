@@ -4,12 +4,13 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 $supabaseUrl = rtrim((string) getenv('PROJECT_URL'), '/');
-$scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
+$scheme = (!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] !== 'http') ? 'https' : 'http';
 $appUrl = $scheme . "://" . $_SERVER['HTTP_HOST'];
 $_SESSION['what'] = $appUrl;
 $_SESSION['what2'] = $scheme;
 $_SESSION['what3'] = $_SERVER;
 $appUrlParts = parse_url($appUrl);
+$_SESSION['what4'] = $appUrlParts;
 
 $isSecureAppUrl = is_array($appUrlParts)
   && isset($appUrlParts['scheme'], $appUrlParts['host'])
