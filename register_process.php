@@ -79,7 +79,7 @@ try {
             raw_app_meta_data,
             raw_user_meta_data,
             created_at,
-            updated_at,
+            updated_at
         ) VALUES (
             '00000000-00000000-00000000-00000000',
             :id,
