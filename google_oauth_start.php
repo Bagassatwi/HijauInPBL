@@ -8,8 +8,7 @@ $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' :
 $appUrl = $scheme . "://" . $_SERVER['HTTP_HOST'];
 $_SESSION['what'] = $appUrl;
 $_SESSION['what2'] = $scheme;
-$_SESSION['what3'] = $_SERVER['HTTPS'];
-$_SESSION['what4'] = $_SERVER['HTTP_HOST'];
+$_SESSION['what3'] = $_SERVER;
 $appUrlParts = parse_url($appUrl);
 
 $isSecureAppUrl = is_array($appUrlParts)
