@@ -66,7 +66,6 @@ $response = curl_exec($curl);
 
 $curlError = curl_error($curl);
 $httpStatus = curl_getinfo($curl, CURLINFO_HTTP_CODE);
-file_put_contents('./debug.log', print_r($response, true));
 if ($response === false || $httpStatus < 200 || $httpStatus >= 300) {
   $fail(
     'Google login gagal. Silakan coba kembali.',
