@@ -10,8 +10,8 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 $userId = $_SESSION['user']['id'] ?? null;
 if (!$userId) {
-  header('Location: login.php');
-  exit;
+  header('Location: /login.php');
+  exit();
 }
 
 // backfillActivityImpactEstimates($pdo, (string)$userId);
