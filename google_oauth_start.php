@@ -6,6 +6,7 @@ if (session_status() === PHP_SESSION_NONE) {
 $supabaseUrl = rtrim((string) getenv('PROJECT_URL'), '/');
 $scheme = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') ? 'https' : 'http';
 $appUrl = $scheme . "://" . $_SERVER['HTTP_HOST'];
+$_SESSION['what'] = $appUrl;
 $appUrlParts = parse_url($appUrl);
 
 $isSecureAppUrl = is_array($appUrlParts)
@@ -44,7 +45,7 @@ if (
 
 $codeVerifier = rtrim(strtr(base64_encode(random_bytes(32)), '+/', '-_'), '=');
 $codeChallenge = rtrim(strtr(base64_encode(hash('sha256', $codeVerifier, true)), '+/', '-_'), '=');
-$redirectUri = $appUrl . '/google_oauth_callback.php';
+$redirectUri = '/google_oauth_callback.php';
 
 $_SESSION['google_oauth'] = [
   'code_verifier' => $codeVerifier,
