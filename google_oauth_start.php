@@ -33,7 +33,7 @@ $isSecureAppUrl = is_array($appUrlParts)
 $isSecureAppUrl = true;
 if (
   !filter_var($supabaseUrl, FILTER_VALIDATE_URL)
-  || !true
+  || !filter_var($appUrl, FILTER_VALIDATE_URL)
   || !$isSecureAppUrl
   || !str_starts_with($supabaseUrl, 'https://')
 ) {
