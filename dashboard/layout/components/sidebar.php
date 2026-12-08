@@ -16,8 +16,8 @@ $levelInfo = getCurrentLevel((int) ($userProfile['xp'] ?? 0), $levels);
 $progress = getLevelProgress((int) ($userProfile['xp'] ?? 0), $levels);
 
 $navItems = [];
-
-$navItems = ($_SESSION['user']['is_super_admin']) ? [
+$isAdmin = isset($_SESSION['user']['is_super_admin']) && !!$_SESSION['user']['is_super_admin'];
+$navItems = $isAdmin ? [
   [
     'name' => 'Articles',
     'path' => '/dashboard/articles',
