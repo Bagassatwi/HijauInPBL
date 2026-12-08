@@ -132,9 +132,6 @@ unset($_SESSION['error'], $_SESSION['success']);
               <button type="button" class="rounded-2xl hover:bg-gray-50 flex items-center justify-center flex-1 gap-3 py-4 text-base font-bold text-gray-700 transition-colors bg-white border border-gray-200">
                 <i class="fa-brands fa-google text-red-500"></i> Google
               </button>
-              <button type="button" class="rounded-2xl hover:bg-gray-50 flex items-center justify-center flex-1 gap-3 py-4 text-base font-bold text-gray-700 transition-colors bg-white border border-gray-200">
-                <i class="fa-brands fa-apple"></i> Apple
-              </button>
             </div>
 
             <p class="mt-4 text-base font-semibold text-center text-gray-600">
