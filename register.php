@@ -129,9 +129,9 @@ unset($_SESSION['error'], $_SESSION['success']);
             </div>
 
             <div class="flex gap-4">
-              <button type="button" class="rounded-2xl hover:bg-gray-50 flex items-center justify-center flex-1 gap-3 py-4 text-base font-bold text-gray-700 transition-colors bg-white border border-gray-200">
+              <a href="/google_oauth_start.php" type="button" class="rounded-2xl hover:bg-gray-50 flex items-center justify-center flex-1 gap-3 py-4 text-base font-bold text-gray-700 transition-colors bg-white border border-gray-200">
                 <i class="fa-brands fa-google text-red-500"></i> Google
-              </button>
+              </a>
             </div>
 
             <p class="mt-4 text-base font-semibold text-center text-gray-600">
