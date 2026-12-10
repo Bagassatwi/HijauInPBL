@@ -248,12 +248,12 @@ $usageText = $todayActionsCount > 0
   : 'Mulai hari ini dengan satu aksi hijau kecil!';
 ?>
 
-<div class="flex flex-col gap-6 mx-auto w-full">
+<div class="mx-auto flex w-full min-w-0 flex-col gap-6">
   <div class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-[4fr_2fr_4fr_2fr]">
 
-    <div class="rounded-3xl bg-white p-6 shadow-sm">
-      <div class="flex h-full">
-        <div class="flex flex-1 flex-col justify-between pr-6">
+    <div class="min-w-0 rounded-3xl bg-white p-4 shadow-sm sm:p-6">
+      <div class="flex h-full flex-col gap-5 sm:flex-row">
+        <div class="flex min-w-0 flex-1 flex-col justify-between sm:pr-4 lg:pr-6">
           <div class="flex items-center gap-2">
             <h3 class="text-[22px] font-semibold text-[#101828]">Eco Score</h3>
             <div class="flex h-8 w-8 items-center justify-center rounded-full bg-[#EEF8F0]">
@@ -264,12 +264,12 @@ $usageText = $todayActionsCount > 0
           </div>
 
           <div class="mt-6">
-            <h2 class="text-[64px] font-semibold leading-none text-[#11773D]"><?= number_format($ecoScore, 0, ',', '.') ?></h2>
+            <h2 class="text-4xl font-semibold leading-none text-[#11773D] sm:text-[64px]"><?= number_format($ecoScore, 0, ',', '.') ?></h2>
             <p class="mt-3 text-[18px] font-medium text-[#667085]">Skor profil • terpisah dari XP</p>
           </div>
         </div>
-        <div class="mx-2 w-px bg-[#EAECF0]"></div>
-        <div class="flex w-45 flex-col items-center justify-between pl-6">
+        <div class="hidden w-px bg-[#EAECF0] sm:block"></div>
+        <div class="flex w-full flex-col items-center justify-between gap-4 sm:w-45 sm:shrink-0 sm:pl-4 lg:pl-6">
           <div class="text-center">
             <p class="text-[18px] font-semibold text-[#667085]">Level</p>
             <p class="mt-1 text-[20px] font-bold text-[#11773D]"><?= htmlspecialchars($levelLabel) ?></p>
@@ -298,7 +298,7 @@ $usageText = $todayActionsCount > 0
       </div>
     </div>
 
-    <div class="rounded-3xl bg-white p-6 shadow-sm">
+    <div class="min-w-0 rounded-3xl bg-white p-4 shadow-sm sm:p-6">
       <div class="mb-8 flex items-center gap-3">
         <svg class="h-7 w-7 text-[#11773D]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -308,8 +308,8 @@ $usageText = $todayActionsCount > 0
 
       <div>
         <div class="flex items-end gap-2">
-          <span class="text-[58px] font-bold leading-none text-[#11773D]"><?= $todayActionsCount ?></span>
-          <span class="text-[58px] font-bold leading-none text-[#11773D]">/ <?= $todayActionsTarget ?></span>
+          <span class="text-5xl font-bold leading-none text-[#11773D] sm:text-[58px]"><?= $todayActionsCount ?></span>
+          <span class="text-5xl font-bold leading-none text-[#11773D] sm:text-[58px]">/ <?= $todayActionsTarget ?></span>
         </div>
         <p class="mt-3 text-[20px] font-semibold text-[#475467]">Selesai</p>
 
@@ -321,8 +321,8 @@ $usageText = $todayActionsCount > 0
       </div>
     </div>
 
-    <div class="rounded-3xl bg-white p-6 shadow-sm">
-      <h3 class="mb-8 flex items-center gap-2 text-[22px] font-semibold text-[#101828]">
+    <div class="min-w-0 rounded-3xl bg-white p-4 shadow-sm sm:p-6">
+      <h3 class="mb-8 flex items-center gap-2 text-lg font-semibold text-[#101828] sm:text-[22px]">
         <svg class="w-6 h-6 text-[#11773D]" fill="currentColor" viewBox="0 0 24 24">
           <path d="M17 8C8 10 59 16.17 3.82 22 2c0 0 1.34-3.52 2.66-5.83C4.4 12.08 7.37 7.02 12 5c5.33-2.33 10-1 10-1s-1.33 2.33-5 4z" />
         </svg>
@@ -356,7 +356,7 @@ $usageText = $todayActionsCount > 0
       </div>
     </div>
 
-    <div class="grid grid-cols-2 rounded-3xl border border-[#EAECF0] bg-white p-6 shadow-sm">
+    <div class="grid min-w-0 grid-cols-2 rounded-3xl border border-[#EAECF0] bg-white p-4 shadow-sm sm:p-6">
       <div class="flex flex-col justify-between">
         <h3 class="flex items-center gap-2 text-[22px] font-semibold text-[#101828]">
           <svg class="w-6 h-6 text-[#FF8A00]" fill="currentColor" viewBox="0 0 24 24">
@@ -371,13 +371,13 @@ $usageText = $todayActionsCount > 0
         <p class="font-medium leading-relaxed text-[#667085]">Pertahankan streak-mu!</p>
       </div>
       <div class="flex items-end">
-        <img loading="lazy" src="/assets/dashboard/streak.webp" alt="Streak" class="w-25 h-50 object-contain" />
+        <img loading="lazy" src="/assets/dashboard/streak.webp" alt="Streak" class="h-auto w-full max-w-25 object-contain" />
       </div>
     </div>
   </div>
 
   <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-    <div class="h-117.5 rounded-3xl bg-white p-8 shadow-sm lg:col-span-5">
+    <div class="h-auto min-w-0 rounded-3xl bg-white p-4 shadow-sm sm:p-8 lg:col-span-5 lg:h-117.5">
       <div class="mb-6 flex items-center justify-between">
         <h3 class="text-[22px] font-semibold text-[#101828]">Progress Mingguan</h3>
         <select class="rounded-xl border border-[#EAECF0] px-4 py-2 text-[16px] font-semibold text-[#344054] outline-none">
@@ -385,7 +385,7 @@ $usageText = $todayActionsCount > 0
         </select>
       </div>
 
-      <div class="mb-6 flex gap-8">
+      <div class="mb-6 flex flex-wrap gap-4 sm:gap-8">
         <div class="flex items-center gap-2">
           <span class="h-3 w-8 rounded-full bg-[#11773D]"></span>
           <span class="text-[15px] font-medium text-[#667085]">XP Aktivitas</span>
@@ -401,7 +401,7 @@ $usageText = $todayActionsCount > 0
       </div>
     </div>
 
-    <div class="rounded-3xl h-117.5 bg-white p-6 shadow-sm lg:col-span-4">
+    <div class="h-auto min-w-0 rounded-3xl bg-white p-4 shadow-sm sm:p-6 lg:col-span-4 lg:h-117.5">
       <div class="mb-5 flex items-center justify-between">
         <h3 class="text-[22px] font-semibold text-[#101828]">Misi Hari Ini</h3>
         <button class="text-[16px] font-semibold text-[#11773D]">Lihat Semua</button>
@@ -435,7 +435,7 @@ $usageText = $todayActionsCount > 0
       </button>
     </div>
 
-    <div class="flex h-117.5 flex-col rounded-3xl bg-white p-7 shadow-sm lg:col-span-3">
+    <div class="flex h-auto min-w-0 flex-col rounded-3xl bg-white p-4 shadow-sm sm:p-7 lg:col-span-3 lg:h-117.5">
       <div class="mb-6 flex items-center justify-between">
         <h3 class="text-[22px] font-semibold text-[#101828]">AI Green Coach</h3>
         <span class="rounded-full bg-[#EEF8F0] px-3 py-1 text-[14px] font-semibold text-[#11773D]">Baru</span>
@@ -470,8 +470,8 @@ $usageText = $todayActionsCount > 0
         <h3 class="text-[22px] font-semibold text-[#0B0F1F]">Challenge Aktif</h3>
         <button class="flex items-center gap-1 text-base font-bold text-[#11773D]">Lihat Semua</button>
       </div>
-      <div class="flex items-center gap-6">
-        <div class="flex h-32 w-32 shrink-0 items-center justify-center rounded-full bg-[#F1F8F3]">
+      <div class="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+        <div class="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-[#F1F8F3] sm:h-32 sm:w-32">
           <img loading="lazy" src="<?= htmlspecialchars($challengeImage) ?>" alt="Challenge" class="h-24 w-24 object-cover" />
         </div>
         <div class="flex-1">
@@ -496,7 +496,7 @@ $usageText = $todayActionsCount > 0
         <button class="text-[16px] font-semibold text-[#11773D]">Lihat Semua →</button>
       </div>
 
-      <div class="grid grid-cols-4 gap-2 text-center">
+      <div class="grid grid-cols-2 gap-4 text-center sm:grid-cols-4 sm:gap-2">
         <?php foreach (array_slice($badges, 0, 4) as $badge): ?>
           <div>
             <img loading="lazy" src="<?= htmlspecialchars($badge['image'] ?? '/assets/dashboard/earth.webp') ?>" alt="<?= htmlspecialchars($badge['name'] ?? 'Badge') ?>" class="mx-auto h-16 w-16 object-contain" />

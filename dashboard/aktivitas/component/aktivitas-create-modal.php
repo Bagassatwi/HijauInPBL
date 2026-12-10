@@ -1,6 +1,6 @@
-<dialog id="createModal" class="m-auto w-[min(90vw,72rem)] rounded-[32px] border-0 bg-transparent p-0 backdrop:bg-black/40">
-  <div class="w-full max-w-6xl h-[90vh] overflow-hidden rounded-[32px] bg-white shadow-2xl flex flex-col">
-    <div class="flex items-center justify-between border-b border-gray-100 px-8 py-6">
+<dialog id="createModal" class="m-auto w-[min(90vw,72rem)] max-w-[90vw] rounded-[32px] border-0 bg-transparent p-0 backdrop:bg-black/40">
+  <div class="flex h-[90dvh] w-full max-w-6xl flex-col overflow-hidden rounded-[24px] bg-white shadow-2xl sm:rounded-[32px] lg:h-[90vh]">
+    <div class="flex items-start justify-between gap-4 border-b border-gray-100 px-4 py-4 sm:px-8 sm:py-6">
       <div>
         <h2 class="text-2xl font-bold text-gray-900">Catat Aktivitas Baru</h2>
         <p class="mt-1 text-gray-500">Tambahkan aktivitas ramah lingkungan yang telah kamu lakukan.</p>
@@ -8,9 +8,9 @@
       <button id="closeModalBtn" type="button" onclick="this.closest('dialog')?.close()" class="flex h-11 w-11 items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-100">✕</button>
     </div>
 
-    <div class="grid flex-1 grid-cols-12 overflow-hidden">
+    <div class="grid min-h-0 flex-1 grid-cols-1 overflow-hidden sm:grid-cols-12">
       <!-- Left Category Selector -->
-      <div class="col-span-4 overflow-y-auto bg-[#F8FBF8] p-6 space-y-3">
+      <div class="max-h-36 space-y-3 overflow-x-auto bg-[#F8FBF8] p-4 sm:col-span-4 sm:max-h-none sm:overflow-y-auto sm:p-6">
         <h3 class="mb-5 text-lg font-bold">Pilih Kategori Aktivitas</h3>
         <?php foreach ($categories as $index => $cat): ?>
           <?php
@@ -46,7 +46,7 @@
       <!-- Right Form -->
       <form id="activityForm"
         data-impact-estimates="<?= htmlspecialchars(json_encode($impactEstimateByTitle), ENT_QUOTES, 'UTF-8') ?>"
-        class="col-span-8 overflow-y-auto p-8 space-y-6">
+        class="min-h-0 space-y-6 overflow-y-auto p-4 sm:col-span-8 sm:p-8">
         <div>
           <h3 id="selectedCategoryTitle" class="text-2xl font-bold"><?= htmlspecialchars($categories[0]['name'] ?? 'Kategori') ?></h3>
           <p id="selectedCategoryDesc" class="mt-2 leading-7 text-gray-500"><?= htmlspecialchars($categories[0]['description'] ?? '') ?></p>
@@ -96,7 +96,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-5">
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
             <label class="mb-2 block text-sm font-semibold text-gray-700">Tanggal Aktivitas</label>
             <input type="date" name="activity_date" value="<?= date('Y-m-d') ?>" class="h-[56px] w-full rounded-2xl border border-gray-200 px-4 outline-none focus:border-[#11773D]" required />
@@ -113,7 +113,7 @@
         </div>
 
         <div class="rounded-3xl bg-[#F3FAF5] p-6">
-          <div class="flex items-center justify-between">
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h4 class="text-lg font-bold text-[#11773D]">Reward & Estimasi Dampak</h4>
               <p class="mt-1 text-sm text-gray-500">Aktivitas terverifikasi menambah XP dan Eco Score sebesar poin kategori. XP menaikkan level.</p>
@@ -127,9 +127,9 @@
           <p class="mt-2 text-xs text-gray-500">Nilai dampak adalah estimasi hard-coded per aktivitas, bukan pengukuran langsung.</p>
         </div>
 
-        <div class="flex items-center justify-end gap-4 pt-2">
+        <div class="flex flex-col-reverse items-stretch justify-end gap-3 pt-2 sm:flex-row sm:items-center sm:gap-4">
           <button id="cancelModalBtn" type="button" onclick="this.closest('dialog')?.close()" class="h-[56px] rounded-2xl border border-gray-200 px-8 font-semibold text-gray-600 hover:bg-gray-100">Batal</button>
-          <button type="submit" id="submitBtn" class="flex h-[56px] min-w-[210px] items-center justify-center rounded-2xl bg-[#11773D] px-8 font-semibold text-white hover:bg-[#0E6634]">
+          <button type="submit" id="submitBtn" class="flex h-[56px] min-w-0 items-center justify-center rounded-2xl bg-[#11773D] px-8 font-semibold text-white hover:bg-[#0E6634] sm:min-w-[210px]">
             Simpan Aktivitas
           </button>
         </div>

@@ -34,17 +34,17 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
 <!-- Marked JS for markdown rendering -->
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
-<div class="flex flex-col w-full gap-6">
+<div class="flex w-full min-w-0 flex-col gap-6">
 
   <!-- Hero Section -->
-  <div class="relative overflow-hidden rounded-3xl border border-[#EAECF0] bg-gradient-to-r from-white via-[#FCFEFC] to-[#F2F9F3] px-8 py-7">
+  <div class="relative overflow-hidden rounded-3xl border border-[#EAECF0] bg-gradient-to-r from-white via-[#FCFEFC] to-[#F2F9F3] px-4 py-6 sm:px-8 sm:py-7">
     <div class="absolute right-0 top-0 h-full w-[48%] hidden md:block">
       <img loading="lazy" src="/assets/ai/main.webp" alt="Eco AI" class="w-full h-full object-contain object-right" />
     </div>
 
     <div class="relative z-10 max-w-full md:max-w-[58%]">
       <h2 class="text-[28px] font-bold text-[#0B0F1F]">Hai <?= htmlspecialchars($firstName) ?>! 👋</h2>
-      <p class="mt-3 max-w-105 text-[17px] leading-8 text-[#667085]">
+      <p class="mt-3 max-w-105 text-base leading-7 text-[#667085] sm:text-[17px] sm:leading-8">
         Aku Eco AI, siap membantumu<br />
         menjadi pribadi yang lebih peduli<br />
         pada bumi.
@@ -130,8 +130,8 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
   <!-- Main Section (Chat & Sidebar) -->
   <div id="chatSection" class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
     <!-- Chat Interface -->
-    <div class="flex h-200 flex-col rounded-3xl border-2 border-gray-100 bg-white lg:col-span-2">
-      <div class="flex items-center justify-between rounded-t-3xl border-b border-gray-100 bg-white px-6 py-4">
+    <div class="flex h-[70dvh] min-h-[30rem] min-w-0 flex-col rounded-3xl border-2 border-gray-100 bg-white lg:col-span-2 lg:h-200">
+      <div class="flex items-center justify-between gap-3 rounded-t-3xl border-b border-gray-100 bg-white px-4 py-4 sm:px-6">
         <h3 class="text-lg font-bold text-gray-700">Chat dengan Eco AI</h3>
         <button type="button" class="flex items-center gap-2 text-base font-semibold text-gray-600 hover:text-[#11773D]">
           Riwayat Chat 🕒
@@ -139,18 +139,18 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
       </div>
 
       <!-- Messages Box -->
-      <div id="messageContainer" class="flex-1 overflow-y-auto bg-[#FAFAFA] p-6 flex flex-col gap-6">
+      <div id="messageContainer" class="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto bg-[#FAFAFA] p-4 sm:p-6">
         <?php foreach ($messages as $msg): ?>
           <?php if ($msg['role'] === 'user'): ?>
             <div class="flex justify-end">
-              <div class="max-w-[63%] rounded-[18px] bg-[#11773D] px-5 py-4 text-white">
+              <div class="max-w-[88%] break-words rounded-[18px] bg-[#11773D] px-4 py-3 text-white sm:max-w-[63%] sm:px-5 sm:py-4">
                 <p class="text-[17px] leading-8"><?= htmlspecialchars($msg['content']) ?></p>
               </div>
             </div>
           <?php else: ?>
             <div class="flex items-start gap-3">
               <img loading="lazy" src="/assets/ai/robot.webp" alt="Eco AI" class="mt-1 h-[38px] w-[38px] shrink-0 object-contain" />
-              <div class="max-w-[72%] rounded-[20px] bg-gray-200 px-5 py-4 markdown-body text-[16px] leading-relaxed text-gray-800">
+              <div class="max-w-[88%] break-words rounded-[20px] bg-gray-200 px-4 py-3 markdown-body text-[16px] leading-relaxed text-gray-800 sm:max-w-[72%] sm:px-5 sm:py-4">
                 <?= htmlspecialchars($msg['content']) ?>
               </div>
             </div>
@@ -165,7 +165,7 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
       </div>
 
       <!-- Input Bar -->
-      <div class="border-t border-[#EAECF0] p-5">
+      <div class="border-t border-[#EAECF0] p-3 sm:p-5">
         <div class="flex h-14 overflow-hidden rounded-2xl border border-[#EAECF0] focus-within:border-[#11773D]">
           <input
             id="chatInput"
@@ -222,9 +222,9 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
   </div>
 
   <!-- Footer Banner -->
-  <div class="flex items-center justify-between rounded-3xl border border-[#EAECF0] bg-white px-8 py-7">
-    <div class="flex w-[60%] items-center gap-6">
-      <img loading="lazy" src="/assets/ai/tahukahkamu.webp" alt="Earth" class="h-[120px] w-[120px] object-contain shrink-0" />
+  <div class="flex flex-col items-start justify-between gap-5 rounded-3xl border border-[#EAECF0] bg-white px-4 py-6 sm:flex-row sm:items-center sm:px-8 sm:py-7">
+    <div class="flex w-full items-center gap-4 sm:w-[60%] sm:gap-6">
+      <img loading="lazy" src="/assets/ai/tahukahkamu.webp" alt="Earth" class="h-20 w-20 shrink-0 object-contain sm:h-[120px] sm:w-[120px]" />
       <div>
         <h3 class="mb-2 text-[22px] font-semibold text-[#0B0F1F]">Tahukah kamu?</h3>
         <p class="text-[16px] leading-7 text-[#475467]">
@@ -232,7 +232,7 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
         </p>
       </div>
     </div>
-    <div class="h-20 w-px bg-[#EAECF0]"></div>
+    <div class="hidden h-20 w-px bg-[#EAECF0] sm:block"></div>
     <div class="flex items-center gap-4">
       <img loading="lazy" src="/assets/ai/da.webp" alt="Leaf" class="h-10 w-10 object-contain" />
       <div>
@@ -244,7 +244,7 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
 </div>
 
 <div id="scanModal" class="fixed inset-0 z-999 hidden items-center justify-center bg-black/40 p-4 ">
-  <div class="w-full max-w-3xl rounded-3xl bg-white p-6 shadow-2xl max-h-[75dvh]">
+  <div class="max-h-[85dvh] w-full max-w-3xl overflow-y-auto rounded-3xl bg-white p-4 shadow-2xl sm:p-6">
     <div class="mb-5 flex items-center justify-between ">
       <h3 class="text-2xl font-bold text-[#0B0F1F]">Scan Sampah dengan AI</h3>
       <button id="closeScanModalBtn" type="button" class="rounded-full border border-gray-200 px-3 py-1 text-lg text-gray-500 hover:text-[#11773D]">
@@ -482,7 +482,7 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
       const userDiv = document.createElement("div");
       userDiv.className = "flex justify-end";
       userDiv.innerHTML = `
-            <div class="max-w-[63%] rounded-[18px] bg-[#11773D] px-5 py-4 text-white">
+            <div class="max-w-[88%] break-words rounded-[18px] bg-[#11773D] px-4 py-3 text-white sm:max-w-[63%] sm:px-5 sm:py-4">
                 <p class="text-[17px] leading-8">${escapeHtml(promptText)}</p>
             </div>
         `;
@@ -514,7 +514,7 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
         aiDiv.className = "flex items-start gap-3";
         aiDiv.innerHTML = `
                 <img loading="lazy" src="/assets/ai/robot.webp" alt="Eco AI" class="mt-1 h-[38px] w-[38px] shrink-0 object-contain" />
-                <div class="max-w-[72%] rounded-[20px] bg-gray-200 px-5 py-4 markdown-body text-[16px] leading-relaxed text-gray-800">
+                <div class="max-w-[88%] break-words rounded-[20px] bg-gray-200 px-4 py-3 markdown-body text-[16px] leading-relaxed text-gray-800 sm:max-w-[72%] sm:px-5 sm:py-4">
                     ${marked.parse(aiText)}
                 </div>
             `;

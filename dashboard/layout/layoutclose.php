@@ -8,6 +8,37 @@
 
     const notificationBtn = document.getElementById("notificationDropdownBtn");
     const notificationMenu = document.getElementById("notificationMenu");
+    const mobileSidebar = document.getElementById("dashboardSidebar");
+    const mobileSidebarOpenBtn = document.getElementById("mobileSidebarOpenBtn");
+    const mobileSidebarBackdrop = document.getElementById("mobileSidebarBackdrop");
+
+    function closeMobileSidebar() {
+      if (!mobileSidebar || !mobileSidebarBackdrop || !mobileSidebarOpenBtn) return;
+      mobileSidebar.classList.add("-translate-x-full");
+      mobileSidebar.classList.add("invisible");
+      mobileSidebarBackdrop.classList.add("hidden");
+      mobileSidebarOpenBtn.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    if (mobileSidebar && mobileSidebarBackdrop && mobileSidebarOpenBtn) {
+      mobileSidebarOpenBtn.addEventListener("click", function() {
+        mobileSidebar.classList.remove("invisible");
+        mobileSidebar.classList.remove("-translate-x-full");
+        mobileSidebarBackdrop.classList.remove("hidden");
+        mobileSidebarOpenBtn.setAttribute("aria-expanded", "true");
+        document.body.classList.add("overflow-hidden");
+      });
+
+      mobileSidebarBackdrop.addEventListener("click", closeMobileSidebar);
+      mobileSidebar.querySelectorAll("a").forEach(function(link) {
+        link.addEventListener("click", closeMobileSidebar);
+      });
+
+      document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") closeMobileSidebar();
+      });
+    }
 
     if (profileBtn && profileMenu) {
       profileBtn.addEventListener("click", function(e) {

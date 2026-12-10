@@ -1,6 +1,6 @@
 <div class="flex flex-col items-center justify-between gap-8 rounded-[24px] bg-gradient-to-r from-[#FFFFFF] via-[#F8FCF9] to-[#EEF8F0] px-8 py-7 shadow-sm lg:flex-row">
   <div class="w-full lg:w-[42%]">
-    <h2 class="text-[32px] font-bold text-[#101828]">Catat Aksi Hijau</h2>
+    <h2 class="text-2xl font-bold text-[#101828] sm:text-[32px]">Catat Aksi Hijau</h2>
     <p class="mt-5 text-[18px] font-medium leading-9 text-[#667085]">
       Mulai catat aksi kecilmu hari ini dan<br />
       dapatkan XP serta memberi dampak positif!
@@ -10,6 +10,6 @@
     </button>
   </div>
   <div class="flex w-full justify-end lg:w-[58%]">
-    <img loading="lazy" src="/assets/aktivitas/catat.webp" alt="Illustration" class="w-[420px] h-[280px] object-contain" />
+    <img loading="lazy" src="/assets/aktivitas/catat.webp" alt="Illustration" class="h-auto w-full max-w-[420px] object-contain lg:h-[280px]" />
   </div>
 </div>

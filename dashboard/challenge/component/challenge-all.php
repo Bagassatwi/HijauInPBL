@@ -26,18 +26,18 @@
 
   <div id="challengeList" class="flex flex-col gap-4">
     <?php foreach ($allChallenges as $item): ?>
-      <div class="challenge-card group flex items-center justify-between border-b border-[#EAECF0] py-4"
+      <div class="challenge-card group flex flex-col items-stretch justify-between gap-4 border-b border-[#EAECF0] py-4 lg:flex-row lg:items-center"
         data-title="<?= htmlspecialchars(strtolower($item['title'])) ?>"
         data-desc="<?= htmlspecialchars(strtolower($item['desc'])) ?>"
         data-tag="<?= htmlspecialchars(strtolower($item['tag'])) ?>"
         data-badge="<?= htmlspecialchars(strtolower($item['badge'])) ?>"
         data-point="<?= (int)$item['point'] ?>">
-        <div class="flex flex-1 items-center gap-6">
-          <div class="flex h-[86px] w-[86px] items-center justify-center rounded-full bg-[#EEF4EC]">
+        <div class="flex min-w-0 flex-1 items-center gap-4 sm:gap-6">
+          <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[#EEF4EC] sm:h-[86px] sm:w-[86px]">
             <img loading="lazy" src="<?= htmlspecialchars($item['image']) ?>" alt="<?= htmlspecialchars($item['title']) ?>" class="w-[70px] h-[70px] object-contain" />
           </div>
           <div>
-            <h3 class="text-[20px] font-semibold text-[#101828]"><?= htmlspecialchars($item['title']) ?></h3>
+            <h3 class="break-words text-lg font-semibold text-[#101828] sm:text-[20px]"><?= htmlspecialchars($item['title']) ?></h3>
             <span class="mt-2 inline-flex rounded-full px-3 py-1 text-[13px] font-semibold <?= $item['tagColor'] ?>">
               <?= htmlspecialchars($item['tag']) ?>
             </span>
@@ -45,7 +45,7 @@
           </div>
         </div>
 
-        <div class="w-[230px]">
+        <div class="w-full lg:w-[230px]">
           <div class="mb-3">
             <span class="text-[36px] font-semibold text-[#11773D]"><?= htmlspecialchars($item['current']) ?></span>
             <span class="ml-2 text-[18px] font-medium text-[#667085]">/ <?= htmlspecialchars($item['total']) ?></span>
@@ -53,25 +53,25 @@
           <div class="h-[6px] rounded-full bg-[#DDE3DE]">
             <div class="h-full rounded-full bg-[#11773D]" style="width: <?= $item['percent'] ?>;"></div>
           </div>
-          <div class="mt-4 flex items-center gap-8">
+          <div class="mt-4 flex flex-wrap items-center gap-4 sm:gap-8">
             <div class="flex items-center gap-2">
               <img loading="lazy" src="/assets/challange/point.webp" alt="" width="18" height="18" />
               <span class="text-[18px] font-semibold text-[#11773D]"><?= htmlspecialchars($item['point']) ?></span>
-              <span class="text-[15px] w-[100px] text-[#667085]">XP</span>
+              <span class="text-[15px] text-[#667085] sm:w-[100px]">XP</span>
             </div>
-            <div class="flex items-center -ml-5 gap-2">
+            <div class="flex items-center gap-2 sm:-ml-5">
               <img loading="lazy" src="<?= htmlspecialchars($item['badgeImage']) ?>" alt="" width="18" height="18" />
-              <span class="text-[15px] w-[200px] font-medium text-[#475467]"><?= htmlspecialchars($item['badge']) ?></span>
+              <span class="break-words text-[15px] font-medium text-[#475467] sm:w-[200px]"><?= htmlspecialchars($item['badge']) ?></span>
             </div>
           </div>
         </div>
 
         <?php if (($item['status'] ?? '') === 'active'): ?>
-          <span class="ml-8 rounded-full bg-[#EEF8F0] px-4 py-2 text-sm font-semibold text-[#11773D]">Aktif</span>
+          <span class="w-fit rounded-full bg-[#EEF8F0] px-4 py-2 text-sm font-semibold text-[#11773D] lg:ml-8">Aktif</span>
         <?php elseif (($item['status'] ?? '') === 'completed'): ?>
-          <span class="ml-8 rounded-full bg-[#F2F4F7] px-4 py-2 text-sm font-semibold text-[#475467]">Selesai</span>
+          <span class="w-fit rounded-full bg-[#F2F4F7] px-4 py-2 text-sm font-semibold text-[#475467] lg:ml-8">Selesai</span>
         <?php else: ?>
-          <button type="button" class="join-challenge-btn ml-8 min-w-[110px] rounded-xl bg-[#11773D] px-4 py-3 text-sm font-semibold text-white hover:bg-[#0E6634]" data-challenge-id="<?= htmlspecialchars($item['challengeId']) ?>">
+          <button type="button" class="join-challenge-btn w-fit min-w-[110px] rounded-xl bg-[#11773D] px-4 py-3 text-sm font-semibold text-white hover:bg-[#0E6634] lg:ml-8" data-challenge-id="<?= htmlspecialchars($item['challengeId']) ?>">
             Ikuti
           </button>
         <?php endif; ?>

@@ -122,7 +122,8 @@ $navItems = $isAdmin ? [
 ?>
 
 <aside
-  class="max-w-70 lg:flex sticky top-0 z-10 flex-col hidden h-screen row-span-2 overflow-y-auto bg-white border-r border-gray-100">
+  id="dashboardSidebar"
+  class="invisible fixed inset-y-0 left-0 z-50 flex h-dvh w-72 -translate-x-full flex-col overflow-y-auto border-r border-gray-100 bg-white transition-transform duration-200 lg:visible lg:sticky lg:top-0 lg:z-10 lg:row-span-2 lg:h-screen lg:w-auto lg:max-w-70 lg:translate-x-0">
   <div class="flex items-center gap-4 px-6 py-5 mt-4">
     <img loading="lazy" src="/assets/dashboard/logo.webp" alt="HijauIn Logo" class="h-13 w-13 object-contain shrink-0" />
     <div>

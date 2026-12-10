@@ -260,7 +260,7 @@ $completedChallengeCount = count($completedChallenges);
 $userBadgeCount = count($userBadges);
 ?>
 
-<div class="flex flex-col w-full gap-6 mx-auto">
+<div class="mx-auto flex w-full min-w-0 flex-col gap-6">
   <div class="lg:grid-cols-3 grid grid-cols-1 gap-6">
     <div class="lg:col-span-2 flex flex-col gap-6">
       <div class="rounded-3xl flex flex-col flex-1 p-6 bg-white shadow-sm">

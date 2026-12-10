@@ -114,7 +114,7 @@ usort($communityLeaderboard, fn($a, $b) => (int)($b['eco_score'] ?? 0) <=> (int)
 ensureCommunityFeatureSchema();
 ?>
 
-<div class="flex flex-col w-full gap-6 z-10">
+<div class="z-10 flex w-full min-w-0 flex-col gap-6">
   <!-- Navigation -->
   <a href="/dashboard/komunitas/index.php" class="hover:text-[#11773D] w-max flex items-center gap-3 text-base font-bold text-gray-800 transition-colors">
     ⬅ Kembali ke Komunitas
@@ -126,17 +126,17 @@ ensureCommunityFeatureSchema();
       <img loading="lazy" src="<?= htmlspecialchars($websiteBanner) ?>" alt="Banner" class="w-full h-64 object-cover" />
     </div>
 
-    <div class="relative px-8 pt-4 pb-8">
+    <div class="relative px-4 pb-6 pt-4 sm:px-8 sm:pb-8">
       <div class="lg:flex-row lg:items-end flex flex-col items-start justify-between gap-6">
-        <div class="lg:flex-row lg:items-center lg:-mt-20 relative flex flex-col items-start gap-6 -mt-24">
+        <div class="relative -mt-24 flex min-w-0 flex-col items-start gap-5 lg:-mt-20 lg:flex-row lg:items-center lg:gap-6">
           <div class="shrink-0 relative z-10 w-40 h-40 overflow-hidden bg-white border-4 border-white rounded-full shadow-sm">
             <img loading="lazy" src="<?= htmlspecialchars($websiteBanner) ?>" alt="Avatar" class="object-cover w-full h-full" />
           </div>
-          <div class="lg:mt-16 flex flex-col gap-2 mt-4">
-            <h1 class="flex items-center gap-2 text-3xl font-extrabold text-gray-800">
+          <div class="mt-4 flex min-w-0 flex-col gap-2 lg:mt-16">
+            <h1 class="break-words text-2xl font-extrabold text-gray-800 sm:text-3xl">
               <?= htmlspecialchars($community['name'] ?? 'Komunitas') ?> <span class="text-[#11773D]">✓</span>
             </h1>
-            <div class="flex items-center gap-6 text-base font-semibold text-gray-600">
+            <div class="flex flex-wrap items-center gap-3 text-sm font-semibold text-gray-600 sm:gap-6 sm:text-base">
               <span>👥 <?= number_format($memberCount, 0, ',', '.') ?> Anggota</span>
               <span>📅 Bergabung sejak <?= htmlspecialchars($communityJoinedAt) ?></span>
             </div>
@@ -144,16 +144,16 @@ ensureCommunityFeatureSchema();
           </div>
         </div>
 
-        <div class="lg:w-auto flex items-center w-full gap-3">
+        <div class="flex w-full flex-wrap items-center gap-2 lg:w-auto lg:flex-nowrap lg:gap-3">
           <button
             type="button"
-            class="join-community-btn bg-[#11773D] rounded-xl flex items-center justify-center flex-1 gap-2 px-6 py-3 text-base font-bold text-white disabled:cursor-not-allowed disabled:opacity-60"
+            class="join-community-btn flex min-w-0 flex-1 items-center justify-center gap-2 rounded-xl bg-[#11773D] px-3 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-60 sm:px-6 sm:text-base"
             data-community-id="<?= htmlspecialchars((string) ($community['id'] ?? '')) ?>"
             data-joined="<?= $isUserJoinedCommunity ? '1' : '0' ?>"
             <?= empty($community['id'] ?? '') ? 'disabled' : '' ?>>
             <?= $isUserJoinedCommunity ? 'Lihat Komunitas' : '+ Gabung ✓' ?>
           </button>
-          <button id="inviteCommunityBtn" type="button" class="border border-[#11773D] text-[#11773D] rounded-xl flex items-center justify-center flex-1 gap-2 px-6 py-3 text-base font-bold">Undang Teman</button>
+          <button id="inviteCommunityBtn" type="button" class="flex min-w-0 flex-1 items-center justify-center gap-2 rounded-xl border border-[#11773D] px-3 py-3 text-sm font-bold text-[#11773D] sm:px-6 sm:text-base">Undang Teman</button>
           <button id="shareCommunityBtn" type="button" class="rounded-xl border border-gray-200 p-3 text-gray-600" title="Salin tautan komunitas">🔗</button>
         </div>
       </div>
@@ -177,7 +177,7 @@ ensureCommunityFeatureSchema();
           <?php endif; ?>
         </div>
 
-        <div class="flex flex-col gap-8 p-8" id="community-detail-tabs">
+        <div class="flex min-w-0 flex-col gap-8 p-4 sm:p-8" id="community-detail-tabs">
           <!-- Postingan Tab -->
           <div data-detail-tab-content="posting" class="detail-tab-content">
             <div class="rounded-2xl p-5 border border-gray-100">
@@ -201,11 +201,11 @@ ensureCommunityFeatureSchema();
               <?php else: ?>
                 <?php foreach ($communityPosts as $post): ?>
                   <div class="community-post flex flex-col gap-4 pb-8 border-b border-gray-100" data-post-id="<?= htmlspecialchars((string) $post['id']) ?>">
-                    <div class="flex items-start justify-between">
+                    <div class="flex flex-col items-start justify-between gap-3 sm:flex-row">
                       <div class="flex items-center gap-3">
                         <img loading="lazy" src="<?= htmlspecialchars($post['user_avatar'] ?: '/assets/ava1.webp') ?>" alt="" class="object-cover w-12 h-12 rounded-full" />
                         <div>
-                          <div class="flex items-center gap-2">
+                          <div class="flex flex-wrap items-center gap-2">
                             <h4 class="text-lg font-bold text-gray-800"><?= htmlspecialchars($post['user_name'] ?: 'Anggota') ?></h4>
                             <span class="bg-[#EEF8F0] text-[#11773D] text-base px-3 py-0.5 rounded-full font-bold">Eco Contributor</span>
                           </div>
@@ -268,7 +268,7 @@ ensureCommunityFeatureSchema();
               <?php else: ?>
                 <?php foreach ($communityEvents as $event): ?>
                   <div class="rounded-2xl p-4 border border-gray-100">
-                    <div class="flex items-center gap-4">
+                    <div class="flex flex-wrap items-center gap-3 sm:flex-nowrap sm:gap-4">
                       <img loading="lazy" src="<?= htmlspecialchars($event['image'] ?: '/assets/dashboard-komunitas/plant.webp') ?>" alt="" class="w-16 h-16 rounded-xl object-cover" />
                       <div class="flex-1">
                         <p class="text-lg font-bold text-gray-800"><?= htmlspecialchars($event['title']) ?></p>
@@ -353,8 +353,8 @@ ensureCommunityFeatureSchema();
     </div>
 
     <!-- Right Column -->
-    <div class="lg:col-span-1 flex flex-col gap-6">
-      <div class="rounded-3xl p-6 bg-white shadow-sm">
+    <div class="flex min-w-0 flex-col gap-6 lg:col-span-1">
+      <div class="rounded-3xl bg-white p-4 shadow-sm sm:p-6">
         <h3 class="text-lg font-bold text-gray-800 mb-6">Ringkasan Komunitas</h3>
         <div class="grid grid-cols-2 gap-4 mb-6">
           <div>

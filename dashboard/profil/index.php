@@ -120,13 +120,13 @@ $recentActivitiesStmt->execute([':user_id' => $userId]);
 $recentActivities = $recentActivitiesStmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
-<div class="w-full flex flex-col gap-6 mt-4">
+<div class="mt-4 flex w-full min-w-0 flex-col gap-6">
   <!-- Main Grid Layout -->
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
     <!-- Left Column (Span 2) -->
     <div class="lg:col-span-2 flex flex-col gap-6">
       <!-- Main Profile Card -->
-      <div class="relative overflow-hidden rounded-[28px] border border-[#E7EFE6] bg-[#F8FCF7] px-8 lg:px-14 py-10">
+      <div class="relative overflow-hidden rounded-[28px] border border-[#E7EFE6] bg-[#F8FCF7] px-4 py-8 sm:px-8 sm:py-10 lg:px-14">
         <img loading="lazy" src="/assets/profil/main.webp" alt="" class="pointer-events-none absolute right-0 bottom-0 max-h-full object-contain object-bottom-right" />
 
         <div class="relative z-10 flex flex-col md:flex-row items-center gap-8 lg:gap-12">
@@ -141,7 +141,7 @@ $recentActivities = $recentActivitiesStmt->fetchAll(PDO::FETCH_ASSOC);
           </div>
 
           <!-- Content -->
-          <div class="flex flex-col text-center md:text-left">
+          <div class="flex min-w-0 flex-col text-center md:text-left">
             <div class="mb-3 flex flex-wrap items-center justify-center md:justify-start gap-4">
               <h1 class="text-[32px] lg:text-[38px] font-semibold text-[#101828]">
                 <?= htmlspecialchars($fullName) ?>
@@ -227,29 +227,29 @@ $recentActivities = $recentActivitiesStmt->fetchAll(PDO::FETCH_ASSOC);
           <div>
             <h3 class="mb-6 text-[25px] font-semibold text-[#101828]">Tentang Saya</h3>
             <div class="rounded-[22px] border border-[#EAECF0] bg-white divide-y divide-[#EAECF0]">
-              <div class="flex items-center justify-between px-8 py-5">
-                <div class="flex items-center gap-5">
+              <div class="flex items-start justify-between gap-2 px-4 py-5 sm:px-8">
+                <div class="flex min-w-0 flex-wrap items-center gap-2 sm:gap-5">
                   <span class="text-xl">✉️</span>
-                  <span class="w-42.5 text-[18px] font-medium text-[#475467]">Email</span>
-                  <span class="text-[18px] font-medium text-[#475467]"><?= htmlspecialchars($email) ?></span>
+                  <span class="w-24 text-base font-medium text-[#475467] sm:w-42.5 sm:text-[18px]">Email</span>
+                  <span class="break-all text-base font-medium text-[#475467] sm:text-[18px]"><?= htmlspecialchars($email) ?></span>
                 </div>
                 <span class="text-[#475467]">➔</span>
               </div>
 
-              <div class="flex items-center justify-between px-8 py-5">
-                <div class="flex items-center gap-5">
+              <div class="flex items-start justify-between gap-2 px-4 py-5 sm:px-8">
+                <div class="flex min-w-0 flex-wrap items-center gap-2 sm:gap-5">
                   <span class="text-xl">📞</span>
-                  <span class="w-42.5 text-[18px] font-medium text-[#475467]">Nomor Telepon</span>
-                  <span class="text-[18px] font-medium text-[#475467]"><?= htmlspecialchars($phone) ?></span>
+                  <span class="w-24 text-base font-medium text-[#475467] sm:w-42.5 sm:text-[18px]">Nomor Telepon</span>
+                  <span class="break-all text-base font-medium text-[#475467] sm:text-[18px]"><?= htmlspecialchars($phone) ?></span>
                 </div>
                 <span class="text-[#475467]">➔</span>
               </div>
 
-              <div class="flex items-center justify-between px-8 py-5">
-                <div class="flex items-center gap-5">
+              <div class="flex items-start justify-between gap-2 px-4 py-5 sm:px-8">
+                <div class="flex min-w-0 flex-wrap items-center gap-2 sm:gap-5">
                   <span class="text-xl">📍</span>
-                  <span class="w-42.5 text-[18px] font-medium text-[#475467]">Lokasi</span>
-                  <span class="text-[18px] font-medium text-[#475467]"><?= htmlspecialchars($city) ?></span>
+                  <span class="w-24 text-base font-medium text-[#475467] sm:w-42.5 sm:text-[18px]">Lokasi</span>
+                  <span class="break-words text-base font-medium text-[#475467] sm:text-[18px]"><?= htmlspecialchars($city) ?></span>
                 </div>
                 <span class="text-[#475467]">➔</span>
               </div>
@@ -257,7 +257,7 @@ $recentActivities = $recentActivitiesStmt->fetchAll(PDO::FETCH_ASSOC);
           </div>
 
           <!-- Footer Banner -->
-          <div class="relative overflow-hidden rounded-3xl bg-[#F5FAF5] px-10 py-8">
+          <div class="relative overflow-hidden rounded-3xl bg-[#F5FAF5] px-5 py-6 sm:px-10 sm:py-8">
             <div class="relative z-10">
               <h3 class="mb-3 text-[25px] font-semibold text-[#11773D]">
                 Teruslah beraksi untuk bumi! 🌱
@@ -266,7 +266,7 @@ $recentActivities = $recentActivitiesStmt->fetchAll(PDO::FETCH_ASSOC);
                 Setiap langkah kecilmu membawa perubahan besar.
               </p>
             </div>
-            <img loading="lazy" src="/assets/profil/bumi.webp" alt="" class="absolute bottom-0 right-8 w-48 object-contain" />
+            <img loading="lazy" src="/assets/profil/bumi.webp" alt="" class="absolute bottom-0 right-2 w-24 object-contain sm:right-8 sm:w-48" />
           </div>
         </div>
 
@@ -363,7 +363,7 @@ $recentActivities = $recentActivitiesStmt->fetchAll(PDO::FETCH_ASSOC);
               $pt = isset($act['point']) ? (int)$act['point'] : 0;
               $image = $act['image_url'] ?? '/assets/tumbler.webp';
               ?>
-              <div class="grid grid-cols-[auto_1fr_auto] gap-4 items-center">
+              <div class="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-center gap-3 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:gap-4">
                 <div class="flex h-14 w-14 items-center justify-center rounded-full bg-[#EEF4EC] p-2">
                   <img loading="lazy" src="<?= htmlspecialchars($image) ?>" alt="" class="size-full object-contain" />
                 </div>
@@ -372,7 +372,7 @@ $recentActivities = $recentActivitiesStmt->fetchAll(PDO::FETCH_ASSOC);
                   <p class="text-[13px] font-medium text-[#667085]"><?= htmlspecialchars($action) ?></p>
                   <p class="mt-0.5 text-[13px] font-medium text-[#667085]"><?= htmlspecialchars($time) ?></p>
                 </div>
-                <p class="text-2xl font-semibold items-center <?= $pt > 0 ? 'text-[#11773D]' : 'text-[#98A2B3]' ?>">
+                <p class="col-span-2 text-right text-lg font-semibold sm:col-span-1 sm:text-2xl <?= $pt > 0 ? 'text-[#11773D]' : 'text-[#98A2B3]' ?>">
                   <?= $pt > 0 ? '+' . $pt . ' Poin' : '-' ?>
                 </p>
               </div>
@@ -445,7 +445,7 @@ $recentActivities = $recentActivitiesStmt->fetchAll(PDO::FETCH_ASSOC);
 </script>
 
 <div id="profile-modal" class="fixed inset-0 z-999 hidden items-center justify-center bg-black/40 px-4">
-  <div class="w-full max-w-2xl rounded-[28px] bg-white p-6 shadow-2xl">
+  <div class="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-[28px] bg-white p-4 shadow-2xl sm:p-6">
     <div class="mb-6 flex items-center justify-between">
       <div>
         <p class="text-sm font-semibold uppercase tracking-[0.18em] text-[#11773D]">Profil</p>

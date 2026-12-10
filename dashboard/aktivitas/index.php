@@ -76,14 +76,14 @@ $totalCategoryActions = array_sum(array_column($categoryStats, 'count'));
 $weeklyInsight = getWeeklyActivityInsight($pdo, $userId);
 ?>
 
-<div class="flex flex-col gap-6 mx-auto">
+<div class="mx-auto flex min-w-0 flex-col gap-6">
   <div class="grid z-100 grid-cols-1 gap-6 lg:grid-cols-3">
-    <div class="lg:col-span-2 flex flex-col gap-6">
+    <div class="flex min-w-0 flex-col gap-6 lg:col-span-2">
       <?php require_once __DIR__ . '/component/aktivitas-catat-aksi.php'; ?>
       <?php require_once __DIR__ . '/component/aktivitas-riwayat-aktivitas.php'; ?>
     </div>
 
-    <div class="lg:col-span-1 flex flex-col gap-6">
+    <div class="flex min-w-0 flex-col gap-6 lg:col-span-1">
       <?php require_once __DIR__ . '/component/aktivitas-ringkasan-aktivitas.php'; ?>
       <?php require_once __DIR__ . '/component/aktivitas-insight-minggu-ini.php'; ?>
       <?php require_once __DIR__ . '/component/aktivitas-kategori-aktivitas.php'; ?>
@@ -94,7 +94,7 @@ $weeklyInsight = getWeeklyActivityInsight($pdo, $userId);
 <!-- Modal Create Activity -->
 <?php require_once __DIR__ . '/component/aktivitas-create-modal.php'; ?>
 
-<dialog id="activityDetailModal" class="m-auto w-xl max-w-xl rounded-[28px] border-0 bg-transparent p-0 backdrop:bg-black/40">
+<dialog id="activityDetailModal" class="m-auto w-[min(90vw,36rem)] max-w-xl rounded-[28px] border-0 bg-transparent p-0 backdrop:bg-black/40">
   <div class="w-full max-w-xl bg-white p-6 pt-0 shadow-2xl max-h-[75dvh] overflow-y-scroll rounded-[28px]">
     <div class="mb-5 flex items-start justify-between gap-4 pt-6 top-0 sticky bg-inherit">
       <div>

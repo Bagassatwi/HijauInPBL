@@ -53,18 +53,18 @@
               ?>
               <button
                 type="button"
-                class="activity-item w-full rounded-2xl border border-gray-100 p-4 text-left transition-shadow hover:shadow-md"
+                class="activity-item w-full rounded-2xl border border-gray-100 p-3 text-left transition-shadow hover:shadow-md sm:p-4"
                 data-activity='<?= htmlspecialchars($activityJson, ENT_QUOTES, 'UTF-8') ?>'
                 data-category="<?= htmlspecialchars($catName) ?>"
                 data-date="<?= date('Y-m-d', strtotime($act['activity_date'])) ?>">
-                <div class="flex w-full items-center justify-between py-2">
-                  <div class="flex items-center gap-4">
-                    <div class="flex h-14 w-14 items-center justify-center rounded-full <?= $badge['bg'] ?>">
+                <div class="flex w-full items-center justify-between gap-3 py-2">
+                  <div class="flex min-w-0 items-center gap-3 sm:gap-4">
+                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full <?= $badge['bg'] ?> sm:h-14 sm:w-14">
                       <img loading="lazy" src="<?= htmlspecialchars($imgSrc) ?>" alt="" class="w-7 h-7 object-contain" />
                     </div>
-                    <div class="flex flex-col md:flex-row md:items-center gap-3">
+                    <div class="flex min-w-0 flex-col gap-2 md:flex-row md:items-center md:gap-3">
                       <div>
-                        <h4 class="text-[18px] font-semibold text-[#344054]"><?= htmlspecialchars($act['title']) ?></h4>
+                        <h4 class="break-words text-base font-semibold text-[#344054] sm:text-[18px]"><?= htmlspecialchars($act['title']) ?></h4>
                         <p class="mt-1 text-[15px] font-medium text-[#667085]">
                           <?= date('H:i', strtotime($act['activity_date'])) ?> WIB
                         </p>
@@ -75,7 +75,7 @@
                     </div>
                   </div>
 
-                  <div class="flex items-center gap-8">
+                  <div class="flex shrink-0 items-center gap-3 sm:gap-8">
                     <div class="text-right">
                       <p class="text-[20px] font-semibold text-[#11773D]">+<?= (int)$act['point'] ?></p>
                       <p class="text-[14px] font-medium text-[#667085]">XP</p>

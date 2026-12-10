@@ -58,10 +58,10 @@ $suggestions = [
 ];
 ?>
 
-<div class="flex flex-col w-full gap-6 mx-auto">
+<div class="mx-auto flex w-full min-w-0 flex-col gap-6">
   <div class="lg:grid-cols-3 grid grid-cols-1 gap-6">
     <!-- Left Column (Span 2) -->
-    <div class="lg:col-span-2 flex flex-col gap-6">
+    <div class="flex min-w-0 flex-col gap-6 lg:col-span-2">
       <div class="rounded-3xl flex flex-col flex-1 p-6 bg-white shadow-sm">
         <!-- Navigation Tabs -->
         <div class="flex items-center gap-8 mb-6 overflow-x-auto border-b border-gray-100">
@@ -78,7 +78,7 @@ $suggestions = [
 
         <!-- TAB CONTENT: BERANDA -->
         <div id="tab-beranda" class="tab-content flex flex-col gap-8">
-          <div class="flex items-center gap-4">
+          <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
             <div class="relative flex-1">
               <input id="berandaSearchInput" type="text" placeholder="Cari komunitas atau topik..." class="rounded-xl focus:border-[#11773D] w-full py-3 pl-10 pr-4 text-base font-semibold border border-gray-200 outline-none" />
               <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
@@ -86,7 +86,7 @@ $suggestions = [
             <button
               id="openCreateCommunityModalBtn"
               type="button"
-              class="flex h-13 items-center gap-2 rounded-xl border border-[#11773D] bg-white px-6 text-[15px] font-semibold text-[#11773D]">
+              class="flex h-13 w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-[#11773D] bg-white px-4 text-[15px] font-semibold text-[#11773D] sm:w-auto sm:px-6">
               ➕ Buat Komunitas
             </button>
           </div>
@@ -144,8 +144,8 @@ $suggestions = [
             <?php else: ?>
               <div class="flex flex-col gap-6">
                 <?php foreach ($posts as $post): ?>
-                  <div class="flex items-start justify-between border-b border-[#EAECF0] py-7 last:border-b-0">
-                    <div class="flex flex-1 gap-4">
+                  <div class="flex flex-col items-start justify-between gap-4 border-b border-[#EAECF0] py-7 last:border-b-0 sm:flex-row">
+                    <div class="flex min-w-0 flex-1 gap-4">
                       <div class="relative h-13 w-13 shrink-0 overflow-hidden rounded-full">
                         <img loading="lazy" src="<?= htmlspecialchars($post['avatar']) ?>" alt="<?= htmlspecialchars($post['name']) ?>" class="w-full h-full object-cover" />
                       </div>
@@ -159,7 +159,7 @@ $suggestions = [
                         <p class="mt-1 text-[15px] text-[#667085]">
                           di <span class="font-semibold text-[#475467]"><?= htmlspecialchars($post['community']) ?></span> • <?= htmlspecialchars($post['time']) ?>
                         </p>
-                        <div class="mt-4 max-w-175 text-[17px] leading-8 text-[#344054]">
+                        <div class="mt-4 max-w-full text-base leading-7 text-[#344054] sm:max-w-175 sm:text-[17px] sm:leading-8">
                           <?= $post['text'] ?>
                         </div>
                         <div class="mt-6 flex items-center gap-8">
@@ -173,8 +173,8 @@ $suggestions = [
                         </div>
                       </div>
                     </div>
-                    <div class="ml-8 flex flex-col items-end">
-                      <img loading="lazy" src="<?= htmlspecialchars($post['image']) ?>" alt="" class="w-47.5 h-30 rounded-xl object-cover" />
+                    <div class="w-full sm:ml-4 sm:w-auto sm:shrink-0 lg:ml-8">
+                      <img loading="lazy" src="<?= htmlspecialchars($post['image']) ?>" alt="" class="h-auto max-h-60 w-full rounded-xl object-cover sm:h-30 sm:w-47.5" />
                     </div>
                   </div>
                 <?php endforeach; ?>
@@ -185,7 +185,7 @@ $suggestions = [
 
         <!-- TAB CONTENT: KOMUNITAS SAYA -->
         <div id="tab-saya" class="tab-content hidden flex-col gap-8">
-          <div class="flex items-center justify-between gap-6">
+          <div class="flex flex-col items-stretch justify-between gap-3 sm:flex-row sm:items-center sm:gap-6">
             <div class="relative flex-1">
               <input id="myCommunitySearchInput" placeholder="Cari komunitas saya..." class="h-13 w-full rounded-xl border border-[#D0D5DD] pl-10 pr-10 text-[15px] outline-none" />
               <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">🔍</span>
@@ -193,7 +193,7 @@ $suggestions = [
             <button
               id="openCreateCommunityModalBtnSecondary"
               type="button"
-              class="flex h-13 items-center gap-2 rounded-xl border border-[#11773D] bg-white px-6 text-[15px] font-semibold text-[#11773D]">
+              class="flex h-13 w-full shrink-0 items-center justify-center gap-2 rounded-xl border border-[#11773D] bg-white px-4 text-[15px] font-semibold text-[#11773D] sm:w-auto sm:px-6">
               ➕ Buat Komunitas
             </button>
           </div>
@@ -213,23 +213,23 @@ $suggestions = [
               <div class="flex flex-col gap-4">
                 <?php foreach ($myCommunitiesJoined as $item): ?>
                   <div
-                    class="community-card flex items-center justify-between border-b border-[#EAECF0] py-5"
+                    class="community-card flex flex-col items-stretch justify-between gap-4 border-b border-[#EAECF0] py-5 sm:flex-row sm:items-center"
                     data-search="<?= htmlspecialchars(strtolower((string) ($item['title'] ?? '') . ' ' . ($item['desc'] ?? '') . ' ' . ($item['city'] ?? ''))) ?>"
                     data-title="<?= htmlspecialchars(strtolower((string) ($item['title'] ?? ''))) ?>"
                     data-location="<?= htmlspecialchars(strtolower((string) ($item['city'] ?? 'indonesia'))) ?>">
-                    <div class="flex flex-1 items-center gap-5">
+                    <div class="flex min-w-0 flex-1 items-center gap-4 sm:gap-5">
                       <div class="flex h-18.5 w-18.5 items-center justify-center rounded-full bg-[#EEF4EC]">
                         <img loading="lazy" src="<?= htmlspecialchars($item['image']) ?>" alt="" class="w-17 h-17 object-contain" />
                       </div>
                       <div>
-                        <h3 class="text-[24px] font-semibold text-[#101828]"><?= htmlspecialchars($item['title']) ?></h3>
+                        <h3 class="break-words text-xl font-semibold text-[#101828] sm:text-[24px]"><?= htmlspecialchars($item['title']) ?></h3>
                         <p class="mt-1 max-w-90 text-[15px] leading-7 text-[#667085]"><?= htmlspecialchars($item['desc']) ?></p>
                         <div class="mt-2 flex items-center gap-2 text-[14px] text-[#667085]">
                           📅 <?= htmlspecialchars($item['date']) ?>
                         </div>
                       </div>
                     </div>
-                    <div class="mr-12 flex gap-14">
+                    <div class="flex justify-around gap-6 sm:mr-4 sm:justify-start sm:gap-8 lg:mr-12 lg:gap-14">
                       <div class="text-center">
                         <h4 class="text-[30px] font-semibold leading-none text-[#11773D]"><?= htmlspecialchars($item['members']) ?></h4>
                         <p class="mt-2 text-[15px] text-[#667085]">Anggota</p>
@@ -239,7 +239,7 @@ $suggestions = [
                         <p class="mt-2 text-[15px] text-[#667085]">Postingan</p>
                       </div>
                     </div>
-                    <div class="flex items-center gap-6">
+                    <div class="flex items-center gap-6 sm:shrink-0">
                       <a href="/dashboard/komunitas/detail?id=<?= urlencode((string) ($item['id'] ?? '')) ?>" class="flex h-11.5 items-center gap-2 rounded-xl border border-[#11773D] bg-white px-5 text-[15px] font-semibold text-[#11773D] transition hover:bg-[#11773D] hover:text-white">
                         👀 Lihat
                       </a>
@@ -263,24 +263,24 @@ $suggestions = [
               <div class="flex flex-col gap-4">
                 <?php foreach ($myCommunitiesOwned as $item): ?>
                   <div
-                    class="community-card flex items-center justify-between border-b border-[#EAECF0] py-5"
+                    class="community-card flex flex-col items-stretch justify-between gap-4 border-b border-[#EAECF0] py-5 sm:flex-row sm:items-center"
                     data-search="<?= htmlspecialchars(strtolower((string) ($item['title'] ?? '') . ' ' . ($item['desc'] ?? '') . ' ' . ($item['city'] ?? ''))) ?>"
                     data-title="<?= htmlspecialchars(strtolower((string) ($item['title'] ?? ''))) ?>"
                     data-location="<?= htmlspecialchars(strtolower((string) ($item['city'] ?? 'indonesia'))) ?>">
-                    <div class="flex flex-1 items-center gap-5">
+                    <div class="flex min-w-0 flex-1 items-center gap-4 sm:gap-5">
                       <div class="flex h-18.5 w-18.5 items-center justify-center rounded-full bg-[#EEF4EC]">
                         <img loading="lazy" src="<?= htmlspecialchars($item['image']) ?>" alt="" class="w-17 h-17 object-contain" />
                       </div>
                       <div>
                         <div class="flex items-center gap-2">
-                          <h3 class="text-[24px] font-semibold text-[#101828]"><?= htmlspecialchars($item['title']) ?></h3>
+                          <h3 class="break-words text-xl font-semibold text-[#101828] sm:text-[24px]"><?= htmlspecialchars($item['title']) ?></h3>
                           <span class="rounded-full bg-[#E8F5E9] px-3 py-1 text-xs font-bold text-[#11773D]">Pemilik</span>
                         </div>
                         <p class="mt-1 max-w-90 text-[15px] leading-7 text-[#667085]"><?= htmlspecialchars($item['desc']) ?></p>
                         <div class="mt-2 flex items-center gap-2 text-[14px] text-[#667085]">📅 <?= htmlspecialchars($item['date']) ?></div>
                       </div>
                     </div>
-                    <div class="mr-12 flex gap-14">
+                    <div class="flex justify-around gap-6 sm:mr-4 sm:justify-start sm:gap-8 lg:mr-12 lg:gap-14">
                       <div class="text-center">
                         <h4 class="text-[30px] font-semibold leading-none text-[#11773D]"><?= htmlspecialchars($item['members']) ?></h4>
                         <p class="mt-2 text-[15px] text-[#667085]">Anggota</p>
@@ -290,7 +290,7 @@ $suggestions = [
                         <p class="mt-2 text-[15px] text-[#667085]">Postingan</p>
                       </div>
                     </div>
-                    <div class="flex items-center gap-6">
+                    <div class="flex items-center gap-6 sm:shrink-0">
                       <a href="/dashboard/komunitas/detail?id=<?= urlencode((string) ($item['id'] ?? '')) ?>" class="flex h-11.5 items-center gap-2 rounded-xl border border-[#11773D] bg-[#11773D] px-5 text-[15px] font-semibold text-white transition hover:bg-[#0E6634]">
                         ⚙️ Kelola
                       </a>
@@ -350,16 +350,16 @@ $suggestions = [
                 <?php foreach ($discoverCommunities as $disc): ?>
                   <?php $isJoined = !empty($disc['id']) && isset($joinedCommunityLookup[(string) $disc['id']]); ?>
                   <div
-                    class="community-card flex items-center justify-between rounded-[20px] border border-[#EAECF0] px-6 py-6"
+                    class="community-card flex flex-col items-stretch justify-between gap-4 rounded-[20px] border border-[#EAECF0] px-4 py-5 sm:flex-row sm:items-center sm:px-6 sm:py-6"
                     data-search="<?= htmlspecialchars(strtolower((string) ($disc['title'] ?? '') . ' ' . ($disc['desc'] ?? '') . ' ' . ($disc['loc'] ?? '') . ' ' . ($disc['tag'] ?? ''))) ?>"
                     data-title="<?= htmlspecialchars(strtolower((string) ($disc['title'] ?? ''))) ?>"
                     data-tag="<?= htmlspecialchars(strtolower((string) ($disc['tag'] ?? 'lingkungan'))) ?>"
                     data-location="<?= htmlspecialchars(strtolower((string) ($disc['loc'] ?? 'indonesia'))) ?>">
-                    <div class="flex flex-1 items-center gap-6">
+                    <div class="flex min-w-0 flex-1 items-center gap-4 sm:gap-6">
                       <div class="flex h-20.5 w-20.5 items-center justify-center rounded-full bg-[#EEF4EC]">
                         <img loading="lazy" src="<?= htmlspecialchars($disc['image']) ?>" alt="" class="w-18.5 h-18.5 object-contain" />
                       </div>
-                      <div class="max-w-107.5">
+                      <div class="min-w-0 max-w-107.5">
                         <div class="flex items-center gap-2">
                           <h3 class="text-[20px] font-semibold text-[#101828]"><?= htmlspecialchars($disc['title']) ?></h3>
                           <span class="text-[#16B364]">✓</span>
@@ -375,7 +375,7 @@ $suggestions = [
                         </div>
                       </div>
                     </div>
-                    <div class="mr-8 flex items-center gap-12">
+                    <div class="flex flex-wrap items-center justify-around gap-5 sm:mr-4 sm:justify-start sm:gap-8 lg:mr-8 lg:gap-12">
                       <div class="text-center">
                         <span class="text-[25px] font-semibold text-[#101828]"><?= htmlspecialchars($disc['members']) ?></span>
                         <p class="mt-2 text-[15px] text-[#667085]">Anggota</p>
@@ -386,7 +386,7 @@ $suggestions = [
                       </div>
                       <button
                         type="button"
-                        class="join-community-btn flex h-12 items-center rounded-xl border border-[#11773D] px-7 text-[15px] font-semibold text-[#11773D] transition hover:bg-[#11773D] hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+                        class="join-community-btn flex h-12 items-center justify-center rounded-xl border border-[#11773D] px-5 text-[15px] font-semibold text-[#11773D] transition hover:bg-[#11773D] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 sm:px-7"
                         data-community-id="<?= htmlspecialchars((string) ($disc['id'] ?? '')) ?>"
                         data-joined="<?= $isJoined ? '1' : '0' ?>"
                         <?= empty($disc['id'] ?? '') ? 'disabled' : '' ?>>
@@ -404,23 +404,23 @@ $suggestions = [
 
     <!-- Right Column (Span 1) -->
     <div class="lg:col-span-1 flex flex-col gap-6">
-      <div class="rounded-[28px] bg-white p-8 shadow-sm">
+      <div class="rounded-[28px] bg-white p-4 shadow-sm sm:p-8">
         <div class="mb-8 flex items-center justify-between">
           <h3 class="text-[24px] font-semibold text-[#101828]">Ringkasan Komunitas</h3>
         </div>
         <div class="grid grid-cols-2">
-          <div class="pr-10">
+          <div class="min-w-0 pr-3 sm:pr-10">
             <p class="text-[16px] font-medium text-[#475467]">Komunitas Bergabung</p>
             <div class="mt-6 flex items-center gap-3">
-              <span class="text-[42px] font-semibold leading-none text-[#11773D]">
+              <span class="text-3xl font-semibold leading-none text-[#11773D] sm:text-[42px]">
                 <?= number_format((int) ($communitySummary['joined_count'] ?? 0), 0, ',', '.') ?>
               </span>
             </div>
           </div>
-          <div class="relative pl-10">
+          <div class="relative min-w-0 pl-3 sm:pl-10">
             <p class="text-[16px] font-medium text-[#475467]">Total Anggota</p>
             <div class="mt-6 flex items-center gap-3">
-              <span class="text-[42px] font-semibold leading-none text-[#11773D]">
+              <span class="text-3xl font-semibold leading-none text-[#11773D] sm:text-[42px]">
                 <?= number_format((int) ($communitySummary['total_members'] ?? 0), 0, ',', '.') ?>
               </span>
             </div>
@@ -503,7 +503,7 @@ $suggestions = [
 </div>
 
 <div id="createCommunityModal" class="fixed inset-0 z-999 hidden items-center justify-center bg-black/40 p-6 backdrop-blur-sm">
-  <div class="w-full max-w-2xl rounded-[28px] bg-white p-8 shadow-2xl">
+  <div class="max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-[28px] bg-white p-5 shadow-2xl sm:p-8">
     <div class="mb-6 flex items-center justify-between">
       <div>
         <h2 class="text-2xl font-bold text-gray-900">Buat Komunitas Baru</h2>

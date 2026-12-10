@@ -83,9 +83,9 @@ $headerConfig = [
 $currentConfig = $headerConfig[$pathname] ?? $headerConfig['/dashboard'];
 ?>
 
-<header class="rounded-3xl sticky top-0 bg-inherit flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-8 z-999" <?php if (!empty($currentConfig['src'])) ?> style="background-image: url(<?php echo htmlspecialchars($currentConfig['src']) ?>); background-size: 50%; background-repeat:no-repeat;background-position: center;">
+<header class="rounded-3xl sticky top-0 bg-inherit flex flex-col lg:flex-row lg:items-center justify-between gap-4 p-4 sm:p-6 lg:p-8 z-30 lg:z-999" <?php if (!empty($currentConfig['src'])) ?> style="background-image: url(<?php echo htmlspecialchars($currentConfig['src']) ?>); background-size: 50%; background-repeat:no-repeat;background-position: center;">
   <div class="lg:w-1/2 z-10 w-full">
-    <h1 class="mb-2 text-3xl font-bold"><?= htmlspecialchars($currentConfig['title']) ?></h1>
+    <h1 class="mb-2 text-2xl font-bold sm:text-3xl"><?= htmlspecialchars($currentConfig['title']) ?></h1>
 
     <?php if (!empty($currentConfig['subtitle'])): ?>
       <h2 class="mb-2 text-xl font-bold"><?= htmlspecialchars($currentConfig['subtitle']) ?></h2>
@@ -105,7 +105,20 @@ $currentConfig = $headerConfig[$pathname] ?? $headerConfig['/dashboard'];
     <?php endif; ?> -->
   </div>
 
-  <div class="z-10 hidden items-center place-self-start gap-6 lg:flex">
+  <div class="z-10 flex w-full items-center justify-between gap-3 lg:w-auto lg:justify-start lg:place-self-start lg:gap-6">
+    <button
+      id="mobileSidebarOpenBtn"
+      type="button"
+      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-white text-[#11773D] lg:hidden"
+      aria-label="Buka menu navigasi"
+      aria-controls="dashboardSidebar"
+      aria-expanded="false">
+      <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+      </svg>
+    </button>
+
+    <div class="flex items-center gap-3 sm:gap-6">
     <!-- Notification -->
     <div class="relative" id="notificationDropdownContainer">
       <button
@@ -124,7 +137,7 @@ $currentConfig = $headerConfig[$pathname] ?? $headerConfig['/dashboard'];
 
       <div
         id="notificationMenu"
-        class="hidden absolute right-0 mt-3 w-97.5 overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-[0_12px_40px_rgba(17,119,61,0.12)] z-50">
+        class="hidden absolute right-0 mt-3 w-[min(90vw,24rem)] overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-[0_12px_40px_rgba(17,119,61,0.12)] z-50 lg:w-97.5">
         <div class="sticky top-0">
           <div class="flex items-center justify-between border-b border-gray-100 bg-[#F3FAF5] px-4 py-3">
             <div class="text-[15px] font-bold text-gray-800">
@@ -205,7 +218,7 @@ $currentConfig = $headerConfig[$pathname] ?? $headerConfig['/dashboard'];
           alt="Profile"
           class="h-10 w-10 rounded-full object-cover" />
 
-        <div class="text-right">
+        <div class="hidden text-right sm:block">
           <div class="text-center text-[18px] font-bold">
             <?= htmlspecialchars($fullName) ?>
           </div>
@@ -294,6 +307,7 @@ $currentConfig = $headerConfig[$pathname] ?? $headerConfig['/dashboard'];
           </a>
         </div>
       </div>
+    </div>
     </div>
   </div>
 </header>
