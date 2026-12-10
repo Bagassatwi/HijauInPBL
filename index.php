@@ -11,8 +11,6 @@ if (is_file($fullPath) && pathinfo($fullPath, PATHINFO_EXTENSION) === 'php') {
   chdir(dirname($fullPath));
   require $fullPath;
   exit;
-} else if (pathinfo($fullPath, PATHINFO_EXTENSION) !== 'php') {
-  return false;
 }
 if ($path == '/') {
   require APP_DIR . '/landpage/index.php';
