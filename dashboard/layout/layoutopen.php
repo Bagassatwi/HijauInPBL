@@ -42,8 +42,8 @@ $notifications = getNotifications($userProfiles['id'] ?? '');
   <button
     id="mobileSidebarBackdrop"
     type="button"
-    class="fixed inset-0 z-40 hidden bg-black/40 lg:hidden"
+    class="bg-black/40 lg:hidden z-997 fixed inset-0 hidden"
     aria-label="Tutup menu navigasi"></button>
   <?php include __DIR__ . '/components/header.php'; ?>
 
-  <main class="lg:p-8 min-w-0 flex-1 w-full p-4 pt-0 sm:p-6 sm:pt-0 overflow-x-hidden">
+  <main class="lg:p-8 sm:p-6 sm:pt-0 flex-1 w-full min-w-0 p-4 pt-0 overflow-x-hidden">

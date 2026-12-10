@@ -11,17 +11,19 @@ if (is_file($fullPath) && pathinfo($fullPath, PATHINFO_EXTENSION) === 'php') {
   chdir(dirname($fullPath));
   require $fullPath;
   exit;
+} else if (pathinfo($fullPath, PATHINFO_EXTENSION) !== 'php') {
+  return false;
 }
 if ($path == '/') {
   require APP_DIR . '/landpage/index.php';
   exit;
 }
-if (is_file($fullPath . '.php')) {
-  $target = $fullPath . '.php';
-  chdir(dirname($target));
-  require $target;
-  exit;
-}
+// if (is_file($fullPath . '.php')) {
+//   $target = $fullPath . '.php';
+//   chdir(dirname($target));
+//   require $target;
+//   exit;
+// }
 if (is_dir($fullPath) && is_file($fullPath . '/index.php')) {
   $target = $fullPath . '/index.php';
   chdir(dirname($target));

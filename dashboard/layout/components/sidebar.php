@@ -123,9 +123,9 @@ $navItems = $isAdmin ? [
 
 <aside
   id="dashboardSidebar"
-  class="invisible fixed inset-y-0 left-0 z-50 flex h-dvh w-72 -translate-x-full flex-col overflow-y-auto border-r border-gray-100 bg-white transition-transform duration-200 lg:visible lg:sticky lg:top-0 lg:z-10 lg:row-span-2 lg:h-screen lg:w-auto lg:max-w-70 lg:translate-x-0">
+  class="h-dvh w-72 lg:visible lg:sticky lg:top-0 lg:z-10 lg:row-span-2 lg:h-screen lg:w-auto lg:max-w-70 lg:translate-x-0 z-998 fixed inset-y-0 left-0 flex flex-col invisible overflow-y-auto transition-transform duration-200 -translate-x-full bg-white border-r border-gray-100">
   <div class="flex items-center gap-4 px-6 py-5 mt-4">
-    <img loading="lazy" src="/assets/dashboard/logo.webp" alt="HijauIn Logo" class="h-13 w-13 object-contain shrink-0" />
+    <img loading="lazy" src="/assets/dashboard/logo.webp" alt="HijauIn Logo" class="h-13 w-13 shrink-0 object-contain" />
     <div>
       <h1 class="text-[24px] font-bold leading-none tracking-tight">
         <span class="text-[#0B0F1F]">Hijau</span><span class="text-[#11773D]">In</span>
@@ -148,7 +148,7 @@ $navItems = $isAdmin ? [
       }
       ?>
       <a href="<?= htmlspecialchars($item['path']) ?>"
-        class="flex h-[60px] items-center gap-4 rounded-2xl px-5 transition-all duration-200 <?= $isActive ? 'bg-[#F1F8F3] text-[#11773D]' : 'text-[#344054] hover:bg-[#F8FAF8]' ?>">
+        class="flex h-15 items-center gap-4 rounded-2xl px-5 transition-all duration-200 <?= $isActive ? 'bg-[#F1F8F3] text-[#11773D]' : 'text-[#344054] hover:bg-[#F8FAF8]' ?>">
         <div class="<?= $isActive ? 'text-[#11773D]' : 'text-[#2BA24C]' ?>">
           <?= $item['icon'] ?>
         </div>
@@ -159,7 +159,7 @@ $navItems = $isAdmin ? [
 
   <!-- Promo Box -->
   <div
-    class="bg-gradient-to-b from-[#F1F8F3] to-white rounded-2xl relative p-4 mx-4 overflow-hidden text-center border border-gray-100">
+    class="bg-linear-to-b from-[#F1F8F3] to-white rounded-2xl relative p-4 mx-4 overflow-hidden text-center border border-gray-100">
     <h3 class="text-[#0B0F1F] relative z-10 mb-2 text-base font-bold">
       Ayo terus jaga bumi! 🌍
     </h3>
