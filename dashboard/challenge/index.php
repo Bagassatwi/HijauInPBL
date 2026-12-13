@@ -2,6 +2,7 @@
 require_once APP_DIR . '/dashboard/layout/layoutopen.php';
 require_once APP_DIR . '/utils/connection.php';
 require_once __DIR__ . '/services/challenge.php';
+require_once APP_DIR . '/utils/supabaseHelper.php';
 
 $userId = $_SESSION['user']['id'] ?? null;
 if (!$userId) {
@@ -71,32 +72,39 @@ $normalizeBadgeKey = function (string $value): string {
   return trim($normalized);
 };
 
-$challengeRowsStmt = $pdo->prepare("
-  SELECT
-    ch.id AS challenge_id,
-    ch.title,
-    ch.description,
-    ch.image,
-    ch.duration,
-    ch.reward_point,
-    ch.reward_badge,
-    rb.name AS reward_badge_name,
-    rb.image AS reward_badge_image,
-    ch.tag,
-    uc.progress,
-    uc.target,
-    uc.status,
-    uc.joined_at,
-    uc.completed_at
-  FROM public.challenges ch
-  LEFT JOIN public.badges rb ON rb.id = ch.reward_badge
-  LEFT JOIN public.user_challenges uc
-    ON uc.challenge_id = ch.id
-   AND uc.user_id = :user_id
-  ORDER BY ch.created_at DESC, uc.joined_at DESC
-");
-$challengeRowsStmt->execute([':user_id' => $userId]);
-$challengeRows = $challengeRowsStmt->fetchAll(PDO::FETCH_ASSOC);
+// $challengeRowsStmt = $pdo->prepare("
+//   SELECT
+//     ch.id AS challenge_id,
+//     ch.title,
+//     ch.description,
+//     ch.image,
+//     ch.duration,
+//     ch.reward_point,
+//     ch.reward_badge,
+//     rb.name AS reward_badge_name,
+//     rb.image AS reward_badge_image,
+//     ch.tag,
+//     uc.progress,
+//     uc.target,
+//     uc.status,
+//     uc.joined_at,
+//     uc.completed_at
+//   FROM public.challenges ch
+//   LEFT JOIN public.badges rb ON rb.id = ch.reward_badge
+//   LEFT JOIN public.user_challenges uc
+//     ON uc.challenge_id = ch.id
+//    AND uc.user_id = :user_id
+//   ORDER BY ch.created_at DESC, uc.joined_at DESC
+// ");
+$challengeResponse = supabaseRequestRPC('f_get_challenges_with_user_progress', HttpMethod::Get, [
+  'p_user_id' => (string) $userId,
+]);
+$challengeRows = [];
+foreach ($challengeResponse as $challengeRow) {
+  $challengeRows[] = array_merge($challengeRow, [
+    'challenge_id' => $challengeRow['id'],
+  ]);
+}
 
 $activeChallenges = [];
 $allChallenges = [];
@@ -179,21 +187,35 @@ if (empty($completedChallenges) && !empty($allChallenges)) {
 
 $featuredChallenge = $activeChallenges[0] ?? null;
 
-$weeklyChartStmt = $pdo->prepare("
-  WITH last7 AS (
-    SELECT generate_series(CURRENT_DATE - INTERVAL '6 days', CURRENT_DATE, INTERVAL '1 day')::date AS activity_day
-  )
-  SELECT
-    last7.activity_day AS day,
-    COALESCE(SUM(e.point), 0) AS value
-  FROM last7
-  LEFT JOIN public.eco_actions e
-    ON e.user_id = :user_id AND e.activity_date::date = last7.activity_day
-  GROUP BY last7.activity_day
-  ORDER BY last7.activity_day ASC
-");
-$weeklyChartStmt->execute([':user_id' => $userId]);
-$weeklyRows = $weeklyChartStmt->fetchAll(PDO::FETCH_ASSOC);
+// $weeklyChartStmt = $pdo->prepare("
+//   WITH last7 AS (
+//     SELECT generate_series(CURRENT_DATE - INTERVAL '6 days', CURRENT_DATE, INTERVAL '1 day')::date AS activity_day
+//   )
+//   SELECT
+//     last7.activity_day AS day,
+//     COALESCE(SUM(e.point), 0) AS value
+//   FROM last7
+//   LEFT JOIN public.eco_actions e
+//     ON e.user_id = :user_id AND e.activity_date::date = last7.activity_day
+//   GROUP BY last7.activity_day
+//   ORDER BY last7.activity_day ASC
+// ");
+$chartStart = new DateTimeImmutable('today -6 days');
+$chartEnd = new DateTimeImmutable('tomorrow');
+$weeklyActivityRows = supabaseRequest('eco_actions', HttpMethod::Get, [
+  'select' => 'point,activity_date',
+  'user_id' => EQUALS((string) $userId),
+  'activity_date' => GREATER_THAN_OR_EQUAL($chartStart->format('Y-m-d 00:00:00')),
+  'and' => '(activity_date.lt.' . $chartEnd->format('Y-m-d 00:00:00') . ')',
+]);
+$weeklyPointsByDay = [];
+foreach ($weeklyActivityRows as $activity) {
+  if (empty($activity['activity_date'])) {
+    continue;
+  }
+  $activityDay = date('Y-m-d', strtotime((string) $activity['activity_date']));
+  $weeklyPointsByDay[$activityDay] = ($weeklyPointsByDay[$activityDay] ?? 0) + (int) ($activity['point'] ?? 0);
+}
 
 $weeklyChartData = [];
 $dayMap = [
@@ -206,42 +228,28 @@ $dayMap = [
   'Sun' => 'Min',
 ];
 
-foreach ($weeklyRows as $row) {
-  $dayText = $row['day'] ?? null;
+for ($dayOffset = 0; $dayOffset < 7; $dayOffset++) {
+  $date = $chartStart->modify('+' . $dayOffset . ' days');
   $weeklyChartData[] = [
-    'day' => $dayMap[date('D', strtotime((string) $dayText))] ?? 'Sen',
-    'value' => (int) ($row['value'] ?? 0),
+    'day' => $dayMap[$date->format('D')] ?? 'Sen',
+    'value' => $weeklyPointsByDay[$date->format('Y-m-d')] ?? 0,
   ];
 }
-
-if (count($weeklyChartData) < 7) {
-  $cursor = new DateTimeImmutable('-6 days');
-  $filledData = [];
-  foreach ($weeklyChartData as $item) {
-    $filledData[] = $item;
-    $cursor = $cursor->modify('+1 day');
-  }
-
-  while (count($filledData) < 7) {
-    $filledData[] = [
-      'day' => $dayMap[$cursor->format('D')] ?? $cursor->format('D'),
-      'value' => 0,
-    ];
-    $cursor = $cursor->modify('+1 day');
-  }
-  $weeklyChartData = $filledData;
-}
-
-$userBadgeStmt = $pdo->prepare("
-  SELECT b.name, b.image
-  FROM public.user_badges ub
-  JOIN public.badges b ON b.id = ub.badge_id
-  WHERE ub.user_id = :user_id
-  ORDER BY ub.earned_at DESC
-  LIMIT 4
-");
-$userBadgeStmt->execute([':user_id' => $userId]);
-$userBadges = $userBadgeStmt->fetchAll(PDO::FETCH_ASSOC);
+// $userBadgeStmt = $pdo->prepare("
+//   SELECT b.name, b.image
+//   FROM public.user_badges ub
+//   JOIN public.badges b ON b.id = ub.badge_id
+//   WHERE ub.user_id = :user_id
+//   ORDER BY ub.earned_at DESC
+//   LIMIT 4
+// ");
+$userBadgeRows = supabaseRequestRPC('f_get_user_badges', HttpMethod::Get, [
+  'p_user_id' => (string) $userId,
+  'p_limit' => 4,
+]);
+$userBadges = array_map(function (array $row): array {
+  return ['name' => $row['name'] ?? null, 'image' => $row['image'] ?? null];
+}, $userBadgeRows);
 
 if (empty($userBadges)) {
   $userBadges = [

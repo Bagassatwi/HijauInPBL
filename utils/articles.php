@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/connection.php';
+require APP_DIR . '/utils/supabaseHelper.php';
 if (session_status() === PHP_SESSION_NONE) {
   session_start();
 }
@@ -12,11 +13,13 @@ function normalizeArticleSlug(string $value): string {
 }
 
 function fetchArticleCategories(): array {
-  global $pdo;
-
   try {
-    $stmt = $pdo->query('SELECT id, name, icon, created_at FROM public.article_category ORDER BY created_at DESC');
-    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    // $stmt = $pdo->query('SELECT id, name, icon, created_at FROM public.article_category ORDER BY created_at DESC'); 
+    $sb_result = supabaseRequest('article_category', HttpMethod::Get, [
+      'select' => "*",
+      'order' => ORDER('created_at')
+    ]);
+    return $sb_result;
   } catch (Throwable $e) {
     return [];
   }
@@ -26,7 +29,7 @@ function fetchArticles(): array {
   global $pdo;
 
   try {
-    $stmt = $pdo->query('SELECT a.id, a.title, a.slug, a.thumbnail, a.summary, a.content, a.author, a.read_time, a.created_at, c.name AS category_name, c.icon AS category_icon FROM public.articles a LEFT JOIN public.article_category c ON c.id = a.article_category_id ORDER BY a.created_at DESC');
+    $stmt = $pdo->query('SELECT * from v_fetcharticles');
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
   } catch (Throwable $e) {
     return [];

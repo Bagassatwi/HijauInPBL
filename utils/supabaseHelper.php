@@ -7,19 +7,13 @@ enum HttpMethod: string {
   case Delete = 'DELETE';
 }
 
-function supabaseRequest(string $endpoint, HttpMethod $method, array $params, $body = null) {
-  $envFile = dirname(__DIR__) . DIRECTORY_SEPARATOR . '.env';
-  $env = [];
-  if (file_exists($envFile)) {
-    $env = parse_ini_file($envFile);
-    foreach ($env as $key => $value) {
-      putenv($key . '=' . $value);
-    }
-  } else {
-    $env = getenv();
-    $_ENV = [...$_ENV, ...$env];
-  }
-  $url = getenv('PROJECT_URL') . '/rest/v1/' . $endpoint . '?' . http_build_query($params);
+enum Prefers: string {
+  case upsert = 'resolution=merge-duplicates';
+  case represent = 'return=representation';
+}
+
+function supabaseRequestRPC(string $funcName, HttpMethod $method, ?array $params, $body = null) {
+  $url = getenv('PROJECT_URL') . '/rest/v1/rpc/' . $funcName . '?' . http_build_query($params);
   $apiKey = getenv('SUPABASE_SERVICE_ROLE_KEY');
 
   $ch = curl_init($url);
@@ -33,15 +27,37 @@ function supabaseRequest(string $endpoint, HttpMethod $method, array $params, $b
       'Content-Type: application/json',
       'Prefer: return=representation'
     ],
-    CURLOPT_CAINFO => __DIR__ . '/../cacert-2026-09-25.pem'
+    CURLOPT_CAINFO => APP_DIR . '/cacert-2026-09-25.pem'
   ]);
   if ($body !== null) {
     curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($body));
   }
 
   $response = curl_exec($ch);
-  echo $url;
-  file_put_contents('./debug.log', $response);
+  return json_decode($response, true);
+}
+function supabaseRequest(string $endpoint, HttpMethod $method, array $params, $body = null, ?Prefers $prefer = Prefers::represent) {
+  $url = getenv('PROJECT_URL') . '/rest/v1/' . $endpoint . '?' . http_build_query($params);
+  $apiKey = getenv('SUPABASE_SERVICE_ROLE_KEY');
+
+  $ch = curl_init($url);
+
+  curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_CUSTOMREQUEST => $method->value,
+    CURLOPT_HTTPHEADER => [
+      'apikey: ' . $apiKey,
+      'Authorization: Bearer ' . $apiKey,
+      'Content-Type: application/json',
+      "Prefer: " . $prefer->value
+    ],
+    CURLOPT_CAINFO => APP_DIR . '/cacert-2026-09-25.pem'
+  ]);
+  if ($body !== null) {
+    curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($body));
+  }
+
+  $response = curl_exec($ch);
   return json_decode($response, true);
 }
 
@@ -90,6 +106,9 @@ function PHRASE_FULL_TEXT_SEARCH(string $value) {
 }
 function NOT_FILTER(string $filter) {
   return 'not.' . $filter;
+}
+function ORDER(string $column, string $order = "desc") {
+  return _supabaseFilter($column, $order);
 }
 
 function _supabaseFilter(string $operator, string $value): string {

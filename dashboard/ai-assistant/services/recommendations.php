@@ -1,6 +1,7 @@
 <?php
 
 require_once APP_DIR . '/utils/connection.php';
+require_once APP_DIR . '/utils/supabaseHelper.php';
 if (session_status() === PHP_SESSION_NONE) {
   session_start();
 }
@@ -17,19 +18,11 @@ if (!$userId) {
   exit;
 }
 
-function getRecentEcoActions(PDO $pdo, string $userId): array {
-  $stmt = $pdo->prepare("
-    SELECT e.title, e.description, e.point, e.activity_date, e.co2_saved, e.water_saved, e.energy_saved,
-           c.name AS category_name
-    FROM public.eco_actions e
-    LEFT JOIN public.categories c ON c.id = e.category_id
-    WHERE e.user_id = :user_id
-    ORDER BY e.activity_date DESC NULLS LAST, e.created_at DESC
-    LIMIT 10
-  ");
-
-  $stmt->execute([':user_id' => $userId]);
-  return $stmt->fetchAll(PDO::FETCH_ASSOC) ?: [];
+function getRecentEcoActions(string $userId): array {
+  $response = supabaseRequestRPC('f_get_recent_eco_actions_with_category', HttpMethod::Get, [
+    'p_user_id' => $userId,
+  ]);
+  return $response;
 }
 
 function normalizeRecommendationArray(array $recommendations): array {
@@ -79,7 +72,7 @@ function getRecommendationFallback(): array {
 }
 
 try {
-  $recentActions = getRecentEcoActions($pdo, $userId);
+  $recentActions = getRecentEcoActions($userId);
 
   $fallback = getRecommendationFallback();
   if (empty($recentActions)) {
@@ -129,7 +122,6 @@ try {
 
   $response = curl_exec($ch);
   $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-  curl_close($ch);
 
   if ($httpCode >= 400 || !$response) {
     throw new Exception('Gemini recommendation error');

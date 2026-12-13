@@ -1,50 +1,46 @@
 <?php
 require_once APP_DIR . '/utils/connection.php';
+require_once APP_DIR . '/utils/supabaseHelper.php';
 
 function syncChallengeProgress(PDO $pdo, string $userId): array {
   $synced = [];
 
-  $stmt = $pdo->prepare("
-    SELECT uc.id, uc.challenge_id, uc.progress, uc.target, uc.status,
-           uc.reward_claimed, uc.joined_at, ch.duration, ch.reward_point,
-           ch.reward_badge, rb.name AS reward_badge_name,
-           ch.tag, ch.title, ch.description
-    FROM public.user_challenges uc
-    JOIN public.challenges ch ON ch.id = uc.challenge_id
-    LEFT JOIN public.badges rb ON rb.id = ch.reward_badge
-    WHERE uc.user_id = :user_id
-      AND uc.status = 'active'
-  ");
-  $stmt->execute([':user_id' => $userId]);
-  $active = $stmt->fetchAll(PDO::FETCH_ASSOC);
+  $activeRows = supabaseRequestRPC('f_get_active_challenges_with_badges', HttpMethod::Get, [
+    'p_user_id' => $userId,
+  ]);
+  $active = $activeRows;
 
   foreach ($active as $challenge) {
     $target = max(1, (int)($challenge['target'] ?? $challenge['duration'] ?? 30));
     $tag = strtolower(trim((string)($challenge['tag'] ?? '')));
     $title = strtolower(trim((string)($challenge['title'] ?? '')));
 
-    $sql = "
-      SELECT COUNT(DISTINCT activity_date::date) AS progress
-      FROM public.eco_actions ea
-      LEFT JOIN public.categories c ON c.id = ea.category_id
-      WHERE ea.user_id = :user_id
-        AND ea.status = 'verified'
-        AND ea.activity_date >= :joined_at
-        AND (
-          (:tag = '' OR LOWER(COALESCE(c.name, '')) = :tag)
-          OR (:title = '' OR LOWER(COALESCE(ea.title, '')) LIKE '%' || :title || '%')
-          OR (:tag = '' OR LOWER(COALESCE(ea.description, '')) LIKE '%' || :tag || '%')
-        )
-    ";
+    $activityRows = [];
+    if (!empty($challenge['joined_at'])) {
+      $activityRows = supabaseRequestRPC('f_get_challenge_progress_activities', HttpMethod::Get, [
+        'p_user_id' => $userId,
+        'p_since' => (string) $challenge['joined_at'],
+        'p_status' => 'verified',
+      ]);
+    }
 
-    $progressStmt = $pdo->prepare($sql);
-    $progressStmt->execute([
-      ':user_id' => $userId,
-      ':joined_at' => $challenge['joined_at'],
-      ':tag' => $tag,
-      ':title' => $title,
-    ]);
-    $progress = min($target, (int)$progressStmt->fetchColumn());
+    $progressDays = [];
+    foreach ($activityRows as $activity) {
+      $categoryName = strtolower((string) ($activity['category_name'] ?? ''));
+      $activityTitle = strtolower((string) ($activity['title'] ?? ''));
+      $activityDescription = strtolower((string) ($activity['description'] ?? ''));
+      $matchesChallenge = $tag === ''
+        || $categoryName === $tag
+        || $title === ''
+        || str_contains($activityTitle, $title)
+        || str_contains($activityDescription, $tag);
+      $activityDate = $activity['activity_date'] ?? null;
+
+      if ($matchesChallenge && $activityDate) {
+        $progressDays[date('Y-m-d', strtotime((string) $activityDate))] = true;
+      }
+    }
+    $progress = min($target, count($progressDays));
 
     $completed = $progress >= $target;
 

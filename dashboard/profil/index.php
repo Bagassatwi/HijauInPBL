@@ -1,6 +1,7 @@
 <?php
 require_once APP_DIR . '/utils/connection.php';
 require_once APP_DIR . '/utils/level.php';
+require_once APP_DIR . '/utils/supabaseHelper.php';
 if (session_status() === PHP_SESSION_NONE) {
   session_start();
 }
@@ -25,6 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'updat
 
   try {
     $defaultAvatar = 'https://bzmrlrsyezgogcjhcytz.supabase.co/storage/v1/object/public/image/ava1.webp';
+    /*
     $upsertStmt = $pdo->prepare("
       INSERT INTO public.profiles (id, full_name, city, bio, avatar_url)
       VALUES (:id, :full_name, :city, :bio, :avatar_url)
@@ -43,13 +45,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'updat
       ':bio' => $bio !== '' ? $bio : null,
       ':avatar_url' => $avatarUrl !== '' ? $avatarUrl : $defaultAvatar,
     ]);
+    */
+    $upsertResponse = supabaseRequest(
+      'profiles',
+      HttpMethod::Post,
+      ['on_conflict' => 'id'],
+      [
+        'id' => $userId,
+        'full_name' => $fullName,
+        'city' => $city !== '' ? $city : null,
+        'bio' => $bio !== '' ? $bio : null,
+        'avatar_url' => $avatarUrl !== '' ? $avatarUrl : $defaultAvatar,
+      ],
+      Prefers::upsert
+    );
+    if (isset($upsertResponse['code'])) {
+      throw new RuntimeException((string) ($upsertResponse['message'] ?? 'Failed to update profile in Supabase.'));
+    }
 
+    /*
     $profileStmt = $pdo->prepare("SELECT * FROM public.profiles WHERE id = :id LIMIT 1");
     $profileStmt->execute([':id' => $userId]);
     $updatedProfile = $profileStmt->fetch(PDO::FETCH_ASSOC) ?: [];
-    if (!empty($updatedProfile)) {
-      $_SESSION['user'] = array_merge($_SESSION['user'] ?? [], $updatedProfile);
-    }
+    */
+    $updatedProfile = supabaseRequest('profiles', HttpMethod::Get, [
+      'select' => '*',
+      'id' => EQUALS((string) $userId),
+      'limit' => 1,
+    ])[0];
+    $_SESSION['user'] = array_merge($_SESSION['user'] ?? [], $updatedProfile);
 
     $_SESSION['success'] = 'Profil berhasil diperbarui.';
     header('Location: /dashboard/profil/index.php');
@@ -64,13 +88,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'updat
 
 require_once APP_DIR . '/dashboard/layout/layoutopen.php';
 
+/*
 $stmt = $pdo->prepare("SELECT * FROM public.profiles WHERE id = :id LIMIT 1");
 $stmt->execute([':id' => $userId]);
 $userProfile = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
+*/
+$userProfile = supabaseRequest('profiles', HttpMethod::Get, [
+  'select' => '*',
+  'id' => EQUALS((string) $userId),
+  'limit' => 1,
+])[0];
 
+/*
+The auth schema is not exposed through the Supabase REST table API.
 $emailStmt = $pdo->prepare("SELECT email FROM auth.users WHERE id = :id LIMIT 1");
 $emailStmt->execute([':id' => $userId]);
 $emailRow = $emailStmt->fetch(PDO::FETCH_ASSOC);
+*/
+$emailRow = null;
 
 $fullName = $userProfile['full_name'] ?? $_SESSION['user']['full_name'] ?? $_SESSION['user']['name'] ?? 'User';
 $avatarUrl = !empty($userProfile['avatar_url']) ? $userProfile['avatar_url'] : '/assets/avatar.webp';
@@ -93,31 +128,46 @@ $nextLevelXp = max(1, (int)($progressInfo['nextXp'] ?? 100));
 $xpProgressPercentage = $progressInfo['isMaxLevel'] ? 100 : min(100, round(($xp / $nextLevelXp) * 100));
 $xpNeeded = max(0, $nextLevelXp - $xp);
 
-$challengeStmt = $pdo->prepare("SELECT COUNT(*) FROM public.user_challenges WHERE user_id = :user_id AND status IN ('completed', 'complete', 'finished')");
-$challengeStmt->execute([':user_id' => $userId]);
-$challengeCount = (int)$challengeStmt->fetchColumn();
+// $badgeStmt = $pdo->prepare("
+//   SELECT b.name, b.image, b.description
+//   FROM public.user_badges ub
+//   JOIN public.badges b ON b.id = ub.badge_id
+//   WHERE ub.user_id = :user_id
+//   ORDER BY ub.earned_at DESC
+//   LIMIT 4
+// ");
+$challengeCount = supabaseRequestRPC(
+  'f_get_completed_challenges_count',
+  HttpMethod::Get,
+  [
+    'userid' => ($userId),
+  ],
+);
 
-$badgeStmt = $pdo->prepare("
-  SELECT b.name, b.image, b.description
-  FROM public.user_badges ub
-  JOIN public.badges b ON b.id = ub.badge_id
-  WHERE ub.user_id = :user_id
-  ORDER BY ub.earned_at DESC
-  LIMIT 4
-");
-$badgeStmt->execute([':user_id' => $userId]);
-$badges = $badgeStmt->fetchAll(PDO::FETCH_ASSOC);
+$badgeRows = supabaseRequestRPC('f_get_user_badges', HttpMethod::Get, [
+  'p_user_id' => (string) $userId,
+  'p_limit' => 4,
+]);
+$badges = array_map(function (array $row): array {
+  return [
+    'name' => $row['name'] ?? null,
+    'image' => $row['image'] ?? null,
+    'description' => $row['description'] ?? null,
+  ];
+}, $badgeRows);
 $badgeCount = count($badges);
 
-$recentActivitiesStmt = $pdo->prepare("
-  SELECT title, description, point, image_url, activity_date, created_at
-  FROM public.eco_actions
-  WHERE user_id = :user_id
-  ORDER BY COALESCE(activity_date, created_at) DESC
-  LIMIT 4
-");
-$recentActivitiesStmt->execute([':user_id' => $userId]);
-$recentActivities = $recentActivitiesStmt->fetchAll(PDO::FETCH_ASSOC);
+// $recentActivitiesStmt = $pdo->prepare("
+//   SELECT title, description, point, image_url, activity_date, created_at
+//   FROM public.eco_actions
+//   WHERE user_id = :user_id
+//   ORDER BY COALESCE(activity_date, created_at) DESC
+//   LIMIT 4
+// ");
+$recentActivities = supabaseRequest(endpoint: 'eco_actions', params: [
+  'select' => "title,description,point,image_url,activity_date,created_at",
+  'user_id' => EQUALS($userId)
+], method: HttpMethod::Get);
 ?>
 
 <div class="mt-4 flex w-full min-w-0 flex-col gap-6">

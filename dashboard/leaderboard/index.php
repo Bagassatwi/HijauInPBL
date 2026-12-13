@@ -2,6 +2,7 @@
 
 require_once APP_DIR . '/dashboard/layout/layoutopen.php';
 require_once APP_DIR . '/utils/connection.php';
+require_once APP_DIR . '/utils/supabaseHelper.php';
 if (session_status() === PHP_SESSION_NONE) {
   session_start();
 }
@@ -12,41 +13,10 @@ if (!isset($_SESSION['user']['id']) || empty($_SESSION['user']['id'])) {
 
 $userId = $_SESSION['user']['id'];
 
-$leaderboardStmt = $pdo->prepare("
-  SELECT
-    p.id,
-    p.full_name,
-    COALESCE(p.avatar_url, '/assets/avatar.webp') AS avatar_url,
-    COALESCE(p.eco_score, 0) AS eco_score,
-    COALESCE(p.xp, 0) AS xp,
-    COALESCE(p.level, 1) AS level,
-    ROW_NUMBER() OVER (
-      ORDER BY p.eco_score DESC, p.xp DESC, p.full_name ASC
-    ) AS rank
-  FROM public.profiles p
-  WHERE p.full_name IS NOT NULL
-  ORDER BY p.eco_score DESC, p.xp DESC, p.full_name ASC
-  LIMIT 10
-");
-$leaderboardStmt->execute();
-$leaderboard = $leaderboardStmt->fetchAll(PDO::FETCH_ASSOC);
-
-$currentUserStmt = $pdo->prepare("
-  WITH ranked AS (
-    SELECT
-      p.id,
-      ROW_NUMBER() OVER (
-        ORDER BY p.eco_score DESC, p.xp DESC, p.full_name ASC
-      ) AS rank
-    FROM public.profiles p
-    WHERE p.full_name IS NOT NULL
-  )
-  SELECT rank
-  FROM ranked
-  WHERE id = :user_id
-");
-$currentUserStmt->execute([':user_id' => $userId]);
-$currentUserRank = (int) ($currentUserStmt->fetchColumn() ?: 0);
+$leaderboard = supabaseRequest(endpoint: 'v_leaderboard', method: HttpMethod::Get, params: [
+  'select' => '*'
+]);
+$currentUserRank = supabaseRequestRPC('f_get_user_rank', HttpMethod::Get, params: ['select' => 'rank', 'userid' => $userId])[0]['rank'];
 
 $currentUserSummary = null;
 foreach ($leaderboard as $row) {
@@ -57,27 +27,23 @@ foreach ($leaderboard as $row) {
 }
 
 if (!$currentUserSummary) {
-  $currentUserProfileStmt = $pdo->prepare("
-    SELECT
-      p.id,
-      p.full_name,
-      COALESCE(p.avatar_url, '/assets/avatar.webp') AS avatar_url,
-      COALESCE(p.eco_score, 0) AS eco_score,
-      COALESCE(p.xp, 0) AS xp,
-      COALESCE(p.level, 1) AS level
-    FROM public.profiles p
-    WHERE p.id = :user_id
-    LIMIT 1
-  ");
-  $currentUserProfileStmt->execute([':user_id' => $userId]);
-  $currentUserSummary = $currentUserProfileStmt->fetch(PDO::FETCH_ASSOC) ?: [
-    'id' => $userId,
-    'full_name' => $_SESSION['user']['full_name'] ?? 'User',
-    'avatar_url' => '/assets/avatar.webp',
-    'eco_score' => 0,
-    'xp' => 0,
-    'level' => 1,
-  ];
+  // $currentUserProfileStmt = $pdo->prepare("
+  //     SELECT
+  //       p.id,
+  //       p.full_name,
+  //       COALESCE(p.avatar_url, '/assets/avatar.webp') AS avatar_url,
+  //       COALESCE(p.eco_score, 0) AS eco_score,
+  //       COALESCE(p.xp, 0) AS xp,
+  //       COALESCE(p.level, 1) AS level
+  //     FROM public.profiles p
+  //     WHERE p.id = :user_id
+  //     LIMIT 1
+  //   ");
+  $currentUserSummary = supabaseRequest(endpoint: 'profiles', method: HttpMethod::Get, params: [
+    'select' => "id,full_name,avatar_url,eco_score,xp,level",
+    'id' => EQUALS($userId),
+    'limit' => 1
+  ]);
 }
 
 $topThree = array_slice($leaderboard, 0, 3);

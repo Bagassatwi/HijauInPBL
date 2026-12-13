@@ -11,6 +11,7 @@ if (!($_SESSION['user']['is_super_admin'] ?? false)) {
 
 require_once APP_DIR . '/dashboard/layout/layoutopen.php';
 require_once APP_DIR . '/utils/connection.php';
+require_once APP_DIR . '/utils/supabaseHelper.php';
 
 $message = '';
 $messageClass = 'border-emerald-200 bg-emerald-50 text-emerald-700';
@@ -50,13 +51,22 @@ try {
     }
 
     if ($formValues['reward_badge'] !== '') {
+      /*
       $badgeStmt = $pdo->prepare('SELECT 1 FROM public.badges WHERE id = :id LIMIT 1');
       $badgeStmt->execute([':id' => $formValues['reward_badge']]);
-      if (!$badgeStmt->fetchColumn()) {
+      $badgeExists = (bool) $badgeStmt->fetchColumn();
+      */
+      $badge = supabaseRequest('badges', HttpMethod::Get, [
+        'select' => 'id',
+        'id' => EQUALS($formValues['reward_badge']),
+        'limit' => 1,
+      ])[0];
+      if (!$badge) {
         throw new InvalidArgumentException('Badge reward tidak ditemukan.');
       }
     }
 
+    /*
     $insertStmt = $pdo->prepare('
       INSERT INTO public.challenges
         (title, description, image, duration, reward_point, reward_badge, tag)
@@ -72,6 +82,19 @@ try {
       ':reward_badge' => $formValues['reward_badge'] !== '' ? $formValues['reward_badge'] : null,
       ':tag' => $formValues['tag'],
     ]);
+    */
+    $createdChallenge = supabaseRequest('challenges', HttpMethod::Post, [], [
+      'title' => $formValues['title'],
+      'description' => $formValues['description'],
+      'image' => $formValues['image'] !== '' ? $formValues['image'] : null,
+      'duration' => $duration,
+      'reward_point' => $rewardPoint,
+      'reward_badge' => $formValues['reward_badge'] !== '' ? $formValues['reward_badge'] : null,
+      'tag' => $formValues['tag'],
+    ])[0];
+    if (!$createdChallenge) {
+      throw new RuntimeException('Failed to create challenge in Supabase.');
+    }
 
     $message = 'Challenge berhasil dibuat dan sudah tersedia untuk pengguna.';
     $formValues = [
@@ -85,17 +108,24 @@ try {
     ];
   }
 
+  /*
   $badgesStmt = $pdo->query('SELECT id, name FROM public.badges ORDER BY name ASC');
   $badges = $badgesStmt->fetchAll(PDO::FETCH_ASSOC);
+  */
+  $badges = supabaseRequest('badges', HttpMethod::Get, [
+    'select' => 'id,name',
+    'order' => 'name.asc',
+  ]);
 
-  $challengesStmt = $pdo->query('
-    SELECT ch.title, ch.description, ch.duration, ch.reward_point, ch.tag,
-           b.name AS badge_name, ch.created_at
-    FROM public.challenges ch
-    LEFT JOIN public.badges b ON b.id = ch.reward_badge
-    ORDER BY ch.created_at DESC
-  ');
-  $challenges = $challengesStmt->fetchAll(PDO::FETCH_ASSOC);
+  // $challengesStmt = $pdo->query('
+  //   SELECT ch.title, ch.description, ch.duration, ch.reward_point, ch.tag,
+  //          b.name AS badge_name, ch.created_at
+  //   FROM public.challenges ch
+  //   LEFT JOIN public.badges b ON b.id = ch.reward_badge
+  //   ORDER BY ch.created_at DESC
+  // ');
+  $challengeRows = supabaseRequestRPC('f_get_admin_challenges_with_badges', HttpMethod::Get, []);
+  $challenges = $challengeRows;
 } catch (InvalidArgumentException $e) {
   $message = $e->getMessage();
   $messageClass = 'border-red-200 bg-red-50 text-red-700';
@@ -105,17 +135,24 @@ try {
 }
 
 if (!isset($badges, $challenges)) {
+  /*
   $badgesStmt = $pdo->query('SELECT id, name FROM public.badges ORDER BY name ASC');
   $badges = $badgesStmt->fetchAll(PDO::FETCH_ASSOC);
+  */
+  $badges = supabaseRequest('badges', HttpMethod::Get, [
+    'select' => 'id,name',
+    'order' => 'name.asc',
+  ]);
 
-  $challengesStmt = $pdo->query('
-    SELECT ch.title, ch.description, ch.duration, ch.reward_point, ch.tag,
-           b.name AS badge_name, ch.created_at
-    FROM public.challenges ch
-    LEFT JOIN public.badges b ON b.id = ch.reward_badge
-    ORDER BY ch.created_at DESC
-  ');
-  $challenges = $challengesStmt->fetchAll(PDO::FETCH_ASSOC);
+  // $challengesStmt = $pdo->query('
+  //   SELECT ch.title, ch.description, ch.duration, ch.reward_point, ch.tag,
+  //          b.name AS badge_name, ch.created_at
+  //   FROM public.challenges ch
+  //   LEFT JOIN public.badges b ON b.id = ch.reward_badge
+  //   ORDER BY ch.created_at DESC
+  // ');
+  $challengeRows = supabaseRequestRPC('f_get_admin_challenges_with_badges', HttpMethod::Get, []);
+  $challenges = $challengeRows;
 }
 ?>
 
