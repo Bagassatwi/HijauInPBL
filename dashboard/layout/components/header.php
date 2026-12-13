@@ -83,7 +83,7 @@ $currentConfig = $headerConfig[$pathname] ?? $headerConfig['/dashboard'];
   style="--bg-url: url('<?php echo htmlspecialchars($currentConfig['src'], ENT_QUOTES); ?>');"
   <?php endif; ?>>
 
-  <div class="lg:w-1/2 z-10 w-full">
+  <div class="lg:w-1/2 z-10 w-full hidden lg:block">
     <h1 class="sm:text-3xl mb-2 text-2xl font-bold"><?= htmlspecialchars($currentConfig['title']) ?></h1>
 
     <?php if (!empty($currentConfig['subtitle'])): ?>

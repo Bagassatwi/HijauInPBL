@@ -462,7 +462,7 @@ $usageText = $todayActionsCount > 0
   </div>
 
   <div class="xl:grid-cols-3 lg:grid-cols-4 grid grid-cols-1 gap-6">
-    <div class="rounded-3xl xl:col-span-1 col-span-2 p-6 bg-white shadow-sm">
+    <div class="rounded-3xl lg:col-span-2 xl:col-span-1 col-span-1 p-6 bg-white shadow-sm">
       <div class="flex items-center justify-between mb-6">
         <h3 class="text-[22px] font-semibold text-[#0B0F1F]">Challenge Aktif</h3>
         <button class="flex items-center gap-1 text-base font-bold text-[#11773D]">Lihat Semua</button>
@@ -495,7 +495,7 @@ $usageText = $todayActionsCount > 0
       </div>
     </div>
 
-    <div class="rounded-3xl xl:col-span-1 p-7 col-span-2 bg-white shadow-sm">
+    <div class="rounded-3xl p-7 lg:col-span-2 xl:col-span-1 col-span-1 bg-white shadow-sm">
       <div class="flex items-center justify-between mb-6">
         <h3 class="text-[22px] font-semibold text-[#101828]">Achievement Terbaru</h3>
         <button class="text-[16px] font-semibold text-[#11773D]">Lihat Semua →</button>
@@ -512,7 +512,7 @@ $usageText = $todayActionsCount > 0
       </div>
     </div>
 
-    <div class="rounded-3xl xl:col-span-1 col-span-4 p-6 bg-white shadow-sm">
+    <div class="rounded-3xl lg:col-span-4 xl:col-span-1 col-span-1 p-6 bg-white shadow-sm">
       <div class="flex items-center justify-between mb-6">
         <h3 class="text-[22px] font-bold text-[#0B0F1F]">Aktivitas Terbaru</h3>
         <button class="text-base font-bold text-[#11773D]">Lihat Semua</button>
