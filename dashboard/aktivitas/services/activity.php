@@ -155,25 +155,6 @@ function estimateActivityImpact(string $categoryName, string $title): array {
 }
 
 function backfillActivityImpactEstimates(string $userId): void {
-  // $stmt = $pdo->prepare("
-  //   SELECT ea.id, ea.title, c.name AS category_name
-  //   FROM public.eco_actions ea
-  //   LEFT JOIN public.categories c ON c.id = ea.category_id
-  //   WHERE ea.user_id = :user_id
-  //     AND COALESCE(ea.co2_saved, 0) = 0
-  //     AND COALESCE(ea.water_saved, 0) = 0
-  //     AND COALESCE(ea.energy_saved, 0) = 0
-  // ");
-  // $stmt->execute([':user_id' => $userId]);
-
-  // $update = $pdo->prepare("
-  //   UPDATE public.eco_actions
-  //   SET co2_saved = :co2_saved,
-  //       water_saved = :water_saved,
-  //       energy_saved = :energy_saved
-  //   WHERE id = :id
-  // ");
-
   $activities = supabaseRequestRPC('f_get_activity_impact_candidates', HttpMethod::Get, [
     'p_user_id' => $userId,
   ]);

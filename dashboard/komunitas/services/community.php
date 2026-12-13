@@ -106,25 +106,6 @@ function fetchJoinedCommunitiesByUser(string $userId): array {
   }
 
   try {
-    // $stmt = $pdo->prepare("
-    //     SELECT
-    //       c.id,
-    //       c.name,
-    //       c.description,
-    //       c.city,
-    //       c.image,
-    //       c.caption,
-    //       c.tags,
-    //       c.created_at,
-    //       c.owner_id,
-    //       cm.role,
-    //       COALESCE(c.member_count, 0) AS member_count,
-    //       cm.joined_at
-    //     FROM public.community_members cm
-    //     JOIN public.communities c ON c.id = cm.community_id
-    //     WHERE cm.user_id = :user_id
-    //     ORDER BY cm.joined_at DESC
-    //   ");  
     $rows = supabaseRequestRPC('f_get_user_communities', HttpMethod::Get, [
       'p_user_id' => $userId,
     ]);
@@ -137,30 +118,6 @@ function fetchJoinedCommunitiesByUser(string $userId): array {
 function fetchCommunityPosts(string $userId = ''): array {
   try {
     ensureCommunityFeatureSchema();
-    //  $stmt = $pdo->prepare("
-    //     SELECT
-    //       cp.id,
-    //       cp.community_id,
-    //       cp.caption,
-    //       cp.image,
-    //       (SELECT COUNT(*) FROM public.community_post_likes cpl_count WHERE cpl_count.post_id = cp.id) AS like_count,
-    //       (SELECT COUNT(*) FROM public.community_post_comments cpc_count WHERE cpc_count.post_id = cp.id) AS comment_count,
-    //       cp.created_at,
-    //       c.name AS community_name,
-    //       p.full_name AS user_name,
-    //       p.avatar_url AS user_avatar,
-    //       EXISTS (
-    //         SELECT 1
-    //         FROM public.community_post_likes cpl
-    //         WHERE cpl.post_id = cp.id AND cpl.user_id = :current_user
-    //       ) AS user_liked
-    //     FROM public.community_posts cp
-    //     LEFT JOIN public.communities c ON c.id = cp.community_id
-    //     LEFT JOIN public.profiles p ON p.id = cp.user_id
-    //     ORDER BY cp.created_at DESC
-    //     LIMIT 5
-    //   ");
-    //   $stmt->execute([':current_user' => $userId ?: null]);
     $rows = supabaseRequestRPC('f_get_community_post_feed', HttpMethod::Get, [
       'p_user_id' => $userId !== '' ? $userId : null,
     ]);
@@ -308,20 +265,6 @@ function fetchCommunityWeeklyActivity(): array {
 
 function fetchTopCommunityContributors(int $limit = 5): array {
   try {
-    /*
-  $stmt = $pdo->query("
-      SELECT
-        p.full_name,
-        p.avatar_url,
-        p.eco_score,
-        COUNT(cm.id) AS joined_communities
-      FROM public.profiles p
-      LEFT JOIN public.community_members cm ON cm.user_id = p.id
-      GROUP BY p.id, p.full_name, p.avatar_url, p.eco_score
-      ORDER BY p.eco_score DESC, joined_communities DESC, p.full_name ASC
-      LIMIT $limit
-    ");
-  */
     $rows = supabaseRequestRPC('f_get_top_community_contributors', HttpMethod::Get, [
       'p_limit' => max(0, $limit),
     ]);
@@ -816,10 +759,6 @@ function addCommunityPostComment(string $userId, string $postId, string $content
 
 function fetchCommunityMembersDetailed(string $communityId): array {
   try {
-
-    /*
-  $stmt = $pdo->prepare("SELECT p.id, p.full_name, p.avatar_url, p.eco_score, cm.joined_at, COALESCE(cm.role, 'member') AS role FROM public.community_members cm JOIN public.profiles p ON p.id=cm.user_id WHERE cm.community_id=:community_id ORDER BY CASE WHEN cm.role='owner' THEN 0 ELSE 1 END, p.eco_score DESC NULLS LAST, cm.joined_at ASC");
-  */
     $rows = supabaseRequestRPC('f_get_community_members_with_profiles', HttpMethod::Get, [
       'p_community_id' => $communityId,
     ]);

@@ -128,14 +128,6 @@ $nextLevelXp = max(1, (int)($progressInfo['nextXp'] ?? 100));
 $xpProgressPercentage = $progressInfo['isMaxLevel'] ? 100 : min(100, round(($xp / $nextLevelXp) * 100));
 $xpNeeded = max(0, $nextLevelXp - $xp);
 
-// $badgeStmt = $pdo->prepare("
-//   SELECT b.name, b.image, b.description
-//   FROM public.user_badges ub
-//   JOIN public.badges b ON b.id = ub.badge_id
-//   WHERE ub.user_id = :user_id
-//   ORDER BY ub.earned_at DESC
-//   LIMIT 4
-// ");
 $challengeCount = supabaseRequestRPC(
   'f_get_completed_challenges_count',
   HttpMethod::Get,

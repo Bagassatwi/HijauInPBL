@@ -27,21 +27,6 @@ $communityMembers = [];
 
 try {
   ensureCommunityFeatureSchema();
-  // $postsStmt = $pdo->prepare("
-  //   SELECT cp.id, cp.caption, cp.image, cp.created_at,
-  //          (SELECT COUNT(*) FROM public.community_post_likes cpl_count WHERE cpl_count.post_id = cp.id) AS like_count,
-  //          (SELECT COUNT(*) FROM public.community_post_comments cpc_count WHERE cpc_count.post_id = cp.id) AS comment_count,
-  //          EXISTS (
-  //            SELECT 1 FROM public.community_post_likes cpl
-  //            WHERE cpl.post_id = cp.id AND cpl.user_id = :user_id
-  //          ) AS user_liked,
-  //          p.full_name AS user_name, p.avatar_url AS user_avatar
-  //   FROM public.community_posts cp
-  //   LEFT JOIN public.profiles p ON p.id = cp.user_id
-  //   WHERE cp.community_id = :community_id
-  //   ORDER BY cp.created_at DESC
-  //   LIMIT 5
-  // ");
   $userId = (string) ($_SESSION['user']['id'] ?? '');
   $postRows = supabaseRequestRPC('f_get_community_posts_with_profiles', HttpMethod::Get, [
     'p_community_id' => (string) $community['id'],

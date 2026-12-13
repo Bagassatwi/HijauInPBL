@@ -173,21 +173,6 @@ foreach (array_slice($recentActions, 0, 3) as $activity) {
   ];
 }
 
-// $activeChallengeStmt = $pdo->prepare("
-//   SELECT
-//     uc.progress,
-//     uc.target,
-//     uc.status,
-//     ch.title,
-//     ch.image,
-//     ch.reward_point,
-//     ch.duration
-//   FROM public.user_challenges uc
-//   JOIN public.challenges ch ON ch.id = uc.challenge_id
-//   WHERE uc.user_id = :user_id AND uc.status = 'active'
-//   ORDER BY uc.joined_at DESC
-//   LIMIT 1
-// ");
 $activeChallenge = supabaseRequestRPC('f_get_user_active_challenge', HttpMethod::Get, [
   'p_user_id' => (string) $userId,
 ])[0] ?? [];
@@ -210,14 +195,6 @@ if ($activeChallenge) {
   $challengeDayText = "Belum ada challenge";
 }
 
-// $badgeStmt = $pdo->prepare("
-//   SELECT b.name, b.image
-//   FROM public.user_badges ub
-//   JOIN public.badges b ON b.id = ub.badge_id
-//   WHERE ub.user_id = :user_id
-//   ORDER BY ub.earned_at DESC
-//   LIMIT 4
-// ");
 $badgeRows = supabaseRequestRPC('f_get_user_badges', HttpMethod::Get, [
   'p_user_id' => (string) $userId,
   'p_limit' => 4,

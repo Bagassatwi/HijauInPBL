@@ -71,31 +71,6 @@ $normalizeBadgeKey = function (string $value): string {
   $normalized = preg_replace('/\s+/', ' ', $normalized);
   return trim($normalized);
 };
-
-// $challengeRowsStmt = $pdo->prepare("
-//   SELECT
-//     ch.id AS challenge_id,
-//     ch.title,
-//     ch.description,
-//     ch.image,
-//     ch.duration,
-//     ch.reward_point,
-//     ch.reward_badge,
-//     rb.name AS reward_badge_name,
-//     rb.image AS reward_badge_image,
-//     ch.tag,
-//     uc.progress,
-//     uc.target,
-//     uc.status,
-//     uc.joined_at,
-//     uc.completed_at
-//   FROM public.challenges ch
-//   LEFT JOIN public.badges rb ON rb.id = ch.reward_badge
-//   LEFT JOIN public.user_challenges uc
-//     ON uc.challenge_id = ch.id
-//    AND uc.user_id = :user_id
-//   ORDER BY ch.created_at DESC, uc.joined_at DESC
-// ");
 $challengeResponse = supabaseRequestRPC('f_get_challenges_with_user_progress', HttpMethod::Get, [
   'p_user_id' => (string) $userId,
 ]);
@@ -235,14 +210,6 @@ for ($dayOffset = 0; $dayOffset < 7; $dayOffset++) {
     'value' => $weeklyPointsByDay[$date->format('Y-m-d')] ?? 0,
   ];
 }
-// $userBadgeStmt = $pdo->prepare("
-//   SELECT b.name, b.image
-//   FROM public.user_badges ub
-//   JOIN public.badges b ON b.id = ub.badge_id
-//   WHERE ub.user_id = :user_id
-//   ORDER BY ub.earned_at DESC
-//   LIMIT 4
-// ");
 $userBadgeRows = supabaseRequestRPC('f_get_user_badges', HttpMethod::Get, [
   'p_user_id' => (string) $userId,
   'p_limit' => 4,

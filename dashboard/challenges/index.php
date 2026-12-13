@@ -108,22 +108,11 @@ try {
     ];
   }
 
-  /*
-  $badgesStmt = $pdo->query('SELECT id, name FROM public.badges ORDER BY name ASC');
-  $badges = $badgesStmt->fetchAll(PDO::FETCH_ASSOC);
-  */
   $badges = supabaseRequest('badges', HttpMethod::Get, [
     'select' => 'id,name',
     'order' => 'name.asc',
   ]);
 
-  // $challengesStmt = $pdo->query('
-  //   SELECT ch.title, ch.description, ch.duration, ch.reward_point, ch.tag,
-  //          b.name AS badge_name, ch.created_at
-  //   FROM public.challenges ch
-  //   LEFT JOIN public.badges b ON b.id = ch.reward_badge
-  //   ORDER BY ch.created_at DESC
-  // ');
   $challengeRows = supabaseRequestRPC('f_get_admin_challenges_with_badges', HttpMethod::Get, []);
   $challenges = $challengeRows;
 } catch (InvalidArgumentException $e) {
@@ -135,22 +124,11 @@ try {
 }
 
 if (!isset($badges, $challenges)) {
-  /*
-  $badgesStmt = $pdo->query('SELECT id, name FROM public.badges ORDER BY name ASC');
-  $badges = $badgesStmt->fetchAll(PDO::FETCH_ASSOC);
-  */
   $badges = supabaseRequest('badges', HttpMethod::Get, [
     'select' => 'id,name',
     'order' => 'name.asc',
   ]);
 
-  // $challengesStmt = $pdo->query('
-  //   SELECT ch.title, ch.description, ch.duration, ch.reward_point, ch.tag,
-  //          b.name AS badge_name, ch.created_at
-  //   FROM public.challenges ch
-  //   LEFT JOIN public.badges b ON b.id = ch.reward_badge
-  //   ORDER BY ch.created_at DESC
-  // ');
   $challengeRows = supabaseRequestRPC('f_get_admin_challenges_with_badges', HttpMethod::Get, []);
   $challenges = $challengeRows;
 }
