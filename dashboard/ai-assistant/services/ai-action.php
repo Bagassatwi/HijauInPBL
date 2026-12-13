@@ -32,18 +32,6 @@ if (!$apiKey) {
 }
 
 try {
-  // Fetch last 20 messages for context
-  /*
-  $historyStmt = $pdo->prepare("
-        SELECT role, content
-        FROM public.messages
-        WHERE user_id = :user_id
-        ORDER BY created_at ASC
-        LIMIT 20
-    ");
-  $historyStmt->execute(['user_id' => $userId]);
-  $history = $historyStmt->fetchAll(PDO::FETCH_ASSOC);
-  */
   $history = supabaseRequest('messages', HttpMethod::Get, [
     'select' => 'role,content',
     'user_id' => EQUALS((string) $userId),
@@ -98,22 +86,7 @@ try {
   $aiResponseText = $responseData['candidates'][0]['content']['parts'][0]['text'] ?? 'Maaf, tidak ada jawaban yang dihasilkan.';
 
   // Insert user message and AI response into database
-  /*
-  $insertStmt = $pdo->prepare("
-        INSERT INTO public.messages (user_id, role, content, created_at)
-        VALUES (:user_id, :role, :content, NOW())
-    ");
-  $insertStmt->execute([
-    'user_id' => $userId,
-    'role' => 'user',
-    'content' => $userPrompt
-  ]);
-  $insertStmt->execute([
-    'user_id' => $userId,
-    'role' => 'model',
-    'content' => $aiResponseText
-  ]);
-  */
+
   foreach (
     [
       ['user_id' => $userId, 'role' => 'user', 'content' => $userPrompt],

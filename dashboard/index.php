@@ -33,12 +33,6 @@ $normalizeMissionText = function (string $value): string {
   $value = preg_replace('/\s+/', ' ', $value);
   return str_replace(['-', '_'], ' ', $value);
 };
-
-/*
-$userStmt = $pdo->prepare("SELECT * FROM public.profiles WHERE id = :id LIMIT 1");
-$userStmt->execute([':id' => $userId]);
-$userProfile = $userStmt->fetch(PDO::FETCH_ASSOC) ?: [];
-*/
 $userProfile = supabaseRequest('profiles', HttpMethod::Get, [
   'select' => '*',
   'id' => EQUALS((string) $userId),
@@ -109,18 +103,6 @@ if (count($chartData) < 7) {
   }
   $chartData = $filledData;
 }
-
-/*
-$recentActionsStmt = $pdo->prepare("
-  SELECT *
-  FROM public.eco_actions
-  WHERE user_id = :user_id
-  ORDER BY activity_date DESC
-  LIMIT 5
-");
-$recentActionsStmt->execute([':user_id' => $userId]);
-$recentActions = $recentActionsStmt->fetchAll(PDO::FETCH_ASSOC);
-*/
 $recentActions = supabaseRequest('eco_actions', HttpMethod::Get, [
   'select' => '*',
   'user_id' => EQUALS((string) $userId),

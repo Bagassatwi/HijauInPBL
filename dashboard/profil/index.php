@@ -26,26 +26,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'updat
 
   try {
     $defaultAvatar = 'https://bzmrlrsyezgogcjhcytz.supabase.co/storage/v1/object/public/image/ava1.webp';
-    /*
-    $upsertStmt = $pdo->prepare("
-      INSERT INTO public.profiles (id, full_name, city, bio, avatar_url)
-      VALUES (:id, :full_name, :city, :bio, :avatar_url)
-      ON CONFLICT (id)
-      DO UPDATE SET
-        full_name = EXCLUDED.full_name,
-        city = EXCLUDED.city,
-        bio = EXCLUDED.bio,
-        avatar_url = EXCLUDED.avatar_url
-    ");
 
-    $upsertStmt->execute([
-      ':id' => $userId,
-      ':full_name' => $fullName,
-      ':city' => $city !== '' ? $city : null,
-      ':bio' => $bio !== '' ? $bio : null,
-      ':avatar_url' => $avatarUrl !== '' ? $avatarUrl : $defaultAvatar,
-    ]);
-    */
     $upsertResponse = supabaseRequest(
       'profiles',
       HttpMethod::Post,
@@ -63,11 +44,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'updat
       throw new RuntimeException((string) ($upsertResponse['message'] ?? 'Failed to update profile in Supabase.'));
     }
 
-    /*
-    $profileStmt = $pdo->prepare("SELECT * FROM public.profiles WHERE id = :id LIMIT 1");
-    $profileStmt->execute([':id' => $userId]);
-    $updatedProfile = $profileStmt->fetch(PDO::FETCH_ASSOC) ?: [];
-    */
     $updatedProfile = supabaseRequest('profiles', HttpMethod::Get, [
       'select' => '*',
       'id' => EQUALS((string) $userId),
@@ -88,23 +64,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'updat
 
 require_once APP_DIR . '/dashboard/layout/layoutopen.php';
 
-/*
-$stmt = $pdo->prepare("SELECT * FROM public.profiles WHERE id = :id LIMIT 1");
-$stmt->execute([':id' => $userId]);
-$userProfile = $stmt->fetch(PDO::FETCH_ASSOC) ?: [];
-*/
 $userProfile = supabaseRequest('profiles', HttpMethod::Get, [
   'select' => '*',
   'id' => EQUALS((string) $userId),
   'limit' => 1,
 ])[0];
 
-/*
-The auth schema is not exposed through the Supabase REST table API.
-$emailStmt = $pdo->prepare("SELECT email FROM auth.users WHERE id = :id LIMIT 1");
-$emailStmt->execute([':id' => $userId]);
-$emailRow = $emailStmt->fetch(PDO::FETCH_ASSOC);
-*/
 $emailRow = null;
 
 $fullName = $userProfile['full_name'] ?? $_SESSION['user']['full_name'] ?? $_SESSION['user']['name'] ?? 'User';
@@ -149,13 +114,6 @@ $badges = array_map(function (array $row): array {
 }, $badgeRows);
 $badgeCount = count($badges);
 
-// $recentActivitiesStmt = $pdo->prepare("
-//   SELECT title, description, point, image_url, activity_date, created_at
-//   FROM public.eco_actions
-//   WHERE user_id = :user_id
-//   ORDER BY COALESCE(activity_date, created_at) DESC
-//   LIMIT 4
-// ");
 $recentActivities = supabaseRequest(endpoint: 'eco_actions', params: [
   'select' => "title,description,point,image_url,activity_date,created_at",
   'user_id' => EQUALS($userId)

@@ -14,7 +14,6 @@ function normalizeArticleSlug(string $value): string {
 
 function fetchArticleCategories(): array {
   try {
-    // $stmt = $pdo->query('SELECT id, name, icon, created_at FROM public.article_category ORDER BY created_at DESC'); 
     $sb_result = supabaseRequest('article_category', HttpMethod::Get, [
       'select' => "*",
       'order' => ORDER('created_at')

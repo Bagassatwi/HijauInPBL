@@ -38,11 +38,6 @@ function getAllActivities(string $userId): array {
 }
 
 function getActivityById(PDO $pdo, string $id): ?array {
-  /*
-  $stmt = $pdo->prepare("SELECT * FROM public.eco_actions WHERE id = :id LIMIT 1");
-  $stmt->execute([':id' => $id]);
-  $data = $stmt->fetch(PDO::FETCH_ASSOC);
-  */
   return supabaseRequest('eco_actions', HttpMethod::Get, [
     'select' => '*',
     'id' => EQUALS($id),
@@ -88,38 +83,18 @@ function updateActivity(PDO $pdo, string $id, array $payload): bool {
   if ($payload === []) {
     return false;
   }
-
-  /*
-  $fields = [];
-  $params = [':id' => $id];
-  foreach ($payload as $key => $value) {
-    $fields[] = "{$key} = :{$key}";
-    $params[":{$key}"] = $value;
-  }
-  $sql = "UPDATE public.eco_actions SET " . implode(', ', $fields) . " WHERE id = :id";
-  $stmt = $pdo->prepare($sql);
-  return $stmt->execute($params);
-  */
   return (bool) supabaseRequest('eco_actions', HttpMethod::Patch, [
     'id' => EQUALS($id),
   ], $payload)[0];
 }
 
 function deleteActivity(PDO $pdo, string $id): bool {
-  /*
-  $stmt = $pdo->prepare("DELETE FROM public.eco_actions WHERE id = :id");
-  return $stmt->execute([':id' => $id]);
-  */
   return (bool) supabaseRequest('eco_actions', HttpMethod::Delete, [
     'id' => EQUALS($id),
   ])[0];
 }
 
 function getCategories(PDO $pdo): array {
-  /*
-  $stmt = $pdo->query("SELECT * FROM public.categories ORDER BY created_at ASC");
-  return $stmt->fetchAll(PDO::FETCH_ASSOC);
-  */
   $response = supabaseRequest('categories', HttpMethod::Get, [
     'select' => '*',
     'order' => 'created_at.asc',
@@ -191,11 +166,6 @@ function backfillActivityImpactEstimates(string $userId): void {
 }
 
 function getUserXp(PDO $pdo, string $userId): int {
-  /*
-  $stmt = $pdo->prepare("SELECT xp FROM public.profiles WHERE id = :user_id LIMIT 1");
-  $stmt->execute([':user_id' => $userId]);
-  $row = $stmt->fetch(PDO::FETCH_ASSOC);
-  */
   $row = supabaseRequest('profiles', HttpMethod::Get, [
     'select' => 'xp',
     'id' => EQUALS($userId),
@@ -253,11 +223,6 @@ function rewardUser(PDO $pdo, string $userId, int $points): ?int {
 }
 
 function refreshUserProgress(PDO $pdo, string $userId): array {
-  /*
-  $stmt = $pdo->prepare("SELECT xp FROM public.profiles WHERE id = :user_id LIMIT 1");
-  $stmt->execute([':user_id' => $userId]);
-  $profile = $stmt->fetch(PDO::FETCH_ASSOC);
-  */
   $profile = supabaseRequest('profiles', HttpMethod::Get, [
     'select' => 'xp',
     'id' => EQUALS($userId),

@@ -38,16 +38,6 @@ $submissions = [];
 $loadError = false;
 
 try {
-  /*
-  $sql = 'SELECT id, form_key, data, attachment_path, attachment_name, status, created_at FROM public.landing_form_submissions';
-  if ($conditions !== []) {
-    $sql .= ' WHERE ' . implode(' AND ', $conditions);
-  }
-  $sql .= ' ORDER BY created_at DESC LIMIT 100';
-  $stmt = $pdo->prepare($sql);
-  $stmt->execute($pdoParams);
-  $submissions = $stmt->fetchAll(PDO::FETCH_ASSOC);
-  */
   $response = supabaseRequest('landing_form_submissions', HttpMethod::Get, $params);
   $submissions = $response;
 } catch (Throwable $error) {

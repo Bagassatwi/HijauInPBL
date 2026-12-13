@@ -87,12 +87,6 @@ if (empty($payload['category_id']) || empty(trim((string) ($payload['title'] ?? 
     ]);
     exit;
 }
-
-/*
-$categoryStmt = $pdo->prepare('SELECT name, point FROM public.categories WHERE id = :id LIMIT 1');
-$categoryStmt->execute([':id' => $payload['category_id']]);
-$category = $categoryStmt->fetch(PDO::FETCH_ASSOC);
-*/
 $category = supabaseRequest('categories', HttpMethod::Get, [
     'select' => 'name,point',
     'id' => EQUALS((string) $payload['category_id']),

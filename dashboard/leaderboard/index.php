@@ -27,18 +27,6 @@ foreach ($leaderboard as $row) {
 }
 
 if (!$currentUserSummary) {
-  // $currentUserProfileStmt = $pdo->prepare("
-  //     SELECT
-  //       p.id,
-  //       p.full_name,
-  //       COALESCE(p.avatar_url, '/assets/avatar.webp') AS avatar_url,
-  //       COALESCE(p.eco_score, 0) AS eco_score,
-  //       COALESCE(p.xp, 0) AS xp,
-  //       COALESCE(p.level, 1) AS level
-  //     FROM public.profiles p
-  //     WHERE p.id = :user_id
-  //     LIMIT 1
-  //   ");
   $currentUserSummary = supabaseRequest(endpoint: 'profiles', method: HttpMethod::Get, params: [
     'select' => "id,full_name,avatar_url,eco_score,xp,level",
     'id' => EQUALS($userId),

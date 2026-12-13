@@ -8,16 +8,6 @@ $userId = $_SESSION['user']['id'] ?? '';
 // Fetch chat history from database
 $messages = [];
 try {
-  /*
-  $stmt = $pdo->prepare("
-        SELECT role, content
-        FROM public.messages
-        WHERE user_id = :user_id
-        ORDER BY created_at ASC
-    ");
-  $stmt->execute(['user_id' => $userId]);
-  $messages = $stmt->fetchAll(PDO::FETCH_ASSOC);
-  */
   $messages = supabaseRequest('messages', HttpMethod::Get, [
     'select' => 'role,content',
     'user_id' => EQUALS((string) $userId),

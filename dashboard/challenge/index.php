@@ -161,20 +161,6 @@ if (empty($completedChallenges) && !empty($allChallenges)) {
 }
 
 $featuredChallenge = $activeChallenges[0] ?? null;
-
-// $weeklyChartStmt = $pdo->prepare("
-//   WITH last7 AS (
-//     SELECT generate_series(CURRENT_DATE - INTERVAL '6 days', CURRENT_DATE, INTERVAL '1 day')::date AS activity_day
-//   )
-//   SELECT
-//     last7.activity_day AS day,
-//     COALESCE(SUM(e.point), 0) AS value
-//   FROM last7
-//   LEFT JOIN public.eco_actions e
-//     ON e.user_id = :user_id AND e.activity_date::date = last7.activity_day
-//   GROUP BY last7.activity_day
-//   ORDER BY last7.activity_day ASC
-// ");
 $chartStart = new DateTimeImmutable('today -6 days');
 $chartEnd = new DateTimeImmutable('tomorrow');
 $weeklyActivityRows = supabaseRequest('eco_actions', HttpMethod::Get, [

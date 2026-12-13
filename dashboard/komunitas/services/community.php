@@ -27,23 +27,6 @@ function formatCommunityRow(array $community): array {
 
 function fetchPopularCommunities(int $limit = 5): array {
   try {
-    // $sql = "
-    //   SELECT
-    //     c.id,
-    //     c.name,
-    //     c.description,
-    //     c.city,
-    //     c.image,
-    //     c.caption,
-    //     c.tags,
-    //     c.created_at,
-    //     GREATEST(COALESCE(c.member_count, 0), COUNT(cm.id)) AS member_count
-    //   FROM public.communities c
-    //   LEFT JOIN public.community_members cm ON cm.community_id = c.id
-    //   GROUP BY c.id, c.name, c.description, c.city, c.image, c.caption, c.tags, c.created_at, c.member_count
-    //   ORDER BY member_count DESC, c.created_at DESC
-    //   LIMIT :limit
-    // ";
     $communities = supabaseRequest('communities', HttpMethod::Get, [
       'select' => 'id,name,description,city,image,caption,tags,created_at,member_count',
     ]);
@@ -81,15 +64,6 @@ function fetchPopularCommunities(int $limit = 5): array {
 
 function fetchDiscoverCommunities(): array {
   try {
-    /*
-    $stmt = $pdo->query("
-      SELECT c.id, c.name, c.description, c.city, c.image, c.caption,
-             c.tags, c.created_at, COALESCE(c.member_count, 0) AS member_count
-      FROM public.communities c
-      ORDER BY c.created_at DESC
-    ");
-    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    */
     $rows = supabaseRequest('communities', HttpMethod::Get, [
       'select' => 'id,name,description,city,image,caption,tags,created_at,member_count',
       'order' => 'created_at.desc',
@@ -177,11 +151,6 @@ function fetchJoinedCommunityIdsByUser(string $userId): array {
   }
 
   try {
-    /*
-    $stmt = $pdo->prepare("SELECT community_id FROM public.community_members WHERE user_id = :user_id");
-    $stmt->execute([':user_id' => $userId]);
-    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    */
     $rows = supabaseRequest('community_members', HttpMethod::Get, [
       'select' => 'community_id',
       'user_id' => EQUALS($userId),
@@ -304,16 +273,6 @@ function fetchCommunityById(string $communityId): ?array {
   }
 
   try {
-    /*
-    $stmt = $pdo->prepare("
-      SELECT c.id, c.name, c.description, c.city, c.image, c.caption,
-             c.tags, c.created_at, c.owner_id,
-             COALESCE(c.member_count, 0) AS member_count
-      FROM public.communities c WHERE c.id = :community_id
-    ");
-    $stmt->execute([':community_id' => $communityId]);
-    $community = $stmt->fetch(PDO::FETCH_ASSOC);
-    */
     return supabaseRequest('communities', HttpMethod::Get, [
       'select' => 'id,name,description,city,image,caption,tags,created_at,owner_id,member_count',
       'id' => EQUALS($communityId),
@@ -342,23 +301,6 @@ function createCommunity(string $userId, array $payload): array {
 
   ensureCommunityFeatureSchema();
   try {
-    /*
-    $stmt = $pdo->prepare("
-      INSERT INTO public.communities (name, description, city, image, member_count, caption, tags, owner_id)
-      VALUES (:name, :description, :city, :image, 1, :caption, :tags, :owner_id)
-      RETURNING *
-    ");
-    $stmt->execute([
-      ':name' => $name,
-      ':description' => $description !== '' ? $description : null,
-      ':city' => $city,
-      ':image' => $image,
-      ':caption' => $description !== '' ? $description : $name,
-      ':tags' => $tags !== [] ? $tags : null,
-      ':owner_id' => $userId,
-    ]);
-    $community = $stmt->fetch(PDO::FETCH_ASSOC);
-    */
     $community = supabaseRequest('communities', HttpMethod::Post, [], [
       'name' => $name,
       'description' => $description !== '' ? $description : null,
@@ -370,15 +312,6 @@ function createCommunity(string $userId, array $payload): array {
       'owner_id' => $userId,
     ])[0];
 
-    /*
-    $memberStmt = $pdo->prepare("
-      INSERT INTO public.community_members (community_id, user_id, role)
-      VALUES (:community_id, :user_id, 'owner')
-    ");
-    $memberStmt->execute([':community_id' => $community['id'], ':user_id' => $userId]);
-    $pdo->prepare("UPDATE public.community_members SET role='owner' WHERE community_id=:community_id AND user_id=:user_id")
-      ->execute([':community_id' => $community['id'], ':user_id' => $userId]);
-    */
     $memberResponse = supabaseRequest('community_members', HttpMethod::Post, [], [
       'community_id' => $community['id'],
       'user_id' => $userId,
@@ -402,14 +335,6 @@ function joinCommunity(string $userId, string $communityId): array {
   }
 
   try {
-    /*
-    $check = $pdo->prepare("
-      SELECT id FROM public.community_members
-      WHERE user_id = :user_id AND community_id = :community_id LIMIT 1
-    ");
-    $check->execute([':user_id' => $userId, ':community_id' => $communityId]);
-    $alreadyJoined = (bool) $check->fetch();
-    */
     $membership = supabaseRequest('community_members', HttpMethod::Get, [
       'select' => 'id',
       'user_id' => EQUALS($userId),
@@ -420,14 +345,6 @@ function joinCommunity(string $userId, string $communityId): array {
     if ($membership) {
       return ['success' => true, 'message' => 'Anda sudah tergabung di komunitas ini.'];
     }
-
-    /*
-    $insert = $pdo->prepare("
-      INSERT INTO public.community_members (community_id, user_id)
-      VALUES (:community_id, :user_id)
-    ");
-    $insert->execute([':community_id' => $communityId, ':user_id' => $userId]);
-    */
     $insertResponse = supabaseRequest('community_members', HttpMethod::Post, [], [
       'community_id' => $communityId,
       'user_id' => $userId,
@@ -510,11 +427,6 @@ function isCommunityOwner(string $userId, array $community): bool {
 function isCommunityMember(string $userId, string $communityId): bool {
   if (empty($userId) || empty($communityId)) return false;
   try {
-    /*
-    $stmt = $pdo->prepare("SELECT id FROM public.community_members WHERE user_id = :user_id AND community_id = :community_id LIMIT 1");
-    $stmt->execute([':user_id' => $userId, ':community_id' => $communityId]);
-    $isMember = (bool) $stmt->fetchColumn();
-    */
     $membership = supabaseRequest('community_members', HttpMethod::Get, [
       'select' => 'id',
       'user_id' => EQUALS($userId),
@@ -540,10 +452,6 @@ function updateCommunity(string $userId, string $communityId, array $payload): a
   $tags = array_values(array_filter(array_map('trim', preg_split('/[,;]/', (string) ($payload['tags'] ?? '')) ?: [])));
 
   try {
-    /*
-    $stmt = $pdo->prepare("UPDATE public.communities SET name=:name, description=:description, city=:city, image=:image, caption=:caption, tags=:tags WHERE id=:id");
-    $stmt->execute([':name' => $name, ':description' => $description ?: null, ':city' => $city, ':image' => $image, ':caption' => $description ?: $name, ':tags' => $tags !== [] ? $tags : null, ':id' => $communityId]);
-    */
     $updatedCommunity = supabaseRequest('communities', HttpMethod::Patch, [
       'id' => EQUALS($communityId),
     ], [
@@ -570,10 +478,6 @@ function createCommunityPost(string $userId, string $communityId, array $payload
   if ($caption === '' && $image === '') return ['success' => false, 'message' => 'Tuliskan postingan atau lampirkan gambar.'];
   try {
     ensureCommunityFeatureSchema();
-    /*
-    $stmt = $pdo->prepare("INSERT INTO public.community_posts (community_id, user_id, caption, image) VALUES (:community_id, :user_id, :caption, :image)");
-    $stmt->execute([':community_id' => $communityId, ':user_id' => $userId, ':caption' => $caption ?: null, ':image' => $image ?: null]);
-    */
     $createdPost = supabaseRequest('community_posts', HttpMethod::Post, [], [
       'community_id' => $communityId,
       'user_id' => $userId,
@@ -637,12 +541,6 @@ function toggleCommunityPostLike(string $userId, string $postId): array {
     if ($communityId === '' || !isCommunityMember($userId, $communityId)) {
       return ['success' => false, 'message' => 'Gabung ke komunitas untuk menyukai postingan.'];
     }
-
-    /*
-    $existingStmt = $pdo->prepare("SELECT id FROM public.community_post_likes WHERE post_id = :post_id AND user_id = :user_id LIMIT 1");
-    $existingStmt->execute([':post_id' => $postId, ':user_id' => $userId]);
-    $existingLike = (bool) $existingStmt->fetchColumn();
-    */
     $existingLike = supabaseRequest('community_post_likes', HttpMethod::Get, [
       'select' => 'id',
       'post_id' => EQUALS($postId),
@@ -651,20 +549,12 @@ function toggleCommunityPostLike(string $userId, string $postId): array {
     ])[0];
 
     if ($existingLike) {
-      /*
-      $stmt = $pdo->prepare("DELETE FROM public.community_post_likes WHERE post_id = :post_id AND user_id = :user_id");
-      $stmt->execute([':post_id' => $postId, ':user_id' => $userId]);
-      */
       $mutationResponse = supabaseRequest('community_post_likes', HttpMethod::Delete, [
         'post_id' => EQUALS($postId),
         'user_id' => EQUALS($userId),
       ]);
       $liked = false;
     } else {
-      /*
-      $stmt = $pdo->prepare("INSERT INTO public.community_post_likes (post_id, user_id) VALUES (:post_id, :user_id)");
-      $stmt->execute([':post_id' => $postId, ':user_id' => $userId]);
-      */
       $mutationResponse = supabaseRequest('community_post_likes', HttpMethod::Post, [], [
         'post_id' => $postId,
         'user_id' => $userId,
@@ -674,10 +564,6 @@ function toggleCommunityPostLike(string $userId, string $postId): array {
     $countStmt = $pdo->prepare("SELECT COUNT(*) FROM public.community_post_likes WHERE post_id = :post_id");
     $countStmt->execute([':post_id' => $postId]);
     $likeCount = (int) $countStmt->fetchColumn();
-    /*
-    $updateStmt = $pdo->prepare("UPDATE public.community_posts SET like_count = :like_count WHERE id = :post_id");
-    $updateStmt->execute([':like_count' => $likeCount, ':post_id' => $postId]);
-    */
     $countUpdateResponse = supabaseRequest('community_posts', HttpMethod::Patch, [
       'id' => EQUALS($postId),
     ], [
@@ -718,14 +604,6 @@ function addCommunityPostComment(string $userId, string $postId, string $content
     if ($communityId === '' || !isCommunityMember($userId, $communityId)) {
       return ['success' => false, 'message' => 'Gabung ke komunitas untuk membalas postingan.'];
     }
-
-    /*
-    $insertStmt = $pdo->prepare("
-      INSERT INTO public.community_post_comments (post_id, user_id, content)
-      VALUES (:post_id, :user_id, :content)
-    ");
-    $insertStmt->execute([':post_id' => $postId, ':user_id' => $userId, ':content' => $content]);
-    */
     $commentResponse = supabaseRequest('community_post_comments', HttpMethod::Post, [], [
       'post_id' => $postId,
       'user_id' => $userId,
@@ -738,10 +616,6 @@ function addCommunityPostComment(string $userId, string $postId, string $content
     $countStmt = $pdo->prepare("SELECT COUNT(*) FROM public.community_post_comments WHERE post_id = :post_id");
     $countStmt->execute([':post_id' => $postId]);
     $commentCount = (int) $countStmt->fetchColumn();
-    /*
-    $updateStmt = $pdo->prepare("UPDATE public.community_posts SET comment_count = :comment_count WHERE id = :post_id");
-    $updateStmt->execute([':comment_count' => $commentCount, ':post_id' => $postId]);
-    */
     $countUpdateResponse = supabaseRequest('community_posts', HttpMethod::Patch, [
       'id' => EQUALS($postId),
     ], [
@@ -816,10 +690,6 @@ function createCommunityEvent(string $userId, string $communityId, array $payloa
   try {
     ensureCommunityFeatureSchema();
     $eventDate = trim((string) ($payload['event_date'] ?? '')) ?: null;
-    /*
-    $stmt = $pdo->prepare("INSERT INTO public.community_events (community_id,title,description,location,event_date,image,created_by) VALUES (:community_id,:title,:description,:location,:event_date,:image,:created_by)");
-    $stmt->execute([':community_id' => $communityId, ':title' => $title, ':description' => trim((string)($payload['description'] ?? '')) ?: null, ':location' => trim((string)($payload['location'] ?? '')) ?: null, ':event_date' => $eventDate, ':image' => trim((string)($payload['image'] ?? '')) ?: null, ':created_by' => $userId]);
-    */
     $createdEvent = supabaseRequest('community_events', HttpMethod::Post, [], [
       'community_id' => $communityId,
       'title' => $title,
@@ -852,11 +722,6 @@ function joinCommunityEvent(string $userId, string $eventId): array {
   if (empty($userId) || empty($eventId)) return ['success' => false, 'message' => 'Data event tidak valid.'];
   try {
     ensureCommunityFeatureSchema();
-    /*
-    $stmt = $pdo->prepare("SELECT community_id FROM public.community_events WHERE id=:event_id");
-    $stmt->execute([':event_id' => $eventId]);
-    $communityId = $stmt->fetchColumn();
-    */
     $communityId = supabaseRequest('community_events', HttpMethod::Get, [
       'select' => 'community_id',
       'id' => EQUALS($eventId),
@@ -878,10 +743,6 @@ function removeCommunityMember(string $ownerId, string $communityId, string $mem
   if (!$community || !isCommunityOwner($ownerId, $community)) return ['success' => false, 'message' => 'Hanya pemilik yang dapat mengelola anggota.'];
   if ($memberId === $ownerId) return ['success' => false, 'message' => 'Pemilik tidak dapat menghapus dirinya sendiri.'];
   try {
-    /*
-    $stmt = $pdo->prepare("DELETE FROM public.community_members WHERE community_id=:community_id AND user_id=:member_id");
-    $stmt->execute([':community_id' => $communityId, ':member_id' => $memberId]);
-    */
     $deletedMembership = supabaseRequest('community_members', HttpMethod::Delete, [
       'community_id' => EQUALS($communityId),
       'user_id' => EQUALS($memberId),
@@ -900,17 +761,6 @@ function fetchOwnedCommunitiesByUser(string $userId): array {
   if (empty($userId)) return [];
 
   try {
-    /*
-    $stmt = $pdo->prepare("
-      SELECT c.id, c.name, c.description, c.city, c.image, c.caption,
-             c.tags, c.created_at, c.owner_id, 'owner' AS role,
-             COALESCE(c.member_count, 0) AS member_count
-      FROM public.communities c WHERE c.owner_id = :user_id
-      ORDER BY c.created_at DESC
-    ");
-    $stmt->execute([':user_id' => $userId]);
-    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    */
     $rows = supabaseRequest('communities', HttpMethod::Get, [
       'select' => 'id,name,description,city,image,caption,tags,created_at,owner_id,member_count',
       'owner_id' => EQUALS($userId),

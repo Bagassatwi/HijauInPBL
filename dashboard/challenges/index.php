@@ -51,11 +51,6 @@ try {
     }
 
     if ($formValues['reward_badge'] !== '') {
-      /*
-      $badgeStmt = $pdo->prepare('SELECT 1 FROM public.badges WHERE id = :id LIMIT 1');
-      $badgeStmt->execute([':id' => $formValues['reward_badge']]);
-      $badgeExists = (bool) $badgeStmt->fetchColumn();
-      */
       $badge = supabaseRequest('badges', HttpMethod::Get, [
         'select' => 'id',
         'id' => EQUALS($formValues['reward_badge']),
@@ -65,24 +60,6 @@ try {
         throw new InvalidArgumentException('Badge reward tidak ditemukan.');
       }
     }
-
-    /*
-    $insertStmt = $pdo->prepare('
-      INSERT INTO public.challenges
-        (title, description, image, duration, reward_point, reward_badge, tag)
-      VALUES
-        (:title, :description, :image, :duration, :reward_point, :reward_badge, :tag)
-    ');
-    $insertStmt->execute([
-      ':title' => $formValues['title'],
-      ':description' => $formValues['description'],
-      ':image' => $formValues['image'] !== '' ? $formValues['image'] : null,
-      ':duration' => $duration,
-      ':reward_point' => $rewardPoint,
-      ':reward_badge' => $formValues['reward_badge'] !== '' ? $formValues['reward_badge'] : null,
-      ':tag' => $formValues['tag'],
-    ]);
-    */
     $createdChallenge = supabaseRequest('challenges', HttpMethod::Post, [], [
       'title' => $formValues['title'],
       'description' => $formValues['description'],
