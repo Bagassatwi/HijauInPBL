@@ -255,18 +255,9 @@ function refreshUserProgress(PDO $pdo, string $userId): array {
 }
 
 function refreshUserEcoScore(PDO $pdo, string $userId): int {
-  $stmt = $pdo->prepare("
-    UPDATE public.profiles p
-    SET eco_score = COALESCE((
-      SELECT SUM(ea.point)
-      FROM public.eco_actions ea
-      WHERE ea.user_id = p.id AND ea.status = 'verified'
-    ), 0)
-    WHERE p.id = :user_id
-    RETURNING eco_score
-  ");
-  $stmt->execute([':user_id' => $userId]);
-  $ecoScore = $stmt->fetchColumn();
+  $ecoScore = supabaseRequestRPC('recalculate_eco_score', HttpMethod::Post, [
+    'p_user_id' => $userId
+  ]);
 
   if ($ecoScore === false) {
     throw new RuntimeException('Profil pengguna tidak ditemukan saat menghitung Eco Score.');
