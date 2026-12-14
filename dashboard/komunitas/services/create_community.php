@@ -4,7 +4,7 @@
 header('Content-Type: application/json');
 
 require_once APP_DIR . '/utils/connection.php';
-require_once APP_DIR . '/utils/community.php';
+require_once __DIR__ . '/community.php';
 
 $userId = $_SESSION['user']['id'] ?? '';
 
