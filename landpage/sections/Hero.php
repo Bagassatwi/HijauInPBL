@@ -57,7 +57,7 @@ foreach ($heroFallback as $key => $fallbackValue) {
             </a>
 
             <!-- Tombol Lihat Demo -->
-            <a href="demo.php" class="flex h-12 lg:h-14 w-full sm:w-auto items-center justify-center gap-3 rounded-2xl border border-[#A7D8B4] bg-white px-6 lg:px-8 font-semibold text-[#076635] transition hover:bg-green-50">
+            <a href="https://drive.google.com/file/d/1znR53t3KfY0CFqTbBeKTPTe7gCRkp0-4/view?usp=sharing" class="flex h-12 lg:h-14 w-full sm:w-auto items-center justify-center gap-3 rounded-2xl border border-[#A7D8B4] bg-white px-6 lg:px-8 font-semibold text-[#076635] transition hover:bg-green-50" target="_blank">
                 <div class="flex h-7 w-7 items-center justify-center rounded-full border border-[#11773D]">
                     <svg class="w-5 h-5 text-[#11773D] ml-0.5" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M8 5v14l11-7z" />
