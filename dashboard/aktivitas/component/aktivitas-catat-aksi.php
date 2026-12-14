@@ -6,7 +6,7 @@
       dapatkan XP serta memberi dampak positif!
     </p>
     <button id="openModalBtn" type="button" onclick="document.getElementById('createModal')?.showModal && document.getElementById('createModal').showModal()" class="mt-8 flex h-[56px] w-[190px] items-center justify-center gap-3 rounded-[14px] bg-[#11773D] text-[18px] font-semibold text-white hover:bg-[#0D6433]">
-      ➕ Catat Aksi
+      + Catat Aksi
     </button>
   </div>
   <div class="flex w-full justify-end lg:w-[58%]">
