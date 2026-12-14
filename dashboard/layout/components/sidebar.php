@@ -135,7 +135,7 @@ $navItems = $isAdmin ? [
       </p>
     </div>
   </div>
-  <div class="overflow-y-auto scrollbar-thin">
+  <div class="overflow-y-auto scrollbar-thin flex-1 flex flex-col">
     <nav class="flex flex-col flex-1 gap-3 px-5 py-3">
       <?php foreach ($navItems as $item) : ?>
         <?php
