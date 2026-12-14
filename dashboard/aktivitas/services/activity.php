@@ -255,7 +255,7 @@ function refreshUserProgress(PDO $pdo, string $userId): array {
 }
 
 function refreshUserEcoScore(PDO $pdo, string $userId): int {
-  $ecoScore = supabaseRequestRPC('recalculate_eco_score', HttpMethod::Post, [
+  $ecoScore = supabaseRequestRPC('recalculate_eco_score', HttpMethod::Post, [], [
     'p_user_id' => $userId
   ]);
 
