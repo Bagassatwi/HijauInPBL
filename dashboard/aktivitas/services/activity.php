@@ -175,6 +175,28 @@ function getUserXp(PDO $pdo, string $userId): int {
   return (int)($row['xp'] ?? 0);
 }
 
+function refreshUserStreak(string $userId): int {
+  $response = supabaseRequestRPC('update_user_streak', HttpMethod::Post, [], [
+    'p_user_id' => $userId,
+  ]);
+
+  if (is_array($response) && (isset($response['code']) || isset($response['message']))) {
+    throw new RuntimeException('Gagal memperbarui streak: ' . ($response['message'] ?? 'RPC Supabase gagal.'));
+  }
+
+  $profile = supabaseRequest('profiles', HttpMethod::Get, [
+    'select' => 'streak',
+    'id' => EQUALS($userId),
+    'limit' => 1,
+  ])[0] ?? null;
+
+  if (!is_array($profile) || !array_key_exists('streak', $profile)) {
+    throw new RuntimeException('Profil pengguna tidak ditemukan saat memperbarui streak.');
+  }
+
+  return (int)$profile['streak'];
+}
+
 function getWeeklyActivityInsight(PDO $pdo, string $userId): array {
   $stmt = $pdo->prepare("
     SELECT

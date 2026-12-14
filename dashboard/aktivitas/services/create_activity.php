@@ -175,6 +175,7 @@ $activityDate = $payload['activity_date'] ?? date('Y-m-d');
 $activityTime = $payload['activity_time'] ?? date('H:i');
 $activityDateTime = $activityDate . ' ' . $activityTime;
 $location = trim((string) ($payload['location'] ?? ''));
+$activityCommitted = false;
 
 try {
     $pdo->beginTransaction();
@@ -207,6 +208,8 @@ try {
     // backfillActivityImpactEstimates((string)$sessionUserId);
     $ecoScore = refreshUserEcoScore($pdo, (string)$sessionUserId);
     $pdo->commit();
+    $activityCommitted = true;
+    $streak = refreshUserStreak((string)$sessionUserId);
 
     echo json_encode([
         'status' => 'success',
@@ -215,6 +218,7 @@ try {
         'challenge_updates' => $challengeUpdates,
         'xp' => $userProgress['xp'],
         'level' => $userProgress['level'],
+        'streak' => $streak,
         'eco_score' => $ecoScore,
         'impact' => $impact
     ]);
@@ -226,7 +230,9 @@ try {
     http_response_code(500);
     echo json_encode([
         'status' => 'error',
-        'message' => 'Gagal menambahkan aktivitas: ' . $e->getMessage()
+        'message' => ($activityCommitted
+            ? 'Aktivitas berhasil ditambahkan, tetapi streak gagal diperbarui: '
+            : 'Gagal menambahkan aktivitas: ') . $e->getMessage()
     ]);
     exit;
 }
