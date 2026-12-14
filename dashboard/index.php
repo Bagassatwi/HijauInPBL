@@ -2,6 +2,7 @@
 
 require_once __DIR__ . '/layout/layoutopen.php';
 require_once APP_DIR . '/utils/connection.php';
+require_once APP_DIR . '/utils/supabaseHelper.php';
 require_once APP_DIR . '/utils/level.php';
 require_once __DIR__ . '/aktivitas/services/activity.php';
 require_once __DIR__ . '/challenge/services/challenge.php';
@@ -32,10 +33,11 @@ $normalizeMissionText = function (string $value): string {
   $value = preg_replace('/\s+/', ' ', $value);
   return str_replace(['-', '_'], ' ', $value);
 };
-
-$userStmt = $pdo->prepare("SELECT * FROM public.profiles WHERE id = :id LIMIT 1");
-$userStmt->execute([':id' => $userId]);
-$userProfile = $userStmt->fetch(PDO::FETCH_ASSOC) ?: [];
+$userProfile = supabaseRequest('profiles', HttpMethod::Get, [
+  'select' => '*',
+  'id' => EQUALS((string) $userId),
+  'limit' => 1,
+])[0];
 
 $fullName = $userProfile['full_name'] ?? ($_SESSION['user']['full_name'] ?? $_SESSION['user']['name'] ?? 'User');
 $avatarUrl = !empty($userProfile['avatar_url']) ? $userProfile['avatar_url'] : '/assets/avatar.webp';
@@ -51,45 +53,17 @@ $progressInfo = getLevelProgress($xp, $levels);
 $nextLevelXp = max(1, (int) ($progressInfo['nextXp'] ?? 100));
 $xpProgressPercentage = $progressInfo['isMaxLevel'] ? 100 : min(100, round(($xp / max(1, $nextLevelXp)) * 100));
 
-$todayStatsStmt = $pdo->prepare("
-  SELECT
-    COUNT(*) AS total_actions,
-    COALESCE(SUM(point), 0) AS total_points,
-    COALESCE(SUM(COALESCE(co2_saved, 0)), 0) AS co2_saved,
-    COALESCE(SUM(COALESCE(water_saved, 0)), 0) AS water_saved,
-    COALESCE(SUM(COALESCE(energy_saved, 0)), 0) AS energy_saved
-  FROM public.eco_actions
-  WHERE user_id = :user_id AND activity_date::date = CURRENT_DATE
-");
-$todayStatsStmt->execute([':user_id' => $userId]);
-$todayStats = $todayStatsStmt->fetch(PDO::FETCH_ASSOC) ?: [
-  'total_actions' => 0,
-  'total_points' => 0,
-  'co2_saved' => 0,
-  'water_saved' => 0,
-  'energy_saved' => 0,
-];
+$todayStats = supabaseRequestRPC('f_get_today_stat', HttpMethod::Get, [
+  'userid' => $userId
+])[0];
 
 $todayActionsCount = (int) ($todayStats['total_actions'] ?? 0);
 $todayActionsTarget = 5;
 $todayActionsPercent = min(100, round(($todayActionsCount / max(1, $todayActionsTarget)) * 100));
 
-$weeklyStmt = $pdo->prepare("
-  WITH last7 AS (
-    SELECT generate_series(CURRENT_DATE - INTERVAL '6 days', CURRENT_DATE, INTERVAL '1 day')::date AS activity_day
-  )
-  SELECT
-    last7.activity_day AS day,
-    COALESCE(SUM(e.point), 0) AS eco,
-    COALESCE(SUM(COALESCE(e.co2_saved, 0)), 0) AS co2
-  FROM last7
-  LEFT JOIN public.eco_actions e
-    ON e.user_id = :user_id AND e.activity_date::date = last7.activity_day
-  GROUP BY last7.activity_day
-  ORDER BY last7.activity_day ASC
-");
-$weeklyStmt->execute([':user_id' => $userId]);
-$weeklyRows = $weeklyStmt->fetchAll(PDO::FETCH_ASSOC);
+$weeklyRows = supabaseRequestRPC('f_get_weekly_eco_summary', HttpMethod::Get, [
+  'p_user_id' => $userId
+]);
 
 $dayMap = [
   'Mon' => 'Sen',
@@ -129,16 +103,12 @@ if (count($chartData) < 7) {
   }
   $chartData = $filledData;
 }
-
-$recentActionsStmt = $pdo->prepare("
-  SELECT *
-  FROM public.eco_actions
-  WHERE user_id = :user_id
-  ORDER BY activity_date DESC
-  LIMIT 5
-");
-$recentActionsStmt->execute([':user_id' => $userId]);
-$recentActions = $recentActionsStmt->fetchAll(PDO::FETCH_ASSOC);
+$recentActions = supabaseRequest('eco_actions', HttpMethod::Get, [
+  'select' => '*',
+  'user_id' => EQUALS((string) $userId),
+  'order' => 'activity_date.desc',
+  'limit' => 5,
+]);
 
 $missionSeeds = [
   ['title' => 'Membawa tumbler', 'point' => '+20'],
@@ -185,23 +155,9 @@ foreach (array_slice($recentActions, 0, 3) as $activity) {
   ];
 }
 
-$activeChallengeStmt = $pdo->prepare("
-  SELECT
-    uc.progress,
-    uc.target,
-    uc.status,
-    ch.title,
-    ch.image,
-    ch.reward_point,
-    ch.duration
-  FROM public.user_challenges uc
-  JOIN public.challenges ch ON ch.id = uc.challenge_id
-  WHERE uc.user_id = :user_id AND uc.status = 'active'
-  ORDER BY uc.joined_at DESC
-  LIMIT 1
-");
-$activeChallengeStmt->execute([':user_id' => $userId]);
-$activeChallenge = $activeChallengeStmt->fetch(PDO::FETCH_ASSOC);
+$activeChallenge = supabaseRequestRPC('f_get_user_active_challenge', HttpMethod::Get, [
+  'p_user_id' => (string) $userId,
+])[0] ?? [];
 
 if ($activeChallenge) {
   $challengeTitle = (string) ($activeChallenge['title'] ?? 'Challenge aktif');
@@ -221,16 +177,13 @@ if ($activeChallenge) {
   $challengeDayText = "Belum ada challenge";
 }
 
-$badgeStmt = $pdo->prepare("
-  SELECT b.name, b.image
-  FROM public.user_badges ub
-  JOIN public.badges b ON b.id = ub.badge_id
-  WHERE ub.user_id = :user_id
-  ORDER BY ub.earned_at DESC
-  LIMIT 4
-");
-$badgeStmt->execute([':user_id' => $userId]);
-$badges = $badgeStmt->fetchAll(PDO::FETCH_ASSOC);
+$badgeRows = supabaseRequestRPC('f_get_user_badges', HttpMethod::Get, [
+  'p_user_id' => (string) $userId,
+  'p_limit' => 4,
+]);
+$badges = array_map(function (array $row): array {
+  return ['name' => $row['name'] ?? null, 'image' => $row['image'] ?? null];
+}, $badgeRows);
 
 $badgeFallback = [
   ['name' => 'Eco Warrior', 'image' => '/assets/dashboard/ecowarrior.webp'],
@@ -468,7 +421,7 @@ $usageText = $todayActionsCount > 0
   </div>
 
   <div class="xl:grid-cols-3 lg:grid-cols-4 grid grid-cols-1 gap-6">
-    <div class="rounded-3xl xl:col-span-1 col-span-2 p-6 bg-white shadow-sm">
+    <div class="rounded-3xl lg:col-span-2 xl:col-span-1 col-span-1 p-6 bg-white shadow-sm">
       <div class="flex items-center justify-between mb-6">
         <h3 class="text-[22px] font-semibold text-[#0B0F1F]">Challenge Aktif</h3>
         <button class="flex items-center gap-1 text-base font-bold text-[#11773D]">Lihat Semua</button>
@@ -501,7 +454,7 @@ $usageText = $todayActionsCount > 0
       </div>
     </div>
 
-    <div class="rounded-3xl xl:col-span-1 p-7 col-span-2 bg-white shadow-sm">
+    <div class="rounded-3xl p-7 lg:col-span-2 xl:col-span-1 col-span-1 bg-white shadow-sm">
       <div class="flex items-center justify-between mb-6">
         <h3 class="text-[22px] font-semibold text-[#101828]">Achievement Terbaru</h3>
         <button class="text-[16px] font-semibold text-[#11773D]">Lihat Semua →</button>
@@ -518,7 +471,7 @@ $usageText = $todayActionsCount > 0
       </div>
     </div>
 
-    <div class="rounded-3xl xl:col-span-1 col-span-4 p-6 bg-white shadow-sm">
+    <div class="rounded-3xl lg:col-span-4 xl:col-span-1 col-span-1 p-6 bg-white shadow-sm">
       <div class="flex items-center justify-between mb-6">
         <h3 class="text-[22px] font-bold text-[#0B0F1F]">Aktivitas Terbaru</h3>
         <button class="text-base font-bold text-[#11773D]">Lihat Semua</button>
@@ -532,7 +485,7 @@ $usageText = $todayActionsCount > 0
               </div>
               <div>
                 <div class="text-sm font-bold text-[#0B0F1F]"><?= htmlspecialchars($activity['title']) ?></div>
-                <div class="text-xs text-gray-500">Hari ini • <?= htmlspecialchars($activity['time']) ?></div>
+                <div class="text-xs text-gray-500"><?= htmlspecialchars($activity['time']) ?></div>
               </div>
             </div>
             <span class="text-sm font-bold text-[#11773D]">+<?= (int) $activity['point'] ?> XP</span>

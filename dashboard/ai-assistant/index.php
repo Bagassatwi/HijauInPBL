@@ -1,5 +1,6 @@
 <?php
 include $_SERVER["DOCUMENT_ROOT"] . '/utils/connection.php';
+require_once APP_DIR . '/utils/supabaseHelper.php';
 include_once '../layout/layoutopen.php';
 
 $userId = $_SESSION['user']['id'] ?? '';
@@ -7,15 +8,12 @@ $userId = $_SESSION['user']['id'] ?? '';
 // Fetch chat history from database
 $messages = [];
 try {
-  $stmt = $pdo->prepare("
-        SELECT role, content 
-        FROM public.messages 
-        WHERE user_id = :user_id 
-        ORDER BY created_at ASC
-    ");
-  $stmt->execute(['user_id' => $userId]);
-  $messages = $stmt->fetchAll(PDO::FETCH_ASSOC);
-} catch (PDOException $e) {
+  $messages = supabaseRequest('messages', HttpMethod::Get, [
+    'select' => 'role,content',
+    'user_id' => EQUALS((string) $userId),
+    'order' => 'created_at.asc',
+  ]);
+} catch (Throwable $e) {
   error_log('Fetch messages error: ' . $e->getMessage());
 }
 

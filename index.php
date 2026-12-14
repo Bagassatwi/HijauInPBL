@@ -1,4 +1,15 @@
 <?php
+$envFile = dirname(__DIR__) . DIRECTORY_SEPARATOR . '.env';
+$env = [];
+if (file_exists($envFile)) {
+  $env = parse_ini_file($envFile);
+  foreach ($env as $key => $value) {
+    putenv($key . '=' . $value);
+  }
+} else {
+  $env = getenv();
+  $_ENV = [...$_ENV, ...$env];
+}
 if (session_status() === PHP_SESSION_NONE) {
   session_start();
 }
@@ -11,6 +22,8 @@ if (is_file($fullPath) && pathinfo($fullPath, PATHINFO_EXTENSION) === 'php') {
   chdir(dirname($fullPath));
   require $fullPath;
   exit;
+} else if (pathinfo($fullPath, PATHINFO_EXTENSION) !== 'php') {
+  return false;
 }
 if ($path == '/') {
   require APP_DIR . '/landpage/index.php';

@@ -1,6 +1,7 @@
 <?php
 
 require_once APP_DIR . '/utils/connection.php';
+require_once APP_DIR . '/utils/supabaseHelper.php';
 if (session_status() === PHP_SESSION_NONE) {
   session_start();
 }
@@ -31,16 +32,12 @@ if (!$apiKey) {
 }
 
 try {
-  // Fetch last 20 messages for context
-  $historyStmt = $pdo->prepare("
-        SELECT role, content 
-        FROM public.messages 
-        WHERE user_id = :user_id 
-        ORDER BY created_at ASC 
-        LIMIT 20
-    ");
-  $historyStmt->execute(['user_id' => $userId]);
-  $history = $historyStmt->fetchAll(PDO::FETCH_ASSOC);
+  $history = supabaseRequest('messages', HttpMethod::Get, [
+    'select' => 'role,content',
+    'user_id' => EQUALS((string) $userId),
+    'order' => 'created_at.asc',
+    'limit' => 20,
+  ]);
 
   $contents = [];
   foreach ($history as $msg) {
@@ -81,6 +78,7 @@ try {
 
   if ($httpCode >= 400 || !$response) {
     $errorMsg = curl_error($ch);
+    error_log($response);
     throw new Exception("Gemini API Error: HTTP " . $errorMsg);
   }
 
@@ -88,22 +86,18 @@ try {
   $aiResponseText = $responseData['candidates'][0]['content']['parts'][0]['text'] ?? 'Maaf, tidak ada jawaban yang dihasilkan.';
 
   // Insert user message and AI response into database
-  $insertStmt = $pdo->prepare("
-        INSERT INTO public.messages (user_id, role, content, created_at) 
-        VALUES (:user_id, :role, :content, NOW())
-    ");
 
-  $insertStmt->execute([
-    'user_id' => $userId,
-    'role'    => 'user',
-    'content' => $userPrompt
-  ]);
-
-  $insertStmt->execute([
-    'user_id' => $userId,
-    'role'    => 'model',
-    'content' => $aiResponseText
-  ]);
+  foreach (
+    [
+      ['user_id' => $userId, 'role' => 'user', 'content' => $userPrompt],
+      ['user_id' => $userId, 'role' => 'model', 'content' => $aiResponseText],
+    ] as $message
+  ) {
+    $insertedMessage = supabaseRequest('messages', HttpMethod::Post, [], $message)[0];
+    if (!$insertedMessage) {
+      throw new RuntimeException('Failed to save chat message to Supabase.');
+    }
+  }
 
   echo json_encode([
     'status'   => 'success',

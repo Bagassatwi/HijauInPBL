@@ -1,5 +1,6 @@
 <?php
 require_once APP_DIR . '/dashboard/layout/layoutopen.php';
+require_once APP_DIR . '/utils/supabaseHelper.php';
 if (session_status() === PHP_SESSION_NONE) {
   session_start();
 }
@@ -16,34 +17,29 @@ $formOptions = [
 ];
 $selectedForm = (string) ($_GET['form'] ?? '');
 $selectedStatus = (string) ($_GET['status'] ?? '');
-$conditions = [];
-$params = [];
+$params = [
+  'select' => 'id,form_key,data,attachment_path,attachment_name,status,created_at',
+  'order' => 'created_at.desc',
+  'limit' => 100,
+];
 
 if (isset($formOptions[$selectedForm])) {
-  $conditions[] = 'form_key = :form_key';
-  $params[':form_key'] = $selectedForm;
+  $params['form_key'] = EQUALS($selectedForm);
 } else {
   $selectedForm = '';
 }
 if ($selectedStatus !== '' && preg_match('/^[a-z_]{1,30}$/', $selectedStatus)) {
-  $conditions[] = 'status = :status';
-  $params[':status'] = $selectedStatus;
+  $params['status'] = EQUALS($selectedStatus);
 } else {
   $selectedStatus = '';
 }
 
-$sql = 'SELECT id, form_key, data, attachment_path, attachment_name, status, created_at FROM public.landing_form_submissions';
-if ($conditions !== []) {
-  $sql .= ' WHERE ' . implode(' AND ', $conditions);
-}
-$sql .= ' ORDER BY created_at DESC LIMIT 100';
 $submissions = [];
 $loadError = false;
 
 try {
-  $stmt = $pdo->prepare($sql);
-  $stmt->execute($params);
-  $submissions = $stmt->fetchAll(PDO::FETCH_ASSOC);
+  $response = supabaseRequest('landing_form_submissions', HttpMethod::Get, $params);
+  $submissions = $response;
 } catch (Throwable $error) {
   $loadError = true;
 }

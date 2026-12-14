@@ -27,57 +27,58 @@ $communityMembers = [];
 
 try {
   ensureCommunityFeatureSchema();
-  $postsStmt = $pdo->prepare("
-    SELECT cp.id, cp.caption, cp.image, cp.created_at,
-           (SELECT COUNT(*) FROM public.community_post_likes cpl_count WHERE cpl_count.post_id = cp.id) AS like_count,
-           (SELECT COUNT(*) FROM public.community_post_comments cpc_count WHERE cpc_count.post_id = cp.id) AS comment_count,
-           EXISTS (
-             SELECT 1 FROM public.community_post_likes cpl
-             WHERE cpl.post_id = cp.id AND cpl.user_id = :user_id
-           ) AS user_liked,
-           p.full_name AS user_name, p.avatar_url AS user_avatar
-    FROM public.community_posts cp
-    LEFT JOIN public.profiles p ON p.id = cp.user_id
-    WHERE cp.community_id = :community_id
-    ORDER BY cp.created_at DESC
-    LIMIT 5
-  ");
-  $postsStmt->execute([':community_id' => $community['id'], ':user_id' => $_SESSION['user']['id'] ?? null]);
-  $communityPosts = $postsStmt->fetchAll(PDO::FETCH_ASSOC);
+  $userId = (string) ($_SESSION['user']['id'] ?? '');
+  $postRows = supabaseRequestRPC('f_get_community_posts_with_profiles', HttpMethod::Get, [
+    'p_community_id' => (string) $community['id'],
+    'p_user_id' => $userId !== '' ? $userId : null,
+  ]);
+  $communityPosts = $postRows;
 
+  $likeCounts = [];
+  $commentCounts = [];
   if (!empty($communityPosts)) {
-    $commentParams = [];
-    $commentPlaceholders = [];
-    foreach (array_column($communityPosts, 'id') as $index => $postId) {
-      $placeholder = ':post_id_' . $index;
-      $commentPlaceholders[] = $placeholder;
-      $commentParams[$placeholder] = $postId;
+    $postIds = array_map('strval', array_column($communityPosts, 'id'));
+    $postIdFilter = 'in.(' . implode(',', $postIds) . ')';
+    $likeRows = supabaseRequest('community_post_likes', HttpMethod::Get, [
+      'select' => 'post_id',
+      'post_id' => $postIdFilter,
+    ]);
+    foreach ($likeRows as $like) {
+      $postId = (string) ($like['post_id'] ?? '');
+      $likeCounts[$postId] = ($likeCounts[$postId] ?? 0) + 1;
     }
-    $commentStmt = $pdo->prepare("
-      SELECT cpc.post_id, cpc.content, cpc.created_at, p.full_name AS user_name
-      FROM public.community_post_comments cpc
-      LEFT JOIN public.profiles p ON p.id = cpc.user_id
-      WHERE cpc.post_id IN (" . implode(', ', $commentPlaceholders) . ")
-      ORDER BY cpc.created_at ASC
-    ");
-    $commentStmt->execute($commentParams);
-    foreach ($commentStmt->fetchAll(PDO::FETCH_ASSOC) as $comment) {
-      $postComments[(string) $comment['post_id']][] = $comment;
+
+    $commentRows = supabaseRequestRPC('f_get_community_post_comments', HttpMethod::Get, [
+      'p_post_ids' => '{' . implode(',', $postIds) . '}',
+    ]);
+    foreach ($commentRows as $comment) {
+      $postId = (string) $comment['post_id'];
+      $postComments[$postId][] = $comment;
+      $commentCounts[$postId] = ($commentCounts[$postId] ?? 0) + 1;
     }
   }
+  foreach ($communityPosts as &$post) {
+    $postId = (string) ($post['id'] ?? '');
+    $post['like_count'] = $likeCounts[$postId] ?? 0;
+    $post['comment_count'] = $commentCounts[$postId] ?? 0;
+  }
+  unset($post);
 
-  $membersStmt = $pdo->prepare("
-    SELECT p.full_name, p.avatar_url, p.eco_score, cm.joined_at
-    FROM public.community_members cm
-    LEFT JOIN public.profiles p ON p.id = cm.user_id
-    WHERE cm.community_id = :community_id
-    ORDER BY cm.joined_at DESC
-    LIMIT 8
-  ");
-  $membersStmt->execute([':community_id' => $community['id']]);
-  $communityMembers = $membersStmt->fetchAll(PDO::FETCH_ASSOC);
+  $memberRows = supabaseRequestRPC('f_get_community_member_profiles', HttpMethod::Get, [
+    'p_community_id' => (string) $community['id'],
+    'p_limit' => 8,
+  ]);
+  $communityMembers = array_map(function (array $row): array {
+    return [
+      'full_name' => $row['full_name'] ?? null,
+      'avatar_url' => $row['avatar_url'] ?? null,
+      'eco_score' => $row['eco_score'] ?? null,
+      'joined_at' => $row['joined_at'] ?? null,
+    ];
+  }, $memberRows);
 } catch (Throwable $e) {
   $communityPosts = [];
+  $postComments = [];
   $communityMembers = [];
 }
 

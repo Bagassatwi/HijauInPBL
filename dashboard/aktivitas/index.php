@@ -6,8 +6,8 @@ require_once __DIR__ . '/services/activity.php';
 
 $userId = $_SESSION['user']['id'] ?? '';
 
-// backfillActivityImpactEstimates($pdo, $userId);
-$activities = getAllActivities($pdo, $userId);
+// backfillActivityImpactEstimates($userId);
+$activities = getAllActivities($userId);
 $categories = getCategories($pdo);
 $impactEstimateByTitle = [];
 foreach (

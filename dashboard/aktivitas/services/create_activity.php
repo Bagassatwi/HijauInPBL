@@ -5,6 +5,7 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 include_once APP_DIR . '/utils/connection.php';
+include_once APP_DIR . '/utils/supabaseHelper.php';
 include_once __DIR__ . '/activity.php';
 
 function uploadActivityToSupabase(array $file): string {
@@ -86,18 +87,11 @@ if (empty($payload['category_id']) || empty(trim((string) ($payload['title'] ?? 
     ]);
     exit;
 }
-
-$categoryStmt = $pdo->prepare('SELECT name, point FROM public.categories WHERE id = :id LIMIT 1');
-$categoryStmt->execute([':id' => $payload['category_id']]);
-$category = $categoryStmt->fetch(PDO::FETCH_ASSOC);
-if (!$category) {
-    http_response_code(400);
-    echo json_encode([
-        'status' => 'error',
-        'message' => 'Kategori aktivitas tidak ditemukan.'
-    ]);
-    exit;
-}
+$category = supabaseRequest('categories', HttpMethod::Get, [
+    'select' => 'name,point',
+    'id' => EQUALS((string) $payload['category_id']),
+    'limit' => 1,
+])[0];
 $point = (int)($category['point'] ?? 0);
 $impact = estimateActivityImpact(
     (string)($category['name'] ?? ''),
@@ -210,7 +204,7 @@ try {
     require_once APP_DIR . '/dashboard/challenge/services/challenge.php';
     $challengeUpdates = syncChallengeProgress($pdo, (string)$sessionUserId);
     $userProgress = refreshUserProgress($pdo, (string)$sessionUserId);
-    // backfillActivityImpactEstimates($pdo, (string)$sessionUserId);
+    // backfillActivityImpactEstimates((string)$sessionUserId);
     $ecoScore = refreshUserEcoScore($pdo, (string)$sessionUserId);
     $pdo->commit();
 
