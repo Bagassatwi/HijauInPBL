@@ -51,14 +51,6 @@ $navItems = $isAdmin ? [
   <path d="M4 4h16v16H4z"/>
   <path d="M8 8h8M8 12h8M8 16h5"/>
 </svg>'
-  ],
-  [
-    'name' => 'Leaderboard',
-    'path' => '/dashboard/leaderboard',
-    'icon' => '<svg xmlns="http://www.w3.org/2000/svg" class="shrink-0 w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em">
-      <path d="M8 21V7m8 14V3m-8 9h8"/>
-      <path d="M6 7h12"/>
-    </svg>'
   ]
 ] : [
   [
@@ -111,6 +103,14 @@ $navItems = $isAdmin ? [
 </svg>'
   ],
   [
+    'name' => 'Leaderboard',
+    'path' => '/dashboard/leaderboard',
+    'icon' => '<svg xmlns="http://www.w3.org/2000/svg" class="shrink-0 w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em">
+      <path d="M8 21V7m8 14V3m-8 9h8"/>
+      <path d="M6 7h12"/>
+    </svg>'
+  ],
+  [
     'name' => 'Profil',
     'path' => '/dashboard/profil',
     'icon' => '<svg xmlns="http://www.w3.org/2000/svg" class="shrink-0 w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="1em" height="1em">
@@ -135,39 +135,41 @@ $navItems = $isAdmin ? [
       </p>
     </div>
   </div>
+  <div class="overflow-y-auto scrollbar-thin">
+    <nav class="flex flex-col flex-1 gap-3 px-5 py-3">
+      <?php foreach ($navItems as $item) : ?>
+        <?php
+        $isActive = ($pathname === $item['path']);
+        if ($pathname === '/dashboard' && $item['path'] === '/dashboard') {
+          $isActive = TRUE;
+        }
+        if (strpos($pathname, 'komunitas') !== FALSE && $item['path'] === '/dashboard/komunitas') {
+          $isActive = TRUE;
+        }
+        ?>
+        <a href="<?= htmlspecialchars($item['path']) ?>"
+          class="flex h-15 items-center gap-4 rounded-2xl px-5 transition-all duration-200 <?= $isActive ? 'bg-[#F1F8F3] text-[#11773D]' : 'text-[#344054] hover:bg-[#F8FAF8]' ?>">
+          <div class="<?= $isActive ? 'text-[#11773D]' : 'text-[#2BA24C]' ?>">
+            <?= $item['icon'] ?>
+          </div>
+          <span class="text-[18px] font-semibold"><?= htmlspecialchars($item['name']) ?></span>
+        </a>
+      <?php endforeach; ?>
+    </nav>
 
-  <nav class="flex flex-col flex-1 gap-3 px-5 py-3">
-    <?php foreach ($navItems as $item) : ?>
-      <?php
-      $isActive = ($pathname === $item['path']);
-      if ($pathname === '/dashboard' && $item['path'] === '/dashboard') {
-        $isActive = TRUE;
-      }
-      if (strpos($pathname, 'komunitas') !== FALSE && $item['path'] === '/dashboard/komunitas') {
-        $isActive = TRUE;
-      }
-      ?>
-      <a href="<?= htmlspecialchars($item['path']) ?>"
-        class="flex h-15 items-center gap-4 rounded-2xl px-5 transition-all duration-200 <?= $isActive ? 'bg-[#F1F8F3] text-[#11773D]' : 'text-[#344054] hover:bg-[#F8FAF8]' ?>">
-        <div class="<?= $isActive ? 'text-[#11773D]' : 'text-[#2BA24C]' ?>">
-          <?= $item['icon'] ?>
-        </div>
-        <span class="text-[18px] font-semibold"><?= htmlspecialchars($item['name']) ?></span>
-      </a>
-    <?php endforeach; ?>
-  </nav>
-
-  <!-- Promo Box -->
-  <div
-    class="bg-linear-to-b from-[#F1F8F3] to-white rounded-2xl relative p-4 mx-4 overflow-hidden text-center border border-gray-100">
-    <h3 class="text-[#0B0F1F] relative z-10 mb-2 text-base font-bold">
-      Ayo terus jaga bumi! 🌍
-    </h3>
-    <p class="relative z-10 mb-4 text-base text-gray-600">
-      Setiap aksi kecil berdampak besar untuk masa depan kita.
-    </p>
-    <img loading="lazy" src="/assets/dashboard/bum.webp" alt="Earth" class="opacity-90 relative z-10 object-cover w-full h-32" />
+    <!-- Promo Box -->
+    <div
+      class="bg-linear-to-b from-[#F1F8F3] to-white rounded-2xl relative p-4 mx-4 overflow-hidden text-center border border-gray-100">
+      <h3 class="text-[#0B0F1F] relative z-10 mb-2 text-base font-bold">
+        Ayo terus jaga bumi! 🌍
+      </h3>
+      <p class="relative z-10 mb-4 text-base text-gray-600">
+        Setiap aksi kecil berdampak besar untuk masa depan kita.
+      </p>
+      <img loading="lazy" src="/assets/dashboard/bum.webp" alt="Earth" class="opacity-90 relative z-10 object-cover w-full h-32" />
+    </div>
   </div>
+
 
   <!-- User Profile Mini -->
   <div class="p-4 border-t border-gray-100">
