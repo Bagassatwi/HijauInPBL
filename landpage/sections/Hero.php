@@ -29,9 +29,7 @@ foreach ($heroFallback as $key => $fallbackValue) {
 <section class="relative w-full mx-auto px-8 pt-12 pb-20 flex flex-col lg:flex-row items-center justify-between">
     <div class="w-full lg:w-1/2 text-left z-10">
         <div class="inline-flex items-center gap-2 px-4 py-2 mb-6 text-xs font-semibold text-[#11773D] bg-[#F2FAF3] rounded-full border border-green-100">
-            <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 512 512">
-                <path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zM369 209L241 337c-9.4 9.4-24.6 9.4-33.9 0l-64-64c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l47 47L335 175c9.4-9.4 24.6-9.4 33.9 0s9.4 24.6 0 33.9z" />
-            </svg>
+            <i class="fa-solid fa-circle-check text-sm" aria-hidden="true"></i>
             <?= htmlspecialchars((string) $heroContent['badge'], ENT_QUOTES, 'UTF-8') ?>
         </div>
 
@@ -50,17 +48,13 @@ foreach ($heroFallback as $key => $fallbackValue) {
             <!-- Tombol Mulai Sekarang -->
             <a href="/register.php" class="flex h-12 lg:h-14 w-full sm:w-auto items-center justify-center gap-3 rounded-2xl bg-[#11773D] px-6 lg:px-8 font-semibold text-white transition hover:bg-[#06572d]">
                 Mulai Sekarang
-                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                </svg>
+                <i class="fa-solid fa-arrow-right text-base text-white" aria-hidden="true"></i>
             </a>
 
             <!-- Tombol Lihat Demo -->
             <a href="https://drive.google.com/file/d/1znR53t3KfY0CFqTbBeKTPTe7gCRkp0-4/view?usp=sharing" class="flex h-12 lg:h-14 w-full sm:w-auto items-center justify-center gap-3 rounded-2xl border border-[#A7D8B4] bg-white px-6 lg:px-8 font-semibold text-[#076635] transition hover:bg-green-50" target="_blank">
                 <div class="flex h-7 w-7 items-center justify-center rounded-full border border-[#11773D]">
-                    <svg class="w-5 h-5 text-[#11773D] ml-0.5" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M8 5v14l11-7z" />
-                    </svg>
+                    <i class="fa-solid fa-play ml-0.5 text-xl text-[#11773D]" aria-hidden="true"></i>
                 </div>
                 Lihat Demo
             </a>

@@ -24,10 +24,7 @@ include '../../includes/navbar.php';
   <div class="mb-6">
     <a class="text-brand-700 hover:text-brand-800 inline-flex items-center gap-2 text-sm font-semibold transition-colors"
       href="../edukasi/">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-        <path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5">
-        </path>
-      </svg>
+      <i class="fa-solid fa-arrow-left text-base" aria-hidden="true"></i>
       Kembali ke Edukasi
     </a>
   </div>
@@ -40,18 +37,12 @@ include '../../includes/navbar.php';
       <span
         class="px-3.5 py-1 bg-brand-100/70 text-brand-800 font-semibold rounded-full text-xs tracking-wide">Tips</span>
       <div class="flex items-center gap-1.5">
-        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-          <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"
-            stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-        </svg>
+        <i class="fa-regular fa-calendar text-base text-gray-400" aria-hidden="true"></i>
         <span>12 Mei 2024</span>
       </div>
       <span class="w-1.5 h-1.5 bg-gray-300 rounded-full"></span>
       <div class="flex items-center gap-1.5">
-        <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-          <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"
-            stroke-width="2"></path>
-        </svg>
+        <i class="fa-regular fa-clock text-base text-gray-400" aria-hidden="true"></i>
         <span>5 menit baca</span>
       </div>
     </div>
@@ -87,12 +78,7 @@ include '../../includes/navbar.php';
           <div
             class="bg-brand-50 border-brand-500 shrink-0 text-brand-700 group-hover:scale-110 relative z-10 flex items-center justify-center w-12 h-12 transition-transform border-2 rounded-full shadow-sm">
             <!-- Botol Minum Icon -->
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-              stroke-width="2" viewbox="0 0 24 24">
-              <path d="M10 2h4"></path>
-              <path d="M10 5h4"></path>
-              <path d="M9 8h6v12a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2Z"></path>
-            </svg>
+            <i class="fa-solid fa-bottle-water text-2xl" aria-hidden="true"></i>
           </div>
           <div class="pt-1.5">
             <h3 class="text-slate-900 text-base font-bold">Hari 1 – Bawa Botol Minum Sendiri</h3>
@@ -105,11 +91,7 @@ include '../../includes/navbar.php';
           <div
             class="bg-brand-50 border-brand-500 shrink-0 text-brand-700 group-hover:scale-110 relative z-10 flex items-center justify-center w-12 h-12 transition-transform border-2 rounded-full shadow-sm">
             <!-- Tolak Sedotan Icon -->
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-              stroke-width="2" viewbox="0 0 24 24">
-              <circle cx="12" cy="12" r="10"></circle>
-              <path d="m4.93 4.93 14.14 14.14"></path>
-            </svg>
+            <i class="fa-solid fa-ban text-2xl" aria-hidden="true"></i>
           </div>
           <div class="pt-1.5">
             <h3 class="text-slate-900 text-base font-bold">Hari 2 – Tolak Sedotan Plastik</h3>
@@ -122,12 +104,7 @@ include '../../includes/navbar.php';
           <div
             class="bg-brand-50 border-brand-500 shrink-0 text-brand-700 group-hover:scale-110 relative z-10 flex items-center justify-center w-12 h-12 transition-transform border-2 rounded-full shadow-sm">
             <!-- Tas Belanja Icon -->
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-              stroke-width="2" viewbox="0 0 24 24">
-              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-              <path d="M3 6h18"></path>
-              <path d="M16 10a4 4 0 0 1-8 0"></path>
-            </svg>
+            <i class="fa-solid fa-bag-shopping text-2xl" aria-hidden="true"></i>
           </div>
           <div class="pt-1.5">
             <h3 class="text-slate-900 text-base font-bold">Hari 3 – Bawa Tas Belanja Sendiri</h3>
@@ -140,11 +117,7 @@ include '../../includes/navbar.php';
           <div
             class="bg-brand-50 border-brand-500 shrink-0 text-brand-700 group-hover:scale-110 relative z-10 flex items-center justify-center w-12 h-12 transition-transform border-2 rounded-full shadow-sm">
             <!-- Daun/Produk Icon -->
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-              stroke-width="2" viewbox="0 0 24 24">
-              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
-              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
-            </svg>
+            <i class="fa-solid fa-leaf text-2xl" aria-hidden="true"></i>
           </div>
           <div class="pt-1.5">
             <h3 class="text-slate-900 text-base font-bold">Hari 4 – Pilih Produk Tanpa Plastik</h3>
@@ -157,12 +130,7 @@ include '../../includes/navbar.php';
           <div
             class="bg-brand-50 border-brand-500 shrink-0 text-brand-700 group-hover:scale-110 relative z-10 flex items-center justify-center w-12 h-12 transition-transform border-2 rounded-full shadow-sm">
             <!-- Wadah Makan Icon -->
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-              stroke-width="2" viewbox="0 0 24 24">
-              <rect height="12" rx="2" width="18" x="3" y="8"></rect>
-              <path d="M7 4h10"></path>
-              <path d="M12 4v4"></path>
-            </svg>
+            <i class="fa-solid fa-box text-2xl" aria-hidden="true"></i>
           </div>
           <div class="pt-1.5">
             <h3 class="text-slate-900 text-base font-bold">Hari 5 – Gunakan Wadah Makan Sendiri</h3>
@@ -175,13 +143,7 @@ include '../../includes/navbar.php';
           <div
             class="bg-brand-50 border-brand-500 shrink-0 text-brand-700 group-hover:scale-110 relative z-10 flex items-center justify-center w-12 h-12 transition-transform border-2 rounded-full shadow-sm">
             <!-- Kantong Plastik Larangan Icon -->
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-              stroke-width="2" viewbox="0 0 24 24">
-              <path
-                d="M5 9c0-.8.6-1.5 1.4-1.6l2.1-.3c.8-.1 1.5-.9 1.5-1.7V4a2 2 0 0 1 4 0v1.4c0 .8.7 1.6 1.5 1.7l2.1.3c.8.1 1.4.8 1.4 1.6v10a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V9Z">
-              </path>
-              <line x1="4" x2="20" y1="4" y2="20"></line>
-            </svg>
+            <i class="fa-solid fa-ban text-2xl" aria-hidden="true"></i>
           </div>
           <div class="pt-1.5">
             <h3 class="text-slate-900 text-base font-bold">Hari 6 – Hindari Kantong Plastik</h3>
@@ -194,13 +156,7 @@ include '../../includes/navbar.php';
           <div
             class="bg-brand-50 border-brand-500 shrink-0 text-brand-700 group-hover:scale-110 relative z-10 flex items-center justify-center w-12 h-12 transition-transform border-2 rounded-full shadow-sm">
             <!-- Evaluasi/Share Icon -->
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-              stroke-width="2" viewbox="0 0 24 24">
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
+            <i class="fa-solid fa-users text-2xl" aria-hidden="true"></i>
           </div>
           <div class="pt-1.5">
             <h3 class="text-slate-900 text-base font-bold">Hari 7 – Evaluasi dan Bagikan</h3>
@@ -229,9 +185,7 @@ include '../../includes/navbar.php';
         </div>
         <!-- Plant Deco on right side -->
         <div class="sm:block shrink-0 hidden opacity-25">
-          <svg class="text-emerald-700 w-24 h-24" fill="currentColor" viewbox="0 0 24 24">
-            <path d="M12 2L9.5 8.5L3 11L9.5 13.5L12 20L14.5 13.5L21 11L14.5 8.5L12 2Z"></path>
-          </svg>
+          <i class="fa-solid fa-star text-[96px] text-emerald-700" aria-hidden="true"></i>
         </div>
       </div>
     </article>
@@ -265,38 +219,22 @@ include '../../includes/navbar.php';
           <!-- WhatsApp -->
           <button aria-label="Share on WhatsApp"
             class="bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white flex items-center justify-center w-10 h-10 transition-colors rounded-full shadow-xs">
-            <svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
-              <path
-                d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.19 8.19 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24">
-              </path>
-            </svg>
+            <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i>
           </button>
           <!-- Facebook -->
           <button aria-label="Share on Facebook"
             class="bg-blue-50 hover:bg-blue-600 hover:text-white flex items-center justify-center w-10 h-10 text-blue-600 transition-colors rounded-full shadow-xs">
-            <svg class="w-5 h-5 fill-current" viewbox="0 0 24 24">
-              <path
-                d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95">
-              </path>
-            </svg>
+            <i class="fa-brands fa-facebook-f text-xl" aria-hidden="true"></i>
           </button>
           <!-- Twitter/X -->
           <button aria-label="Share on Twitter"
             class="bg-sky-50 text-sky-500 hover:bg-sky-500 hover:text-white flex items-center justify-center w-10 h-10 transition-colors rounded-full shadow-xs">
-            <svg class="w-4 h-4 fill-current" viewbox="0 0 24 24">
-              <path
-                d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z">
-              </path>
-            </svg>
+            <i class="fa-brands fa-x-twitter text-base" aria-hidden="true"></i>
           </button>
           <!-- Copy Link -->
           <button aria-label="Copy Article Link"
             class="hover:bg-gray-700 hover:text-white flex items-center justify-center w-10 h-10 text-gray-600 transition-colors bg-gray-100 rounded-full shadow-xs">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-              <path
-                d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"
-                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
-            </svg>
+            <i class="fa-solid fa-link text-xl" aria-hidden="true"></i>
           </button>
         </div>
       </div>
@@ -315,10 +253,7 @@ include '../../includes/navbar.php';
                 Mengenal Jenis Sampah dan Cara Mengelolanya
               </h5>
               <span class="inline-flex items-center gap-1 text-[11px] text-gray-400 mt-1 font-medium">
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-                  <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"
-                    stroke-width="2"></path>
-                </svg>
+                <i class="fa-regular fa-clock text-xs" aria-hidden="true"></i>
                 5 menit baca
               </span>
             </div>
@@ -334,10 +269,7 @@ include '../../includes/navbar.php';
                 10 Cara Hemat Energi di Rumah
               </h5>
               <span class="inline-flex items-center gap-1 text-[11px] text-gray-400 mt-1 font-medium">
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-                  <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"
-                    stroke-width="2"></path>
-                </svg>
+                <i class="fa-regular fa-clock text-xs" aria-hidden="true"></i>
                 4 menit baca
               </span>
             </div>
@@ -353,10 +285,7 @@ include '../../includes/navbar.php';
                 Pentingnya Menjaga Ekosistem Laut
               </h5>
               <span class="inline-flex items-center gap-1 text-[11px] text-gray-400 mt-1 font-medium">
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-                  <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"
-                    stroke-width="2"></path>
-                </svg>
+                <i class="fa-regular fa-clock text-xs" aria-hidden="true"></i>
                 6 menit baca
               </span>
             </div>
@@ -375,19 +304,11 @@ include '../../includes/navbar.php';
         <a class="bg-brand-800 hover:bg-brand-900 rounded-xl inline-flex items-center justify-center w-full gap-2 px-4 py-3 text-sm font-bold text-white transition-all shadow-md"
           href="/landpage/komunitas">
           Gabung Komunitas
-          <svg class="w-4 h-4" fill="currentColor" viewbox="0 0 20 20">
-            <path
-              d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z">
-            </path>
-          </svg>
+          <i class="fa-solid fa-users text-base" aria-hidden="true"></i>
         </a>
         <!-- Graphic representation of sprout & globe -->
         <div class="opacity-90 flex justify-center mt-4">
-          <svg class="text-emerald-600 w-24 h-24" fill="none" stroke="currentColor" stroke-width="1.5"
-            viewbox="0 0 24 24">
-            <circle cx="12" cy="12" fill="#e6f7ec" r="9" stroke="currentColor"></circle>
-            <path d="M12 17v-8m0 0l-3 3m3-3l3 3" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
+          <i class="fa-solid fa-seedling text-[96px] text-emerald-600" aria-hidden="true"></i>
         </div>
       </div>
     </aside>
@@ -421,10 +342,7 @@ include '../../includes/navbar.php';
             Manfaat Menanam Pohon untuk Lingkungan
           </h4>
           <div class="flex items-center gap-1.5 text-xs text-gray-400 font-medium pt-2 border-t border-gray-50">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-              <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2"></path>
-            </svg>
+            <i class="fa-regular fa-clock text-sm" aria-hidden="true"></i>
             <span>6 menit baca</span>
           </div>
         </div>
@@ -447,10 +365,7 @@ include '../../includes/navbar.php';
             5 Tips Mengurangi Sampah di Pantai
           </h4>
           <div class="flex items-center gap-1.5 text-xs text-gray-400 font-medium pt-2 border-t border-gray-50">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-              <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2"></path>
-            </svg>
+            <i class="fa-regular fa-clock text-sm" aria-hidden="true"></i>
             <span>4 menit baca</span>
           </div>
         </div>
@@ -473,10 +388,7 @@ include '../../includes/navbar.php';
             Daur Ulang: Langkah Kecil Dampak Besar
           </h4>
           <div class="flex items-center gap-1.5 text-xs text-gray-400 font-medium pt-2 border-t border-gray-50">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-              <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"
-                stroke-width="2"></path>
-            </svg>
+            <i class="fa-regular fa-clock text-sm" aria-hidden="true"></i>
             <span>5 menit baca</span>
           </div>
         </div>

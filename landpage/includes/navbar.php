@@ -89,16 +89,7 @@ $navItems = fetchLandingPageContent('global', 'navigation', $navItems);
       id="menu-btn"
       onclick="toggleMenu()"
       class="h-11 w-11 rounded-xl lg:hidden focus:outline-none flex items-center justify-center border border-gray-200">
-      <svg
-        id="menu-icon"
-        xmlns="http://www.w3.org/2000/svg"
-        class="h-6 w-6 text-[#076635]"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke="currentColor"
-        stroke-width="2">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
+      <i id="menu-icon" class="fa-solid fa-bars text-2xl text-[#076635]" aria-hidden="true"></i>
     </button>
   </div>
 
@@ -142,10 +133,7 @@ $navItems = fetchLandingPageContent('global', 'navigation', $navItems);
 
     menu.classList.toggle('hidden');
 
-    if (menu.classList.contains('hidden')) {
-      icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />';
-    } else {
-      icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />';
-    }
+    icon.classList.toggle('fa-bars', menu.classList.contains('hidden'));
+    icon.classList.toggle('fa-xmark', !menu.classList.contains('hidden'));
   }
 </script>

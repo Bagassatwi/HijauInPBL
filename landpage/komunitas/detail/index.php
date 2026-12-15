@@ -147,9 +147,7 @@ include '../../includes/navbar.php';
   <div class="mb-6">
     <a class="text-brand-700 hover:text-brand-800 inline-flex items-center gap-2 text-sm font-semibold transition-colors"
       href="/landpage/komunitas">
-      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-        <path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
-      </svg>
+      <i class="fa-solid fa-arrow-left text-base" aria-hidden="true"></i>
       Kembali ke komunitas
     </a>
   </div>

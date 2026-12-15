@@ -403,18 +403,14 @@ $features = fetchLandingPageContent('cara-kerja', 'features', $features);
                 <a href="/register.php" class="flex items-center justify-between gap-4 rounded-2xl bg-[#11773D] px-6 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-green-800 sm:gap-6 sm:px-7">
                     <span>Daftar Gratis Sekarang</span>
                     <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-[#11773D] shadow-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                        </svg>
+                        <i class="fa-solid fa-arrow-right text-base" aria-hidden="true"></i>
                     </span>
                 </a>
 
                 <!-- Tombol 2: Lihat Cara Kerja -->
                 <a href="https://drive.google.com/file/d/1znR53t3KfY0CFqTbBeKTPTe7gCRkp0-4/view?usp=sharing" target="_blank" class="flex items-center justify-center gap-3 rounded-2xl border border-green-200 bg-white px-6 py-3.5 text-sm font-semibold text-[#11773D] shadow-sm transition hover:border-[#11773D] sm:px-7">
                     <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#11773D] text-xs text-[#11773D]">
-                        <svg class="ml-0.5 h-5 w-5 fill-current" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z" />
-                        </svg>
+                        <i class="fa-solid fa-play ml-0.5 text-xl" aria-hidden="true"></i>
                     </span>
                     <span>Lihat Cara Kerja</span>
                 </a>

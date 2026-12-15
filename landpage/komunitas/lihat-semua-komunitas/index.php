@@ -40,10 +40,7 @@ include '../../includes/navbar.php';
         <div>
             <a class="inline-flex items-center gap-2 text-sm font-semibold text-[#076635] hover:text-[#11773D] transition-colors"
                 href="/landpage/komunitas/">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24">
-                    <path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round"
-                        stroke-width="2.5"></path>
-                </svg>
+                <i class="fa-solid fa-arrow-left text-base" aria-hidden="true"></i>
                 Kembali ke Komunitas
             </a>
         </div>

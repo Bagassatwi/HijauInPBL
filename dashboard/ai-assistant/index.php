@@ -59,9 +59,7 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
           id="heroSendBtn"
           type="button"
           class="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#11773D] text-white hover:bg-[#0D6433]">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-          </svg>
+          <i class="fa-solid fa-paper-plane text-base" aria-hidden="true"></i>
         </button>
       </div>
 
@@ -171,9 +169,7 @@ $firstName = explode(' ', trim($_SESSION['user']['full_name'] ?? 'Budi'))[0];
             placeholder="Ketik pesan kamu..."
             class="flex-1 px-5 text-[16px] outline-none placeholder:text-[#98A2B3]" />
           <button id="sendChatBtn" type="button" class="flex w-15 items-center justify-center bg-[#11773D] text-white hover:bg-[#0e6232]">
-            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
-            </svg>
+            <i class="fa-solid fa-paper-plane text-base" aria-hidden="true"></i>
           </button>
         </div>
       </div>

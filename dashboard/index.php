@@ -210,9 +210,7 @@ $usageText = $todayActionsCount > 0
           <div class="flex items-center gap-2">
             <h3 class="text-[22px] font-semibold text-[#101828]">Eco Score</h3>
             <div class="flex h-8 w-8 items-center justify-center rounded-full bg-[#EEF8F0]">
-              <svg class="w-4.5 h-4.5 text-[#11773D]" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M17 8C8 10 59 16.17 3.82 22 2c0 0 1.34-3.52 2.66-5.83C4.4 12.08 7.37 7.02 12 5c5.33-2.33 10-1 10-1s-1.33 2.33-5 4z" />
-              </svg>
+              <i class="fa-solid fa-leaf text-[18px] text-[#11773D]" aria-hidden="true"></i>
             </div>
           </div>
 
@@ -254,9 +252,7 @@ $usageText = $todayActionsCount > 0
     <!-- Aksi Hari Ini -->
     <div class="rounded-3xl sm:p-6 lg:col-span-5 xl:col-span-3 2xl:col-span-2 sm:col-span-4 min-w-0 p-4 bg-white shadow-sm">
       <div class="flex items-center gap-3 mb-8">
-        <svg class="h-7 w-7 text-[#11773D]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
+        <i class="fa-solid fa-calendar-day text-[28px] text-[#11773D]" aria-hidden="true"></i>
         <h3 class="text-[22px] font-semibold text-[#101828]">Aksi Hari Ini</h3>
       </div>
 
@@ -278,9 +274,7 @@ $usageText = $todayActionsCount > 0
     <!-- Dampak Hari Ini -->
     <div class="rounded-3xl sm:p-8 lg:col-span-8 xl:col-span-12 2xl:col-span-4 2xl:order-3 sm:col-span-8 flex flex-col justify-between order-4 min-w-0 gap-8 p-4 bg-white shadow-sm">
       <h3 class="flex items-center gap-2 text-lg font-semibold text-[#101828] sm:text-[22px]">
-        <svg class="w-6 h-6 text-[#11773D]" fill="currentColor" viewBox="0 0 24 24">
-          <path d="M17 8C8 10 59 16.17 3.82 22 2c0 0 1.34-3.52 2.66-5.83C4.4 12.08 7.37 7.02 12 5c5.33-2.33 10-1 10-1s-1.33 2.33-5 4z" />
-        </svg>
+        <i class="fa-solid fa-leaf text-2xl text-[#11773D]" aria-hidden="true"></i>
         Dampak Hari Ini
       </h3>
 
@@ -315,9 +309,7 @@ $usageText = $todayActionsCount > 0
     <div class="grid min-w-0 sm:grid-cols-2 grid-cols-1 2xl:col-span-2 rounded-3xl border border-[#EAECF0] sm:col-span-4 lg:col-span-4 order-3 2xl:order-4 bg-white p-4 shadow-sm sm:p-6">
       <div class="flex flex-col justify-between">
         <h3 class="flex items-center gap-2 text-[22px] font-semibold text-[#101828]">
-          <svg class="w-6 h-6 text-[#FF8A00]" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 23c6.075 0 11-4.925 11-11 0-4.12-2.264-7.71-5.618-9.61-.417-.237-.946.035-.97.513-.15 2.94-1.895 5.485-4.412 6.643C10.66 4.975 8.12 2.37 8.082 2.33c-.34-.352-.924-.23-1.106.233C5.698 5.764 5 8.783 5 12c0 6.075 4.925 11 11 11z" />
-          </svg>
+          <i class="fa-solid fa-fire text-2xl text-[#FF8A00]" aria-hidden="true"></i>
           Streak
         </h3>
         <span class="text-center">
@@ -370,9 +362,7 @@ $usageText = $todayActionsCount > 0
             <div class="flex items-center gap-4">
               <?php if ($item['done']): ?>
                 <div class="flex h-6 w-6 items-center justify-center rounded-md bg-[#11773D]">
-                  <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                  </svg>
+                  <i class="fa-solid fa-check text-[14px] text-white" aria-hidden="true"></i>
                 </div>
               <?php else: ?>
                 <div class="h-6 w-6 rounded-full border-2 border-[#D0D5DD]"></div>
@@ -386,9 +376,7 @@ $usageText = $todayActionsCount > 0
 
       <button class="mt-6 flex w-full items-center justify-center gap-2 text-[18px] font-semibold text-[#11773D]">
         Lihat Semua Misi
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-        </svg>
+        <i class="fa-solid fa-arrow-right text-base" aria-hidden="true"></i>
       </button>
     </div>
 
@@ -413,9 +401,7 @@ $usageText = $todayActionsCount > 0
 
         <button class="mt-4 flex h-12.5 w-full items-center justify-center gap-2 rounded-[14px] bg-[#11773D] text-[18px] font-semibold text-white hover:bg-[#0D6433]">
           Tanya Sekarang
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-          </svg>
+          <i class="fa-solid fa-comment-dots text-xl" aria-hidden="true"></i>
         </button>
       </div>
     </div>

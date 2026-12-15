@@ -16,6 +16,7 @@ $mulai_hari_index = 3; // Contoh: Mulai hari Rabu
     <title>Kalender HijauIn</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body class="bg-gray-50 flex items-center justify-center min-h-screen">
 
@@ -26,7 +27,7 @@ $mulai_hari_index = 3; // Contoh: Mulai hari Rabu
       <div class="relative flex items-center justify-between px-2 mb-4">
         <button type="button" class="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-gray-100 text-gray-700 transition">
           <!-- Chevron Left -->
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          <i class="fa-solid fa-chevron-left text-base" aria-hidden="true"></i>
         </button>
 
         <h2 class="text-sm font-semibold text-gray-800 select-none">
@@ -35,7 +36,7 @@ $mulai_hari_index = 3; // Contoh: Mulai hari Rabu
 
         <button type="button" class="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-gray-100 text-gray-700 transition">
           <!-- Chevron Right -->
-          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          <i class="fa-solid fa-chevron-right text-base" aria-hidden="true"></i>
         </button>
       </div>
 

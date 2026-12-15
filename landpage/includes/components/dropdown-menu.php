@@ -20,9 +20,8 @@ function render_dropdown($label, $items = [], $align = 'left') {
             class="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#076635]/50 transition"
         >
             <?= $label; ?>
-            <svg class="h-4 w-4 text-gray-500 transition-transform duration-200" :class="{ 'rotate-180': open }" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
-            </svg>
+            <i class="fa-solid fa-chevron-down h-4 w-4 text-base text-gray-500 transition-transform duration-200"
+                :class="{ 'rotate-180': open }" aria-hidden="true"></i>
         </button>
 
         <!-- Dropdown Popup Content -->

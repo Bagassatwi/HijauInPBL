@@ -71,9 +71,7 @@
           </label>
 
           <label id="proofUploadLabel" class="flex h-[180px] cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#D7E8DC] bg-[#F8FBF8] transition hover:border-[#11773D] hover:bg-[#F2FAF4]">
-            <svg xmlns="http://www.w3.org/2000/svg" class="mb-4 h-12 w-12 text-[#11773D]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5V18a2 2 0 002 2h14a2 2 0 002-2v-1.5M16 8l-4-4m0 0L8 8m4-4v12" />
-            </svg>
+            <i class="fa-solid fa-cloud-arrow-up mb-4 text-5xl text-[#11773D]" aria-hidden="true"></i>
 
             <h4 class="font-semibold text-gray-800">Upload Foto</h4>
 
