@@ -31,7 +31,7 @@ $navItems = fetchLandingPageContent('global', 'navigation', $navItems);
 
   <!-- Navbar PHP -->
   <nav class="sticky top-0 z-50 border-b border-gray-100 bg-white">
-    <div class="mx-auto flex items-center justify-between px-16 py-6">
+    <div class="mx-auto flex items-center justify-between px-8 py-6">
 
       <!-- Logo Desktop (Gunakan path absolut /assets/...) -->
       <a href="/landpage/index.php" class="hidden lg:flex items-center gap-2">
@@ -53,7 +53,7 @@ $navItems = fetchLandingPageContent('global', 'navigation', $navItems);
       </a>
 
       <!-- Logo Mobile -->
-      <a href="/index.php" class="flex items-center gap-2 -ml-10 lg:hidden">
+      <a href="/index.php" class="flex items-center gap-2 lg:hidden">
         <img loading="lazy"
           src="/assets/icon.webp"
           alt="HijauIn"

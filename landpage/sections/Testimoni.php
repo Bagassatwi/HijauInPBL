@@ -76,7 +76,7 @@ $testimonies = fetchLandingPageContent('home', 'testimonies', $testimonies);
 $slides = array_chunk($testimonies, 2);
 ?>
 
-<section class="px-4 py-12 sm:px-8 lg:px-16 lg:py-25">
+<section class="px-4 py-12 sm:px-8 lg:py-25">
     <div data-aos="fade-up" class="rounded-[30px] bg-[#F8F9F9] p-4 shadow-[0_10px_35px_rgba(0,0,0,.06)] sm:p-8">
         <div class="flex flex-col gap-8 xl:flex-row">
 

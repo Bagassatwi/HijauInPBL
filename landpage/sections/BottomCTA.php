@@ -1,4 +1,4 @@
-<section data-aos="fade-up" class="w-full px-4 py-10 sm:px-8 lg:px-16 lg:py-16">
+<section data-aos="fade-up" class="w-full px-4 py-10 sm:px-8 lg:py-16">
     <div class="relative mx-auto flex flex-col gap-8 overflow-hidden rounded-[28px] bg-[#F3F6F3] px-6 py-8 shadow-[0_8px_25px_rgba(0,0,0,.04)] sm:px-8 lg:flex-row lg:items-center lg:px-10 lg:py-10">
 
         <!-- Left Illustration -->
@@ -36,7 +36,7 @@
             </a>
 
             <!-- Tombol 2: Lihat Cara Kerja -->
-            <a href="cara-kerja.php" class="px-7 py-3.5 rounded-2xl bg-white text-[#11773D] border border-green-200 font-semibold text-sm hover:border-[#11773D] transition flex items-center justify-center gap-3 shadow-sm">
+            <a href="https://drive.google.com/file/d/1znR53t3KfY0CFqTbBeKTPTe7gCRkp0-4/view?usp=sharing" target="_blank" class="px-7 py-3.5 rounded-2xl bg-white text-[#11773D] border border-green-200 font-semibold text-sm hover:border-[#11773D] transition flex items-center justify-center gap-3 shadow-sm">
                 <span class="flex h-8 w-8 items-center justify-center rounded-full border border-[#11773D] text-xs text-[#11773D]">
                     <svg class="w-5 h-5 ml-0.5 fill-current" viewBox="0 0 24 24">
                         <path d="M8 5v14l11-7z" />

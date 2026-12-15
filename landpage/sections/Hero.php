@@ -26,7 +26,7 @@ foreach ($heroFallback as $key => $fallbackValue) {
 ?>
 
 <!-- ================= HERO SECTION ================= -->
-<section class="relative w-full mx-auto px-16 pt-12 pb-20 flex flex-col lg:flex-row items-center justify-between">
+<section class="relative w-full mx-auto px-8 pt-12 pb-20 flex flex-col lg:flex-row items-center justify-between">
     <div class="w-full lg:w-1/2 text-left z-10">
         <div class="inline-flex items-center gap-2 px-4 py-2 mb-6 text-xs font-semibold text-[#11773D] bg-[#F2FAF3] rounded-full border border-green-100">
             <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 512 512">
@@ -47,7 +47,6 @@ foreach ($heroFallback as $key => $fallbackValue) {
 
         <!-- CTA -->
         <div class="mt-8 lg:mt-10 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 lg:gap-5">
-
             <!-- Tombol Mulai Sekarang -->
             <a href="/register.php" class="flex h-12 lg:h-14 w-full sm:w-auto items-center justify-center gap-3 rounded-2xl bg-[#11773D] px-6 lg:px-8 font-semibold text-white transition hover:bg-[#06572d]">
                 Mulai Sekarang
@@ -82,7 +81,7 @@ foreach ($heroFallback as $key => $fallbackValue) {
         </div>
     </div>
 
-    <div class="w-full lg:w-1/2 mt-12 lg:mt-0 relative flex justify-center">
+    <div class="hidden lg:w-1/2 mt-12 lg:mt-0 relative lg:flex justify-center">
         <img loading="lazy" src="<?= htmlspecialchars((string) $heroContent['image'], ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars((string) $heroContent['image_alt'], ENT_QUOTES, 'UTF-8') ?>" style="width: 1492px; height: 1254; -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 30%, black);" class="w-full translate-y-1/12 scale-125" />
     </div>
 </section>

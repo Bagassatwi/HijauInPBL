@@ -36,7 +36,7 @@ $features = [
 $features = fetchLandingPageContent('home', 'features', $features);
 ?>
 
-<section class="px-4 py-9 text-center sm:px-8 lg:px-16">
+<section class="px-4 py-9 text-center sm:px-8">
     <!-- Heading -->
     <h2
         data-aos="fade-up"

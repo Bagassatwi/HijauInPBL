@@ -51,7 +51,7 @@ $steps = [
 $steps = fetchLandingPageContent('home', 'steps', $steps);
 ?>
 
-<section class="px-4 py-9 text-center sm:px-8 lg:px-16">
+<section class="px-4 py-9 text-center sm:px-8">
     <!-- Heading -->
     <h2 data-aos="fade-up" data-aos-duration="700" class="text-[clamp(1.75rem,3vw,2.5rem)] font-semibold text-[#0B0F1F]">
         Cara Kerja <span class="text-[#076635]">HijauIn</span>

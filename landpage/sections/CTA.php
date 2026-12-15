@@ -26,7 +26,7 @@ $features = [
 $features = fetchLandingPageContent('home', 'cta_features', $features);
 ?>
 
-<section data-aos="fade-up" class="px-4 py-9 sm:px-8 lg:px-16">
+<section data-aos="fade-up" class="px-4 py-9 sm:px-8">
     <div class="relative overflow-hidden rounded-4xl bg-[#F1F6EA] p-6 sm:p-8 lg:p-16">
 
         <!-- ================= ORNAMENT ================= -->

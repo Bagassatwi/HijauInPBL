@@ -1,12 +1,12 @@
 <!-- Bagian Footer PHP -->
 <footer class="relative overflow-hidden bg-[#00462E] text-white mt-auto">
-  <div class="px-16 pt-8 pb-6">
-    <div class="flex items-start justify-between">
+  <div class="mx-auto max-w-7xl px-4 pt-8 pb-6 sm:px-6 lg:px-12">
+    <div class="grid grid-cols-2 items-start gap-x-6 gap-y-8 md:grid-cols-3 lg:grid-cols-5">
 
       <!-- Left -->
-      <div class="w-[27%]">
+      <div class="col-span-2 min-w-0 md:col-span-2 lg:col-span-1">
         <div class="flex items-center gap-3">
-          <img loading="lazy"
+          <img
             src="/assets/icon.webp"
             alt="HijauIn"
             width="60"
@@ -23,7 +23,7 @@
           </div>
         </div>
 
-        <p class="mt-5 max-w-[260px] text-[13px] leading-7 text-[#D8EEE0]">
+        <p class="mt-5 text-[13px] leading-7 text-[#D8EEE0]">
           Platform digital untuk membangun kebiasaan ramah lingkungan,
           memantau dampak, dan berkontribusi nyata untuk bumi.
         </p>
@@ -37,7 +37,7 @@
       </div>
 
       <!-- Jelajahi -->
-      <div>
+      <div class="min-w-0">
         <h3 class="mb-4 text-[15px] font-semibold">Jelajahi</h3>
 
         <ul class="space-y-2 text-[13px] leading-6 text-[#D8EEE0]">
@@ -51,7 +51,7 @@
       </div>
 
       <!-- Bantuan -->
-      <div>
+      <div class="min-w-0">
         <h3 class="mb-4 text-[15px] font-semibold">Bantuan</h3>
 
         <ul class="space-y-2 text-[13px] leading-6 text-[#D8EEE0]">
@@ -64,7 +64,7 @@
       </div>
 
       <!-- Komunitas -->
-      <div>
+      <div class="min-w-0">
         <h3 class="mb-4 text-[15px] font-semibold">Komunitas</h3>
 
         <ul class="space-y-2 text-[13px] leading-6 text-[#D8EEE0]">
@@ -76,7 +76,7 @@
       </div>
 
       <!-- Kontak -->
-      <div class="w-[210px]">
+      <div class="min-w-0">
         <h3 class="mb-4 text-[15px] font-semibold">Kontak</h3>
 
         <div class="space-y-3 text-[13px] text-[#D8EEE0]">
@@ -105,7 +105,7 @@
 
     <!-- Bottom -->
     <div class="mt-6 pt-4 border-t border-white/10">
-      <p class="flex items-center justify-center gap-2 text-[12px] text-[#D8EEE0]">
+      <p class="flex flex-wrap items-center justify-center gap-x-2 text-center text-[12px] text-[#D8EEE0]">
         © <?= date('Y'); ?> HijauIn. All rights reserved.
         <span class="text-[#9BE36B]">🍃</span>
       </p>
@@ -113,12 +113,13 @@
   </div>
 
   <!-- Ornament kanan -->
-  <img loading="lazy"
+  <img
     src="/assets/beranda/d.webp"
     alt=""
     width="350"
     height="350"
-    class="pointer-events-none absolute -bottom-10 -right-15 select-none opacity-30" />
+    class="pointer-events-none absolute -bottom-10 -right-10 select-none opacity-30"
+    style="width: clamp(10rem, 28vw, 21.875rem); height: auto;" />
 </footer>
 
 <!-- JS Libraries: AOS Inisialisasi -->

@@ -6,7 +6,7 @@ $stats = hijauin_get_home_data()['stats'];
 
 <section
     data-aos="fade-up"
-    class="relative z-10 -mt-8 px-4 py-8 sm:-mt-12 sm:px-8 lg:-mt-20 lg:px-16 lg:py-16">
+    class="relative z-10 -mt-8 px-4 py-8 sm:-mt-12 sm:px-8 lg:-mt-20 lg:py-16">
     <!-- Perbaikan ada di grid-cols: memastikan di layar besar (lg ke atas) langsung 5 kolom sejajar -->
     <div class="grid grid-cols-1 gap-4 rounded-[25px] border border-[#ECECEC] bg-white p-5 shadow-lg sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 p-6">
         <?php foreach ($stats as $index => $item):

@@ -553,12 +553,12 @@ $features = fetchLandingPageContent('tentang', 'features', $features);
                             </span>
                         </button>
 
-                        <button class="group flex h-[48px] items-center justify-center gap-3 rounded-xl border border-[#11773D] bg-white px-6 text-[16px] font-semibold text-[#11773D] transition hover:bg-[#F2FAF4] cursor-pointer">
+                        <a href="https://drive.google.com/file/d/1znR53t3KfY0CFqTbBeKTPTe7gCRkp0-4/view?usp=sharing" target="_blank" class="group flex h-[48px] items-center justify-center gap-3 rounded-xl border border-[#11773D] bg-white px-6 text-[16px] font-semibold text-[#11773D] transition hover:bg-[#F2FAF4] cursor-pointer">
                             Lihat Cara Kerja
                             <span class="flex h-7 w-7 items-center justify-center rounded-full bg-[#11773D] text-white">
                                 <i class="fa-solid fa-arrow-right text-[12px]"></i>
                             </span>
-                        </button>
+                        </a>
                     </div>
 
                     <!-- Right Leaves -->
