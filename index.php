@@ -1,4 +1,5 @@
 <?php
+!defined('APP_DIR') && define('APP_DIR', __DIR__);
 $envFile = dirname(__DIR__) . DIRECTORY_SEPARATOR . '.env';
 $env = [];
 if (file_exists($envFile)) {
@@ -13,11 +14,18 @@ if (file_exists($envFile)) {
 if (session_status() === PHP_SESSION_NONE) {
   session_start();
 }
-const APP_DIR = __DIR__;
+
 include __DIR__ . '/utils/connection.php';
 
 $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $fullPath = APP_DIR . $path;
+if (php_sapi_name() === 'cli-server') {
+  $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+  if (is_file(__DIR__ . $path)) {
+    return false;
+  }
+}
+
 if (is_file($fullPath) && pathinfo($fullPath, PATHINFO_EXTENSION) === 'php') {
   chdir(dirname($fullPath));
   require $fullPath;

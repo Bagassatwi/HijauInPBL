@@ -2,15 +2,16 @@
 require_once dirname(__DIR__, 2) . '/utils/landing_page.php';
 require_once dirname(__DIR__, 2) . '/utils/articles.php';
 
-$newsletterMessage = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['education_newsletter'])) {
-    $newsletterEmail = trim((string) ($_POST['newsletter_email'] ?? ''));
-    $newsletterMessage = filter_var($newsletterEmail, FILTER_VALIDATE_EMAIL)
-        ? (saveLandingFormSubmission('education_newsletter', ['email' => $newsletterEmail])
-            ? 'Berhasil berlangganan.'
-            : 'Pendaftaran belum dapat diproses. Silakan coba kembali.')
-        : 'Masukkan alamat email yang valid.';
-}
+// TODO: Newsletter belum selesai (backend belum tersedia).
+// $newsletterMessage = '';
+// if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['education_newsletter'])) {
+//     $newsletterEmail = trim((string) ($_POST['newsletter_email'] ?? ''));
+//     $newsletterMessage = filter_var($newsletterEmail, FILTER_VALIDATE_EMAIL)
+//         ? (saveLandingFormSubmission('education_newsletter', ['email' => $newsletterEmail])
+//             ? 'Berhasil berlangganan.'
+//             : 'Pendaftaran belum dapat diproses. Silakan coba kembali.')
+//         : 'Masukkan alamat email yang valid.';
+// }
 
 // 1. Panggil Header & Navbar
 include '../includes/header.php';
@@ -410,21 +411,18 @@ $filteredArticles = array_filter($articles, function ($item) use ($search) {
                 <!-- Center -->
                 <div class="flex w-[34%] flex-col justify-center" data-aos="fade-up" data-aos-delay="250"
                     data-aos-duration="800">
-                    <form method="POST"
+                    <p class="mb-2 w-fit rounded-full bg-[#FFF7E6] px-3 py-1 text-[12px] font-semibold text-[#B54708]">
+                        Belum selesai
+                    </p>
+                    <form
                         class="flex h-[52px] overflow-hidden rounded-xl border border-[#E4E7EC] bg-white shadow-sm">
-                        <input type="hidden" name="education_newsletter" value="1" />
-                        <input type="email" name="newsletter_email" required placeholder="Masukkan email kamu"
-                            class="flex-1 px-5 text-[14px] outline-none" />
-                        <button type="submit"
-                            class="bg-[#11773D] px-6 text-[14px] font-semibold text-white transition-colors duration-300 hover:bg-[#0E6534] cursor-pointer">
+                        <input type="email" name="newsletter_email" disabled placeholder="Masukkan email kamu"
+                            class="flex-1 px-5 text-[14px] outline-none disabled:cursor-not-allowed disabled:bg-[#F9FAFB]" />
+                        <button type="button" disabled
+                            class="cursor-not-allowed bg-[#98A2B3] px-6 text-[14px] font-semibold text-white">
                             Berlangganan
                         </button>
                     </form>
-                    <?php if ($newsletterMessage !== ''): ?>
-                        <p role="status" class="mt-2 text-sm text-[#076635]">
-                            <?= htmlspecialchars($newsletterMessage, ENT_QUOTES, 'UTF-8') ?>
-                        </p>
-                    <?php endif; ?>
                     <p class="mt-3 flex items-center gap-2 text-[12px] text-[#667085]">
                         <i class="fa-solid fa-lock text-[#11773D]"></i> Kami tidak akan membagikan email kamu ke pihak
                         lain.
