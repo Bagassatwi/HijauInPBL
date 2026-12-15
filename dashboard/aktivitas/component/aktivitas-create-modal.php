@@ -32,8 +32,8 @@
             data-impact-water="<?= htmlspecialchars((string)$categoryImpact['water_saved']) ?>"
             data-impact-energy="<?= htmlspecialchars((string)$categoryImpact['energy_saved']) ?>"
             data-desc="<?= htmlspecialchars($cat['description'] ?? '') ?>">
-            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-green-600 text-white font-bold">
-              🍃
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-green-600 text-white font-bold">
+              <?= htmlspecialchars($cat['icon']) ?>
             </div>
             <div>
               <h4 class="font-semibold text-gray-900"><?= htmlspecialchars($cat['name']) ?></h4>
