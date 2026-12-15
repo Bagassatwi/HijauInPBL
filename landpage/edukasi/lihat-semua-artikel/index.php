@@ -26,7 +26,6 @@ $pageUrl = static function (int $page) use ($search): string {
   return '?' . $query;
 };
 $pageTitle = 'Edukasi & Artikel Hijau | HijauIn';
-$pageBodyClass = 'text-on-surface antialiased font-body-md selection:bg-secondary-container selection:text-on-secondary-fixed-variant';
 include '../../includes/header.php';
 include '../../includes/navbar.php';
 ?>
@@ -46,11 +45,11 @@ include '../../includes/navbar.php';
     box-shadow: 0 10px 25px -4px rgba(6, 78, 59, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.03);
   }
 </style>
-<div class="flex flex-col w-full">
-  <div class="w-full max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 flex flex-col gap-5 md:gap-6">
+<div class="text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-fixed-variant flex flex-col w-full antialiased">
+  <div class="md:px-6 md:py-8 md:gap-6 flex flex-col w-full gap-5 px-4 py-6 mx-auto">
     <!-- Top Navigation / Breadcrumb & Header Group -->
     <div
-      class="flex flex-col md:flex-row md:items-end justify-between gap-6 pt-4 pb-2 border-b border-outline-variant/30">
+      class="md:flex-row md:items-end border-outline-variant/30 flex flex-col justify-between gap-6 pt-4 pb-2 border-b">
       <div class="space-y-1">
         <h1 class="text-headline-lg font-headline-lg text-on-surface font-extrabold tracking-tight">
           Edukasi & Artikel Hijau</h1>
@@ -58,7 +57,7 @@ include '../../includes/navbar.php';
           keberlanjutan
           di sekitarmu.</p>
       </div>
-      <div class="w-full md:w-80 relative flex items-center">
+      <div class="md:w-80 relative flex items-center w-full">
         <span
           class="material-symbols-outlined absolute left-3.5 text-outline text-lg pointer-events-none">search</span>
         <form method="get" class="w-full">
@@ -72,9 +71,9 @@ include '../../includes/navbar.php';
     <!-- Filter & Search Bar Card (Synchronized with SCREEN_12 design) -->
     <!-- Active Filter Tags (Minimal & informative) -->
     <!-- 4. Article Catalog Grid (4 cols x 2 rows = 8 cards) -->
-    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter">
+    <section class="sm:grid-cols-2 lg:grid-cols-4 grid grid-cols-1 gap-4">
       <?php if ($pageArticles === []): ?>
-        <p class="col-span-full rounded-2xl bg-surface-container-low p-8 text-center text-on-surface-variant">
+        <p class="col-span-full rounded-2xl bg-surface-container-low text-on-surface-variant p-8 text-center">
           <?= $search !== '' ? 'Tidak ada artikel yang cocok dengan pencarian Anda.' : 'Belum ada artikel yang tersedia.' ?>
         </p>
       <?php else: ?>
@@ -83,19 +82,19 @@ include '../../includes/navbar.php';
           $thumbnail = trim((string) ($article['thumbnail'] ?? ''));
           $createdAt = strtotime((string) ($article['created_at'] ?? ''));
           ?>
-          <article class="flex flex-col bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 group">
-            <a class="flex flex-col flex-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+          <article class="bg-surface-container-lowest rounded-2xl hover:shadow-md group flex flex-col p-4 overflow-hidden transition-all duration-300 shadow-sm">
+            <a class="focus-visible:outline-2 focus-visible:outline-primary flex flex-col flex-1 gap-4"
               href="/landpage/edukasi/detail?detail=<?= rawurlencode((string) $article['slug']) ?>"
               aria-label="Baca <?= htmlspecialchars((string) $article['title'], ENT_QUOTES, 'UTF-8') ?>">
-              <div class="relative w-full h-48 overflow-hidden bg-surface-container">
-                <img loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              <div class="bg-surface-container relative w-full h-48 overflow-hidden">
+                <img loading="lazy" class="group-hover:scale-105 rounded-t-2xl object-cover w-full h-full transition-transform duration-500"
                   src="<?= htmlspecialchars($thumbnail !== '' ? $thumbnail : '/assets/daun.webp', ENT_QUOTES, 'UTF-8') ?>"
                   alt="<?= htmlspecialchars((string) $article['title'], ENT_QUOTES, 'UTF-8') ?>" />
-                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-fixed-variant text-label-sm font-label-sm font-bold shadow-sm">
+                <span class="top-3 left-3 bg-secondary-container text-on-secondary-fixed-variant text-label-sm font-label-sm absolute px-3 py-1 font-bold rounded-full shadow-sm">
                   <?= htmlspecialchars((string) ($article['category_name'] ?? 'Edukasi'), ENT_QUOTES, 'UTF-8') ?>
                 </span>
               </div>
-              <div class="p-space-md flex flex-col flex-1 justify-between gap-space-sm">
+              <div class="p-space-md gap-space-sm flex flex-col justify-between flex-1">
                 <div class="space-y-2">
                   <div class="flex items-center gap-1.5 text-label-sm font-label-sm text-outline">
                     <span class="material-symbols-outlined text-[14px]">calendar_today</span>
@@ -104,14 +103,14 @@ include '../../includes/navbar.php';
                     <span class="material-symbols-outlined text-[14px]">schedule</span>
                     <span><?= max(1, (int) ($article['read_time'] ?? 1)) ?> mnt baca</span>
                   </div>
-                  <h2 class="text-headline-sm font-headline-sm text-on-surface group-hover:text-primary transition-colors line-clamp-2 leading-snug">
+                  <h2 class="text-headline-sm font-headline-sm text-on-surface group-hover:text-primary line-clamp-2 leading-snug transition-colors">
                     <?= htmlspecialchars((string) $article['title'], ENT_QUOTES, 'UTF-8') ?>
                   </h2>
                   <p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2 leading-relaxed">
                     <?= htmlspecialchars((string) $article['summary'], ENT_QUOTES, 'UTF-8') ?>
                   </p>
                 </div>
-                <div class="pt-3 flex items-center justify-between mt-auto">
+                <div class="flex items-center justify-between pt-3 mt-auto">
                   <div class="flex items-center gap-2">
                     <div class="w-6 h-6 rounded-full bg-secondary-container flex items-center justify-center text-primary text-[12px] font-bold">H</div>
                     <span class="text-label-sm font-label-sm text-on-surface-variant"><?= htmlspecialchars((string) ($article['author'] ?? 'Tim HijauIn'), ENT_QUOTES, 'UTF-8') ?></span>
@@ -130,7 +129,7 @@ include '../../includes/navbar.php';
     <?php if ($totalPages > 1): ?>
       <nav aria-label="Pagination" class="flex flex-wrap items-center justify-center gap-2 py-4">
         <?php if ($currentPage > 1): ?>
-          <a class="w-10 h-10 rounded-xl bg-surface-container hover:bg-secondary-container/50 text-on-surface flex items-center justify-center transition-colors"
+          <a class="rounded-xl bg-surface-container hover:bg-secondary-container/50 text-on-surface flex items-center justify-center w-10 h-10 transition-colors"
             href="<?= htmlspecialchars($pageUrl($currentPage - 1), ENT_QUOTES, 'UTF-8') ?>" aria-label="Halaman Sebelumnya">
             <span class="material-symbols-outlined text-[20px]">chevron_left</span>
           </a>
@@ -142,7 +141,7 @@ include '../../includes/navbar.php';
           </a>
         <?php endfor; ?>
         <?php if ($currentPage < $totalPages): ?>
-          <a class="w-10 h-10 rounded-xl bg-surface-container hover:bg-secondary-container/50 text-on-surface flex items-center justify-center transition-colors"
+          <a class="rounded-xl bg-surface-container hover:bg-secondary-container/50 text-on-surface flex items-center justify-center w-10 h-10 transition-colors"
             href="<?= htmlspecialchars($pageUrl($currentPage + 1), ENT_QUOTES, 'UTF-8') ?>" aria-label="Halaman Berikutnya">
             <span class="material-symbols-outlined text-[20px]">chevron_right</span>
           </a>
@@ -151,25 +150,25 @@ include '../../includes/navbar.php';
     <?php endif; ?>
     <!-- 6. Bottom Collaboration Call-to-Action Banner -->
     <section
-      class="relative overflow-hidden rounded-3xl bg-primary text-on-primary p-space-lg md:p-space-xl shadow-md">
+      class="rounded-3xl bg-primary text-on-primary p-space-lg md:p-space-xl relative overflow-hidden shadow-md">
       <!-- Decorative Biophilic Shapes Inside Container -->
       <div
-        class="absolute -right-12 -bottom-16 w-64 h-64 rounded-full bg-primary-container/40 pointer-events-none blur-2xl">
+        class="-right-12 -bottom-16 bg-primary-container/40 blur-2xl absolute w-64 h-64 rounded-full pointer-events-none">
       </div>
       <div
-        class="absolute right-24 -top-12 w-48 h-48 rounded-full bg-secondary-fixed/10 pointer-events-none blur-xl">
+        class="right-24 -top-12 bg-secondary-fixed/10 blur-xl absolute w-48 h-48 rounded-full pointer-events-none">
       </div>
       <div
-        class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-lg">
-        <div class="space-y-3 max-w-2xl">
+        class="lg:flex-row lg:items-center gap-space-lg relative z-10 flex flex-col items-start justify-between">
+        <div class="max-w-2xl space-y-3">
           <div
-            class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-container text-on-primary-container text-label-sm font-label-sm">
+            class="bg-primary-container text-on-primary-container text-label-sm font-label-sm inline-flex items-center gap-2 px-3 py-1 rounded-full">
             <span class="material-symbols-outlined text-[16px] text-primary-fixed"
               style="font-variation-settings: 'FILL' 1;">handshake</span>
             <span>Kolaborasi Warga &amp; Komunitas</span>
           </div>
           <h2
-            class="text-headline-md md:text-headline-lg font-headline-md md:font-headline-lg font-bold text-on-primary tracking-tight">
+            class="text-headline-md md:text-headline-lg font-headline-md md:font-headline-lg text-on-primary font-bold tracking-tight">
             Punya Tulisan atau Pengalaman Aksi Lingkungan?
           </h2>
           <p class="text-body-md font-body-md text-on-primary-container/90 leading-relaxed">
@@ -179,7 +178,7 @@ include '../../includes/navbar.php';
         </div>
         <div class="shrink-0 flex items-center gap-3">
           <button
-            class="h-12 px-6 rounded-xl bg-surface-container-lowest hover:bg-secondary-container text-primary font-bold text-label-lg font-label-lg flex items-center gap-2 shadow-sm transition-all active:scale-95">
+            class="rounded-xl bg-surface-container-lowest hover:bg-secondary-container text-primary text-label-lg font-label-lg active:scale-95 flex items-center h-12 gap-2 px-6 font-bold transition-all shadow-sm">
             <span class="material-symbols-outlined text-[20px]">add_circle</span>
             <span> Kirim Artikel</span>
           </button>

@@ -21,4 +21,4 @@
     </style>
 </head>
 
-<body class="<?= htmlspecialchars($pageBodyClass ?? 'bg-white text-gray-800 antialiased selection:bg-[#11773D] selection:text-white overflow-x-hidden', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
+<body class="<?= htmlspecialchars('bg-white text-gray-800 antialiased selection:bg-[#11773D] selection:text-white overflow-x-hidden', ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">

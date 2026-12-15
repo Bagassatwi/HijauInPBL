@@ -1,10 +1,10 @@
 <!-- Bagian Footer PHP -->
 <footer class="relative overflow-hidden bg-[#00462E] text-white mt-auto">
-  <div class="mx-auto max-w-7xl px-4 pt-8 pb-6 sm:px-6 lg:px-12">
-    <div class="grid grid-cols-2 items-start gap-x-6 gap-y-8 md:grid-cols-3 lg:grid-cols-5">
+  <div class="max-w-7xl sm:px-6 lg:px-12 px-4 pt-8 pb-6 mx-auto">
+    <div class="gap-x-6 gap-y-8 md:grid-cols-3 lg:grid-cols-5 grid items-start grid-cols-2">
 
       <!-- Left -->
-      <div class="col-span-2 min-w-0 md:col-span-2 lg:col-span-1">
+      <div class="md:col-span-2 lg:col-span-1 min-w-0 col-span-2">
         <div class="flex items-center gap-3">
           <img
             src="/assets/icon.webp"
@@ -29,10 +29,10 @@
         </p>
 
         <div class="mt-6 flex items-center gap-5 text-[15px] text-white/90">
-          <i class="fa-brands fa-instagram cursor-pointer transition hover:text-white"></i>
-          <i class="fa-brands fa-tiktok cursor-pointer transition hover:text-white"></i>
-          <i class="fa-brands fa-youtube cursor-pointer transition hover:text-white"></i>
-          <i class="fa-brands fa-facebook cursor-pointer transition hover:text-white"></i>
+          <i class="fa-brands fa-instagram hover:text-white transition cursor-pointer"></i>
+          <i class="fa-brands fa-tiktok hover:text-white transition cursor-pointer"></i>
+          <i class="fa-brands fa-youtube hover:text-white transition cursor-pointer"></i>
+          <i class="fa-brands fa-facebook hover:text-white transition cursor-pointer"></i>
         </div>
       </div>
 
@@ -60,18 +60,6 @@
           <li><a href="/landpage/bantuan/kebijakan-privasi.php" class="hover:underline">Kebijakan Privasi</a></li>
           <li><a href="/landpage/bantuan/syarat-ketentuan.php" class="hover:underline">Syarat & Ketentuan</a></li>
           <li><a href="/landpage/bantuan/hubungi-kami.php" class="hover:underline">Hubungi Kami</a></li>
-        </ul>
-      </div>
-
-      <!-- Komunitas -->
-      <div class="min-w-0">
-        <h3 class="mb-4 text-[15px] font-semibold">Komunitas</h3>
-
-        <ul class="space-y-2 text-[13px] leading-6 text-[#D8EEE0]">
-          <li><a href="#" class="hover:underline">Event</a></li>
-          <li><a href="#" class="hover:underline">Volunteer</a></li>
-          <li><a href="#" class="hover:underline">Partner</a></li>
-          <li><a href="#" class="hover:underline">Blog</a></li>
         </ul>
       </div>
 
@@ -104,7 +92,7 @@
     </div>
 
     <!-- Bottom -->
-    <div class="mt-6 pt-4 border-t border-white/10">
+    <div class="border-white/10 pt-4 mt-6 border-t">
       <p class="flex flex-wrap items-center justify-center gap-x-2 text-center text-[12px] text-[#D8EEE0]">
         © <?= date('Y'); ?> HijauIn. All rights reserved.
         <span class="text-[#9BE36B]">🍃</span>
@@ -118,7 +106,7 @@
     alt=""
     width="350"
     height="350"
-    class="pointer-events-none absolute -bottom-10 -right-10 select-none opacity-30"
+    class="-bottom-10 -right-10 opacity-30 absolute pointer-events-none select-none"
     style="width: clamp(10rem, 28vw, 21.875rem); height: auto;" />
 </footer>
 
