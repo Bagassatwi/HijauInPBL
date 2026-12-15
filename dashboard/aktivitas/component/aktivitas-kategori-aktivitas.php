@@ -33,4 +33,17 @@
   </div>
 </div>
 
-<script src="/dashboard/aktivitas/component/js/activity-category-modal.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const openCategoryModalButtons = document.querySelectorAll("[data-open-category-modal]");
+  const categoryFilterModal = document.getElementById("categoryFilterModal");
+
+  openCategoryModalButtons.forEach((button) => {
+    button.addEventListener("click", function() {
+      if (categoryFilterModal) {
+        categoryFilterModal.showModal();
+      }
+    });
+  });
+});
+</script>
