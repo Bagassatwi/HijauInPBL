@@ -6,11 +6,13 @@
         <span class="flex items-center gap-2">🔍 <span id="selectedCategoryLabel">Semua Kategori</span></span>
         <span>▼</span>
       </button>
-      <button id="dateFilterBtn" type="button" class="lg:flex-none rounded-xl flex items-center justify-between flex-1 gap-2 px-4 py-2 text-base font-semibold text-gray-700 bg-white border border-gray-200 hover:border-[#11773D] hover:bg-[#F2FAF4]">
-        <span class="flex items-center gap-2">📅 <span id="selectedDateLabel">Semua Tanggal</span></span>
-        <span>▼</span>
-      </button>
-      <input id="dateFilterInput" type="date" class="hidden" />
+      <div class="relative flex-1 lg:flex-none">
+        <button id="dateFilterBtn" type="button" class="lg:flex-none rounded-xl flex items-center justify-between w-full gap-2 px-4 py-2 text-base font-semibold text-gray-700 bg-white border border-gray-200 hover:border-[#11773D] hover:bg-[#F2FAF4]">
+          <span class="flex items-center gap-2">📅 <span id="selectedDateLabel">Semua Tanggal</span></span>
+          <span>▼</span>
+        </button>
+        <input id="dateFilterInput" type="date" class="pointer-events-none absolute inset-0 h-full w-full opacity-0" />
+      </div>
     </div>
   </div>
 
