@@ -16,21 +16,7 @@ $navItems = [
 $navItems = fetchLandingPageContent('global', 'navigation', $navItems);
 ?>
 
-<!DOCTYPE html>
-<html lang="id">
-
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Navbar HijauIn</title>
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-</head>
-
-<body class="bg-gray-50">
-
-  <!-- Navbar PHP -->
-  <nav class="sticky top-0 z-50 border-b border-gray-100 bg-white">
+<nav class="sticky top-0 z-50 border-b border-gray-100 bg-white">
     <div class="mx-auto flex items-center justify-between px-8 py-6">
 
       <!-- Logo Desktop (Gunakan path absolut /assets/...) -->
@@ -164,6 +150,3 @@ $navItems = fetchLandingPageContent('global', 'navigation', $navItems);
       }
     }
   </script>
-</body>
-
-</html>

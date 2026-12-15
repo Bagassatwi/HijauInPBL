@@ -1,7 +1,8 @@
-<!DOCTYPE html>
 <?php
 require_once dirname(__DIR__, 2) . '/utils/landing_page.php';
 
+$pageTitle = 'HijauIn - Solusi Langkah Hijau Setiap Hari';
+$pageBodyClass = 'bg-background font-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container';
 $newsletterMessage = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['community_newsletter'])) {
   $newsletterEmail = trim((string) ($_POST['newsletter_email'] ?? ''));
@@ -17,22 +18,6 @@ include '../includes/header.php';
 include '../includes/navbar.php';
 include '../includes/Subnavigationcommunity.php';
 ?>
-
-<!DOCTYPE html>
-<html lang="id">
-
-<head>
-  <meta charset="utf-8" />
-  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-  <title>HijauIn - Solusi Langkah Hijau Setiap Hari</title>
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect" />
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet" />
-
-  <!-- PENTING: CSS Google Material Symbols agar ikon muncul -->
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
 
   <style>
     @layer base {
@@ -209,9 +194,7 @@ include '../includes/Subnavigationcommunity.php';
       }
     }
   </script>
-</head>
 
-<body class="bg-background font-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container"></body>
 </section>
 
 <!-- Hero Header & Filter Section -->

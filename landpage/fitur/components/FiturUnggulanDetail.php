@@ -58,7 +58,7 @@ $detailsData = fetchLandingPageContent('fitur', 'feature_details', $detailsData)
 <!-- Pastikan FontAwesome sudah dimuat di <head> layout utama Anda, contoh:
      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> -->
 
-<section class="w-full px-4 sm:px-8 md:px-16 mt-12 bg-gray-50">
+<section class="w-full px-4 sm:px-8 mt-12 bg-gray-50">
     <h2
         data-aos="fade-up"
         data-aos-duration="800"

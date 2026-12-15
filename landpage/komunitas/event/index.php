@@ -59,23 +59,15 @@ $eventMetaItems = [
     ['icon' => 'fa-solid fa-ticket', 'label' => 'Komunitas', 'value' => $communityName, 'value_class' => 'text-emerald-700'],
 ];
 
+$pageTitle = $eventTitle . ' - HijauIn';
+$pageBodyClass = 'bg-[#f8fafc] text-slate-800 antialiased';
+
 include '../../includes/header.php';
 include '../../includes/navbar.php';
 ?>
 
-<!DOCTYPE html>
-
-<html lang="id">
-
-<head>
-    <meta charset="utf-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title><?= htmlspecialchars($eventTitle) ?> - HijauIn</title>
     <!-- Tailwind CSS CDN with plugins -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <!-- Font Awesome CDN for icons -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"> </script>
     <!-- Tailwind Configuration for HijauIn Brand Colors -->
     <script>
         tailwind.config = {
@@ -108,9 +100,6 @@ include '../../includes/navbar.php';
             font-family: 'Inter', sans-serif;
         }
     </style>
-</head>
-
-<body class="bg-[#f8fafc] text-slate-800 antialiased">
     <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         <?php if ($eventNotFound): ?>
             <section class="rounded-3xl border border-dashed border-gray-200 bg-white p-10 text-center shadow-sm">
@@ -317,10 +306,5 @@ include '../../includes/navbar.php';
         <?php endif; ?>
     </main>
     <!-- BEGIN: MainFooter -->
-    <?php
-    include '../../includes/Footer.php';
-    ?>
     <script src="/landpage/komunitas/event/components/register.js" defer></script>
-</body>
-
-</html>
+    <?php include '../../includes/Footer.php'; ?>

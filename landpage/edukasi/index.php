@@ -14,6 +14,8 @@ require_once dirname(__DIR__, 2) . '/utils/articles.php';
 // }
 
 // 1. Panggil Header & Navbar
+$pageTitle = 'Edukasi - HijauIn';
+$pageBodyClass = 'bg-white flex flex-col items-center w-full';
 include '../includes/header.php';
 include '../includes/navbar.php';
 ?>
@@ -135,20 +137,6 @@ $filteredArticles = array_filter($articles, function ($item) use ($search) {
     return strpos($title, $keyword) !== false || strpos($desc, $keyword) !== false || strpos($tag, $keyword) !== false;
 });
 ?>
-
-<!DOCTYPE html>
-<html lang="id">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edukasi - HijauIn</title>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-</head>
-
-<body class="bg-white flex flex-col items-center w-full">
 
     <div class="flex flex-col items-center w-full gap-12">
         <!-- Hero Section -->
@@ -438,14 +426,6 @@ $filteredArticles = array_filter($articles, function ($item) use ($search) {
             </div>
         </section>
     </div>
-
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init();
-    </script>
-</body>
-
-</html>
 
 <?php
 include '../includes/Footer.php';

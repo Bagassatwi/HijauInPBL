@@ -27,20 +27,14 @@ $directoryCtaTitle = 'Punya Komunitas Lingkungan Sendiri?';
 $directoryCtaDescription = 'Daftarkan komunitasmu sekarang secara gratis untuk menjangkau ribuan relawan aktif di seluruh Indonesia, publikasikan aksi nyata, dan pantau dampak EcoScore bersama.';
 $directoryCtaButton = 'Buat Komunitas';
 $directoryCtaUrl = '#';
+$pageTitle = $directoryPageTitle;
+$pageBodyClass = 'text-on-surface antialiased font-body-md selection:bg-secondary-container selection:text-on-secondary-fixed-variant';
+include '../../includes/header.php';
+include '../../includes/navbar.php';
 ?>
-<!DOCTYPE html>
-
-<html class="light" lang="id">
 
 <?php include __DIR__ . '/../components/directory-head.php'; ?>
 
-<body
-    class=" text-on-surface antialiased font-body-md selection:bg-secondary-container selection:text-on-secondary-fixed-variant">
-    <!-- ==================== SHARED COMPONENT: TopNavBar ==================== -->
-    <?php
-    include '../../includes/header.php';
-    include '../../includes/navbar.php';
-    ?>
     <div class="flex flex-col w-full">
         <div class="w-full max-w-7xl mx-auto px-4 md:px-6 py-6 md:py-8 flex flex-col gap-5 md:gap-6">
             <!-- Top Navigation / Breadcrumb & Header Group -->
@@ -83,7 +77,3 @@ $directoryCtaUrl = '#';
     <?php
     include '../../includes/Footer.php';
     ?>
-
-</body>
-
-</html>

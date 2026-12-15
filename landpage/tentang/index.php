@@ -2,6 +2,8 @@
 require_once dirname(__DIR__, 2) . '/utils/landing_page.php';
 
 // 1. Panggil Header & Navbar
+$pageTitle = 'Tentang Kami - HijauIn';
+$pageBodyClass = 'bg-white flex flex-col items-center w-full';
 include '../includes/header.php';
 include '../includes/navbar.php';
 ?>
@@ -137,26 +139,6 @@ $features = [
 ];
 $features = fetchLandingPageContent('tentang', 'features', $features);
 ?>
-
-<!DOCTYPE html>
-<html lang="id">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tentang Kami - HijauIn</title>
-
-    <!-- Tailwind CSS CDN -->
-
-
-    <!-- FontAwesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- AOS Animation Library -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-</head>
-
-<body class="bg-white flex flex-col items-center w-full">
 
     <main class="bg-white flex flex-col items-center w-full">
         <!-- Hero Section -->
@@ -576,14 +558,6 @@ $features = fetchLandingPageContent('tentang', 'features', $features);
     </main>
 
     <!-- AOS Script Initialization -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init();
-    </script>
-</body>
-
-</html>
-
 <?php
 include '../includes/Footer.php';
 ?>

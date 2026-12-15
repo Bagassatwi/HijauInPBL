@@ -1,7 +1,4 @@
 <?php
-// 1. Panggil Header & Navbar
-include '../../includes/header.php';
-include '../../includes/navbar.php';
 require_once APP_DIR . '/utils/connection.php';
 
 $communityId = $_GET['slug'] ?? $_GET['id'] ?? '';
@@ -102,20 +99,15 @@ try {
 } catch (Throwable $e) {
 }
 ?>
-<!DOCTYPE html>
-<html lang="id">
+<?php
+$pageTitle = $communityName . ' - Detail Komunitas | HijauIn';
+$pageBodyClass = 'bg-[#fafbfc] text-gray-800';
+include '../../includes/header.php';
+include '../../includes/navbar.php';
+?>
 
-<head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title><?= htmlspecialchars($communityName) ?> - Detail Komunitas | HijauIn</title>
   <!-- Tailwind CSS CDN with Forms & Container Queries -->
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <!-- Google Fonts: Plus Jakarta Sans -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap"
-    rel="stylesheet">
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
@@ -150,7 +142,6 @@ try {
       background-color: #fafbfc;
     }
   </style>
-</head>
 <!-- BEGIN: MainContent -->
 <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
   <!-- Breadcrumb -->
@@ -701,7 +692,3 @@ try {
 <?php
 include '../../includes/Footer.php';
 ?>
-</body>
-
-</html>
-</main>

@@ -52,9 +52,9 @@ $features = fetchLandingPageContent('fitur', 'hero_features', $features);
 <!-- Pastikan FontAwesome sudah dimuat di <head> layout utama Anda, contoh:
      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"> -->
 
-<section class="flex items-center overflow-hidden px-16 py-16">
+<section class="flex items-center overflow-hidden px-8 py-16">
     <!-- Left -->
-    <div class="z-10 mb-40 w-[42%]">
+    <div class="z-10 mb-40 w-full lg:w-[42%]">
         <!-- Badge -->
         <div
             data-aos="fade-right"
@@ -92,7 +92,7 @@ $features = fetchLandingPageContent('fitur', 'hero_features', $features);
             data-aos="zoom-in"
             data-aos-delay="450"
             data-aos-duration="700"
-            class="group mt-10 flex h-[54px] items-center gap-3 rounded-xl border border-[#9FD4AF] bg-white px-7 text-[16px] font-semibold text-[#076635] transition-all duration-300 hover:-translate-y-1 hover:bg-[#F5FBF6] hover:shadow-lg cursor-pointer">
+            class="group mt-10 flex h-[54px] items-center gap-3 rounded-xl border border-[#9FD4AF] bg-white px-7 text-[16px] font-semibold text-[#076635] transition-all duration-300 hover:-translate-y-1 hover:bg-[#F5FBF6] hover:shadow-lg cursor-pointer w-full">
             <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#EAF8EE] transition-transform duration-300 group-hover:scale-110">
                 <i class="fa-solid fa-leaf text-[13px]"></i>
             </span>
@@ -106,7 +106,7 @@ $features = fetchLandingPageContent('fitur', 'hero_features', $features);
         data-aos="fade-left"
         data-aos-delay="200"
         data-aos-duration="1000"
-        class="relative w-[58%]">
+        class="relative w-[58%] hidden lg:block ">
         <img loading="lazy"
             src="/assets/fitur/her.webp"
             alt="Semua Fitur HijauIn"

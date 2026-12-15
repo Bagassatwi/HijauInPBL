@@ -1,28 +1,10 @@
 <?php
 // 1. Panggil Header & Navbar
+$pageTitle = 'Fitur HijauIn - Semua Fitur Dalam Satu Platform';
+$pageBodyClass = 'bg-white';
 include '../includes/header.php';
 include '../includes/navbar.php';
 ?>
-
-<!DOCTYPE html>
-<html lang="id">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fitur HijauIn - Semua Fitur Dalam Satu Platform</title>
-
-    <!-- Tailwind CSS (via CDN) -->
-
-
-    <!-- FontAwesome untuk Icon -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <!-- AOS Animation Library (Opsional, sesuaikan jika Anda pakai AOS di PHP) -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-</head>
-
-<body class="bg-white">
 
     <div class="w-full bg-white flex flex-col">
 
@@ -39,11 +21,11 @@ include '../includes/navbar.php';
         <?php include 'components/Impact.php'; ?>
 
         <!-- CTA Bottom Section -->
-        <section class="w-full bg-white px-16 py-24">
-            <div class="mx-auto flex items-center justify-between overflow-hidden rounded-[32px] border border-green-100 px-8 py-6" style="background: linear-gradient(90deg, #F8FCF8 0%, #FFFFFF 45%, #F8FCF8 100%);" data-aos="zoom-in" data-aos-duration="1000">
+        <section class="w-full bg-white px-8 py-24">
+            <div class="mx-auto flex items-center justify-between overflow-hidden rounded-4xl border border-green-100 px-8 py-6" style="background: linear-gradient(90deg, #F8FCF8 0%, #FFFFFF 45%, #F8FCF8 100%);" data-aos="zoom-in" data-aos-duration="1000">
 
-                <div class="relative w-[360px] shrink-0" data-aos="fade-right" data-aos-delay="200">
-                    <img loading="lazy" src="/assets/cara-kerja/siapmulai.webp" alt="" width="360" height="260" class="h-[240px] w-auto object-contain" />
+                <div class="relative hidden lg:block w-90 shrink-0" data-aos="fade-right" data-aos-delay="200">
+                    <img loading="lazy" src="/assets/cara-kerja/siapmulai.webp" alt="" width="360" height="260" class="h-60 w-auto object-contain" />
                 </div>
 
                 <div class="mx-8 flex-1" data-aos="fade-up" data-aos-delay="400">
@@ -80,17 +62,6 @@ include '../includes/navbar.php';
         </section>
 
     </div>
-
-    <!-- AOS Script -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        AOS.init({
-            once: true
-        });
-    </script>
-</body>
-
-</html>
 
 <?php
 include '../includes/Footer.php';

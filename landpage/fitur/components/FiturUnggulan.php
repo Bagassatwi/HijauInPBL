@@ -47,7 +47,7 @@ $features = [
 $features = fetchLandingPageContent('fitur', 'features', $features);
 ?>
 
-<section class="px-16 py-9">
+<section class="px-8 py-9">
     <!-- Heading -->
     <div class="mb-14 text-center">
         <h2
@@ -67,7 +67,7 @@ $features = fetchLandingPageContent('fitur', 'features', $features);
     </div>
 
     <!-- Grid -->
-    <div class="grid grid-cols-4 gap-3">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
         <?php foreach ($features as $index => $item): ?>
             <?php
             // Kalkulasi delay AOS dinamis (menggantikan index * 100 dari TS)
@@ -78,9 +78,9 @@ $features = fetchLandingPageContent('fitur', 'features', $features);
                 data-aos="fade-up"
                 data-aos-delay="<?php echo $aosDelay; ?>"
                 data-aos-duration="700"
-                class="group flex h-[300px] flex-col items-center rounded-[24px] border border-[#EEF2F0] bg-white px-8 pt-8 text-center shadow-[0_6px_24px_rgba(16,24,40,0.05)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_12px_32px_rgba(16,24,40,0.08)]">
+                class="group flex flex-col items-center rounded-3xl border border-[#EEF2F0] bg-white px-8 py-8 text-center shadow-[0_6px_24px_rgba(16,24,40,0.05)] transition-all duration-300 hover:-translate-y-2 hover:shadow-[0_12px_32px_rgba(16,24,40,0.08)]">
                 <!-- Icon (Menggunakan tag <img loading="lazy"> biasa menggantikan Next/Image) -->
-                <div class="relative mb-5 h-[100px] w-[100px]">
+                <div class="relative mb-5 size-25">
                     <img loading="lazy"
                         src="<?php echo htmlspecialchars($item['src']); ?>"
                         alt="<?php echo htmlspecialchars($item['title']); ?>"

@@ -72,7 +72,7 @@ try {
 }
 ?>
 
-<section class="w-full px-4 py-14 sm:px-8 md:px-12">
+<section class="w-full px-4 py-14 sm:px-8">
     <div class="mx-auto">
 
         <!-- Heading -->
