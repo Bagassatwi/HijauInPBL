@@ -12,13 +12,13 @@ if (!($_SESSION['user']['is_super_admin'] ?? false)) {
 require_once APP_DIR . '/dashboard/layout/layoutopen.php';
 require_once APP_DIR . '/utils/connection.php';
 require_once APP_DIR . '/utils/supabaseHelper.php';
+require_once APP_DIR . '/dashboard/services/image_upload.php';
 
 $message = '';
 $messageClass = 'border-emerald-200 bg-emerald-50 text-emerald-700';
 $formValues = [
   'title' => '',
   'description' => '',
-  'image' => '',
   'duration' => '30',
   'reward_point' => '100',
   'reward_badge' => '',
@@ -46,8 +46,9 @@ try {
       throw new InvalidArgumentException('Reward point harus berupa angka 0 atau lebih.');
     }
 
-    if ($formValues['image'] !== '' && !filter_var($formValues['image'], FILTER_VALIDATE_URL)) {
-      throw new InvalidArgumentException('URL gambar challenge tidak valid.');
+    $imageUrl = null;
+    if (isset($_FILES['image']) && (int) $_FILES['image']['error'] !== UPLOAD_ERR_NO_FILE) {
+      $imageUrl = uploadDashboardImage($_FILES['image']);
     }
 
     if ($formValues['reward_badge'] !== '') {
@@ -63,7 +64,7 @@ try {
     $createdChallenge = supabaseRequest('challenges', HttpMethod::Post, [], [
       'title' => $formValues['title'],
       'description' => $formValues['description'],
-      'image' => $formValues['image'] !== '' ? $formValues['image'] : null,
+      'image' => $imageUrl,
       'duration' => $duration,
       'reward_point' => $rewardPoint,
       'reward_badge' => $formValues['reward_badge'] !== '' ? $formValues['reward_badge'] : null,
@@ -77,7 +78,6 @@ try {
     $formValues = [
       'title' => '',
       'description' => '',
-      'image' => '',
       'duration' => '30',
       'reward_point' => '100',
       'reward_badge' => '',
@@ -96,7 +96,7 @@ try {
   $message = $e->getMessage();
   $messageClass = 'border-red-200 bg-red-50 text-red-700';
 } catch (Throwable $e) {
-  $message = 'Challenge gagal dibuat. Silakan coba lagi.';
+  $message = 'Challenge gagal dibuat: ' . $e->getMessage();
   $messageClass = 'border-red-200 bg-red-50 text-red-700';
 }
 
@@ -130,7 +130,7 @@ if (!isset($badges, $challenges)) {
       <p class="text-sm text-[#667085]">Isi target, kategori, dan reward untuk challenge ini.</p>
     </div>
 
-    <form method="POST" class="space-y-5">
+    <form method="POST" enctype="multipart/form-data" class="space-y-5">
       <div>
         <label for="challenge-title" class="mb-2 block text-sm font-semibold text-[#344054]">Judul Challenge</label>
         <input id="challenge-title" name="title" type="text" required value="<?= htmlspecialchars($formValues['title']) ?>" class="w-full rounded-2xl border border-[#D0D5DD] px-4 py-3 outline-none focus:border-[#11773D] focus:ring-2 focus:ring-[#DDEFE3]" placeholder="Contoh: 30 Hari Bebas Plastik">
@@ -143,8 +143,8 @@ if (!isset($badges, $challenges)) {
 
       <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
         <div>
-          <label for="challenge-image" class="mb-2 block text-sm font-semibold text-[#344054]">URL Gambar</label>
-          <input id="challenge-image" name="image" type="url" value="<?= htmlspecialchars($formValues['image']) ?>" class="w-full rounded-2xl border border-[#D0D5DD] px-4 py-3 outline-none focus:border-[#11773D] focus:ring-2 focus:ring-[#DDEFE3]" placeholder="https://example.com/challenge.webp">
+          <label for="challenge-image" class="mb-2 block text-sm font-semibold text-[#344054]">Gambar Challenge</label>
+          <input id="challenge-image" name="image" type="file" accept="image/*" data-image-preview data-image-preview-alt="Preview gambar challenge" class="w-full rounded-2xl border border-[#D0D5DD] px-4 py-3 outline-none focus:border-[#11773D] focus:ring-2 focus:ring-[#DDEFE3]">
         </div>
 
         <div>

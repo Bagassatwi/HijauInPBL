@@ -512,7 +512,7 @@ $suggestions = [
       <button id="closeCreateCommunityModalBtn" type="button" class="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-200 text-xl text-gray-600 hover:bg-gray-100">×</button>
     </div>
 
-    <form id="createCommunityForm" class="space-y-5">
+    <form id="createCommunityForm" enctype="multipart/form-data" class="space-y-5">
       <div>
         <label class="mb-2 block text-sm font-semibold text-gray-700">Nama Komunitas</label>
         <input name="name" type="text" required class="h-12 w-full rounded-xl border border-gray-200 px-4 outline-none focus:border-[#11773D]" placeholder="Contoh: Hijau Kota Baru" />
@@ -530,8 +530,8 @@ $suggestions = [
         </div>
 
         <div>
-          <label class="mb-2 block text-sm font-semibold text-gray-700">Gambar / URL</label>
-          <input name="image" type="text" class="h-12 w-full rounded-xl border border-gray-200 px-4 outline-none focus:border-[#11773D]" placeholder="https://... /assets/..." />
+          <label for="community-image" class="mb-2 block text-sm font-semibold text-gray-700">Gambar Komunitas</label>
+          <input id="community-image" name="image" type="file" accept="image/*" data-image-preview data-image-preview-alt="Preview gambar komunitas" class="h-12 w-full rounded-xl border border-gray-200 px-4 outline-none focus:border-[#11773D]" />
         </div>
       </div>
 
@@ -651,19 +651,10 @@ $suggestions = [
         event.preventDefault();
 
         const formData = new FormData(this);
-        const payload = new URLSearchParams();
-
-        for (const [key, value] of formData.entries()) {
-          payload.append(key, value);
-        }
 
         const response = await fetch("/dashboard/komunitas/services/create_community.php", {
           method: "POST",
-          headers: {
-            "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
-            "X-Requested-With": "XMLHttpRequest"
-          },
-          body: payload.toString(),
+          body: formData,
           credentials: "same-origin"
         });
 

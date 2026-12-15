@@ -2,6 +2,7 @@
 
 require_once APP_DIR . '/dashboard/layout/layoutopen.php';
 require_once APP_DIR . '/utils/articles.php';
+require_once APP_DIR . '/dashboard/services/image_upload.php';
 
 if (!($_SESSION['user']['is_super_admin'] ?? false)) {
   header('Location: /dashboard');
@@ -18,7 +19,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $action = $_POST['action'] ?? '';
 
   if ($action === 'create_article') {
-    $result = createArticle($_POST);
+    $articlePayload = $_POST;
+    try {
+      if (isset($_FILES['thumbnail']) && (int) $_FILES['thumbnail']['error'] !== UPLOAD_ERR_NO_FILE) {
+        $articlePayload['thumbnail'] = uploadDashboardImage($_FILES['thumbnail']);
+      }
+      $result = createArticle($articlePayload);
+    } catch (Throwable $e) {
+      $result = ['success' => false, 'message' => 'Gagal mengunggah thumbnail: ' . $e->getMessage()];
+    }
     $articleMessage = $result['message'];
     $articleStatus = $result['success'] ? 'success' : 'error';
     $articleAlertClass = $articleStatus === 'success' ? 'border-emerald-200 bg-emerald-50 text-emerald-700' : 'border-red-200 bg-red-50 text-red-700';
@@ -60,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       </div>
     <?php endif; ?>
 
-    <form method="POST" class="space-y-5">
+    <form method="POST" enctype="multipart/form-data" class="space-y-5">
       <input type="hidden" name="action" value="create_article">
 
       <div>
@@ -91,8 +100,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       </div>
 
       <div>
-        <label for="article-thumbnail" class="mb-2 block text-sm font-semibold text-[#344054]">URL Thumbnail</label>
-        <input id="article-thumbnail" name="thumbnail" type="url" class="w-full rounded-2xl border border-[#D0D5DD] bg-white px-4 py-3 text-base outline-none transition focus:border-[#11773D] focus:ring-2 focus:ring-[#DDEFE3]" placeholder="https://example.com/thumbnail.webp">
+        <label for="article-thumbnail" class="mb-2 block text-sm font-semibold text-[#344054]">Thumbnail Artikel</label>
+        <input id="article-thumbnail" name="thumbnail" type="file" accept="image/*" data-image-preview data-image-preview-alt="Preview thumbnail artikel" class="w-full rounded-2xl border border-[#D0D5DD] bg-white px-4 py-3 text-base outline-none transition focus:border-[#11773D] focus:ring-2 focus:ring-[#DDEFE3]">
       </div>
 
       <div>

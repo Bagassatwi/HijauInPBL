@@ -183,10 +183,11 @@ ensureCommunityFeatureSchema();
           <div data-detail-tab-content="posting" class="detail-tab-content">
             <div class="rounded-2xl p-5 border border-gray-100">
               <?php if ($isCommunityMember): ?>
-                <form id="communityPostForm" class="flex flex-col gap-3">
+                <form id="communityPostForm" enctype="multipart/form-data" class="flex flex-col gap-3">
                   <input type="hidden" name="community_id" value="<?= htmlspecialchars((string)$community['id']) ?>" />
                   <textarea name="caption" required placeholder="Apa aksi hijaumu hari ini?" class="w-full h-24 rounded-xl border border-gray-200 p-4 text-base outline-none focus:border-[#11773D]"></textarea>
-                  <input name="image" type="text" placeholder="URL gambar (opsional)" class="h-11 rounded-xl border border-gray-200 px-4 text-sm outline-none focus:border-[#11773D]" />
+                  <label class="text-sm font-semibold text-gray-700">Foto postingan (opsional)</label>
+                  <input name="image" type="file" accept="image/*" data-image-preview data-image-preview-alt="Preview foto postingan" class="h-11 rounded-xl border border-gray-200 px-4 text-sm outline-none focus:border-[#11773D]" />
                   <button type="submit" class="self-end bg-[#11773D] text-white px-6 py-2.5 rounded-xl font-bold text-base">Posting</button>
                 </form>
               <?php else: ?>
@@ -253,12 +254,13 @@ ensureCommunityFeatureSchema();
           <!-- Event Tab -->
           <div data-detail-tab-content="events" class="detail-tab-content hidden">
             <?php if ($isCommunityOwner): ?>
-              <form id="communityEventForm" class="mb-5 grid grid-cols-1 md:grid-cols-2 gap-3 rounded-2xl border border-gray-100 p-5">
+              <form id="communityEventForm" enctype="multipart/form-data" class="mb-5 grid grid-cols-1 md:grid-cols-2 gap-3 rounded-2xl border border-gray-100 p-5">
                 <input type="hidden" name="community_id" value="<?= htmlspecialchars((string)$community['id']) ?>" />
                 <input name="title" required placeholder="Nama event" class="h-11 rounded-xl border border-gray-200 px-4" />
                 <input name="location" placeholder="Lokasi" class="h-11 rounded-xl border border-gray-200 px-4" />
                 <input name="event_date" type="datetime-local" class="h-11 rounded-xl border border-gray-200 px-4" />
-                <input name="image" placeholder="URL gambar (opsional)" class="h-11 rounded-xl border border-gray-200 px-4" />
+                <label class="text-sm font-semibold text-gray-700">Foto event (opsional)</label>
+                <input name="image" type="file" accept="image/*" data-image-preview data-image-preview-alt="Preview foto event" class="h-11 rounded-xl border border-gray-200 px-4" />
                 <textarea name="description" placeholder="Deskripsi event" class="md:col-span-2 rounded-xl border border-gray-200 p-4"></textarea>
                 <button type="submit" class="md:col-span-2 justify-self-end rounded-xl bg-[#11773D] px-5 py-2.5 font-bold text-white">Buat Event</button>
               </form>
@@ -336,13 +338,17 @@ ensureCommunityFeatureSchema();
           <!-- Pengaturan Tab (Owner Only) -->
           <?php if ($isCommunityOwner): ?>
             <div data-detail-tab-content="settings" class="detail-tab-content hidden">
-              <form id="communitySettingsForm" class="rounded-2xl p-5 border border-gray-100 flex flex-col gap-4">
+              <form id="communitySettingsForm" enctype="multipart/form-data" class="rounded-2xl p-5 border border-gray-100 flex flex-col gap-4">
                 <input type="hidden" name="community_id" value="<?= htmlspecialchars((string)$community['id']) ?>" />
                 <div><label class="mb-2 block text-sm font-semibold">Nama Komunitas</label><input name="name" required value="<?= htmlspecialchars($community['name'] ?? '') ?>" class="h-12 w-full rounded-xl border border-gray-200 px-4" /></div>
                 <div><label class="mb-2 block text-sm font-semibold">Deskripsi</label><textarea name="description" rows="4" class="w-full rounded-xl border border-gray-200 p-4"><?= htmlspecialchars($community['description'] ?? '') ?></textarea></div>
                 <div class="grid md:grid-cols-2 gap-4">
                   <div><label class="mb-2 block text-sm font-semibold">Kota</label><input name="city" value="<?= htmlspecialchars($community['city'] ?? 'Indonesia') ?>" class="h-12 w-full rounded-xl border border-gray-200 px-4" /></div>
-                  <div><label class="mb-2 block text-sm font-semibold">URL Gambar</label><input name="image" value="<?= htmlspecialchars($community['image'] ?? '') ?>" class="h-12 w-full rounded-xl border border-gray-200 px-4" /></div>
+                  <div>
+                    <label class="mb-2 block text-sm font-semibold">Gambar Komunitas</label>
+                    <input type="hidden" name="image" value="<?= htmlspecialchars($community['image'] ?? '') ?>" />
+                    <input name="image_file" type="file" accept="image/*" data-image-preview data-image-preview-alt="Preview gambar komunitas" class="h-12 w-full rounded-xl border border-gray-200 px-4" />
+                  </div>
                 </div>
                 <div><label class="mb-2 block text-sm font-semibold">Tag</label><input name="tags" value="<?= htmlspecialchars(implode(', ', is_array($community['tags'] ?? null) ? $community['tags'] : [])) ?>" class="h-12 w-full rounded-xl border border-gray-200 px-4" /></div>
                 <button type="submit" class="self-end rounded-xl bg-[#11773D] px-6 py-3 font-bold text-white">Simpan Pengaturan</button>

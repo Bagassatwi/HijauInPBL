@@ -2,6 +2,7 @@
 require_once APP_DIR . '/utils/connection.php';
 require_once APP_DIR . '/utils/level.php';
 require_once APP_DIR . '/utils/supabaseHelper.php';
+require_once APP_DIR . '/dashboard/services/image_upload.php';
 if (session_status() === PHP_SESSION_NONE) {
   session_start();
 }
@@ -25,6 +26,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'updat
   }
 
   try {
+    if (isset($_FILES['avatar_image']) && (int) $_FILES['avatar_image']['error'] !== UPLOAD_ERR_NO_FILE) {
+      $avatarUrl = uploadDashboardImage($_FILES['avatar_image']);
+    }
+
     $defaultAvatar = 'https://bzmrlrsyezgogcjhcytz.supabase.co/storage/v1/object/public/image/ava1.webp';
 
     $upsertResponse = supabaseRequest(
@@ -454,8 +459,9 @@ $recentActivities = supabaseRequest(endpoint: 'eco_actions', params: [
       <button type="button" data-close-profile-modal class="flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 text-xl text-gray-600 hover:bg-gray-200">×</button>
     </div>
 
-    <form method="POST" action="/dashboard/profil/index.php" class="space-y-5">
+    <form method="POST" enctype="multipart/form-data" action="/dashboard/profil/index.php" class="space-y-5">
       <input type="hidden" name="action" value="update_profile" />
+      <input type="hidden" name="avatar_url" value="<?= htmlspecialchars($avatarUrl) ?>" />
 
       <div>
         <label for="full_name" class="mb-2 block text-sm font-medium text-[#344054]">Nama Lengkap</label>
@@ -468,8 +474,8 @@ $recentActivities = supabaseRequest(endpoint: 'eco_actions', params: [
       </div>
 
       <div>
-        <label for="avatar_url" class="mb-2 block text-sm font-medium text-[#344054]">URL Avatar</label>
-        <input id="avatar_url" name="avatar_url" type="url" value="<?= htmlspecialchars($avatarUrl) ?>" class="w-full rounded-2xl border border-[#D0D5DD] bg-white px-4 py-3 text-[15px] text-[#101828] outline-none focus:border-[#11773D]" placeholder="https://..." />
+        <label for="avatar_image" class="mb-2 block text-sm font-medium text-[#344054]">Foto Profil</label>
+        <input id="avatar_image" name="avatar_image" type="file" accept="image/*" data-image-preview data-image-preview-alt="Preview foto profil" class="w-full rounded-2xl border border-[#D0D5DD] bg-white px-4 py-3 text-[15px] text-[#101828] outline-none focus:border-[#11773D]" />
       </div>
 
       <div>
