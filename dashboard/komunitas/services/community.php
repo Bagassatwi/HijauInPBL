@@ -29,7 +29,7 @@ function fetchCommunitySupabaseRows(string $endpoint, array $params): array {
   $rows = [];
   $limit = 1000;
 
-  for ($offset = 0; $offset += $limit) {
+  for ($offset = 0;; $offset += $limit) {
     $page = supabaseRequest($endpoint, HttpMethod::Get, array_merge([
       'order' => 'id.asc',
     ], $params, [
