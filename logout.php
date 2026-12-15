@@ -21,7 +21,15 @@ if (isset($_SESSION['refresh_token'])) {
 }
 
 if (isset($_COOKIE['remember_me'])) {
-  setcookie('remember_me', '', time() - 3600, '/', '', isset($_SERVER['HTTPS']), true);
+  setcookie(
+    'remember_me',
+    '',
+    time() - 3600,
+    '/',
+    '',
+    !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+    true
+  );
 }
 
 $_SESSION = [];

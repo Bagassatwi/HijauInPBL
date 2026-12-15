@@ -5,7 +5,7 @@
         <h2 class="text-2xl font-bold text-gray-900">Catat Aktivitas Baru</h2>
         <p class="mt-1 text-gray-500">Tambahkan aktivitas ramah lingkungan yang telah kamu lakukan.</p>
       </div>
-      <button id="closeModalBtn" type="button" onclick="this.closest('dialog')?.close()" class="flex h-11 w-11 items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-100">✕</button>
+      <button id="closeModalBtn" type="button" class="flex h-11 w-11 items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-100">✕</button>
     </div>
 
     <div class="grid min-h-0 flex-1 grid-cols-1 overflow-hidden sm:grid-cols-12">
@@ -128,7 +128,7 @@
         </div>
 
         <div class="flex flex-col-reverse items-stretch justify-end gap-3 pt-2 sm:flex-row sm:items-center sm:gap-4">
-          <button id="cancelModalBtn" type="button" onclick="this.closest('dialog')?.close()" class="h-[56px] rounded-2xl border border-gray-200 px-8 font-semibold text-gray-600 hover:bg-gray-100">Batal</button>
+          <button id="cancelModalBtn" type="button" class="h-[56px] rounded-2xl border border-gray-200 px-8 font-semibold text-gray-600 hover:bg-gray-100">Batal</button>
           <button type="submit" id="submitBtn" class="flex h-[56px] min-w-0 items-center justify-center rounded-2xl bg-[#11773D] px-8 font-semibold text-white hover:bg-[#0E6634] sm:min-w-[210px]">
             Simpan Aktivitas
           </button>

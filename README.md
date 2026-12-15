@@ -134,7 +134,8 @@ cd HijauInPBL
 - Open the project dashboard.
 - Configure the PostgreSQL database.
 - Obtain the database connection credentials from your Supabase project.
-- If an SQL file is available in the project, import it using the Supabase SQL Editor.
+- The `database/schema.sql` file is a context-only schema snapshot and is not intended to be executed directly.
+- Apply files in `database/migrations/` in filename order after the required base tables exist in your Supabase project.
 - Make sure the database configuration matches the project requirements.
 
 ### 4. Configure Environment Variables

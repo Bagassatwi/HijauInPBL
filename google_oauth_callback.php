@@ -152,7 +152,7 @@ try {
   setcookie('remember_me', $refreshToken, [
     'expires' => time() + (86400 * 30),
     'path' => '/',
-    'secure' => true,
+    'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
     'httponly' => true,
   ]);
 

@@ -2,7 +2,7 @@
   <div class="lg:flex-row lg:items-center flex flex-col items-start justify-between gap-4 mb-6">
     <h3 class="text-xl font-bold text-[#0B0F1F]">Riwayat Aktivitas</h3>
     <div class="lg:w-auto flex items-center w-full gap-3">
-      <button id="categoryFilterBtn" type="button" onclick="document.getElementById('categoryFilterModal')?.showModal && document.getElementById('categoryFilterModal').showModal()" class="lg:flex-none rounded-xl flex items-center justify-between flex-1 gap-2 px-4 py-2 text-base font-semibold text-gray-700 bg-white border border-gray-200 hover:border-[#11773D] hover:bg-[#F2FAF4]">
+      <button id="categoryFilterBtn" type="button" class="lg:flex-none rounded-xl flex items-center justify-between flex-1 gap-2 px-4 py-2 text-base font-semibold text-gray-700 bg-white border border-gray-200 hover:border-[#11773D] hover:bg-[#F2FAF4]">
         <span class="flex items-center gap-2">🔍 <span id="selectedCategoryLabel">Semua Kategori</span></span>
         <span>▼</span>
       </button>

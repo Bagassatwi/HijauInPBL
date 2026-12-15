@@ -1,6 +1,12 @@
 <?php
 require_once dirname(__DIR__, 2) . '/utils/landing_page.php';
 
+$pageContent = require __DIR__ . '/data/content.php';
+$stats = $pageContent['stats'];
+$tracks = $pageContent['tracks'];
+$partners = $pageContent['partners'];
+$steps = $pageContent['steps'];
+
 $partnerFormMessage = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['partner_submission'])) {
   $partnerData = [
@@ -26,7 +32,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['partner_submission'])
   }
 }
 
-// 1. Panggil header dan navbar
 include '../includes/header.php';
 include '../includes/navbar.php';
 include '../includes/Subnavigationcommunity.php';
@@ -331,46 +336,9 @@ include '../includes/Subnavigationcommunity.php';
   <div class="max-w-[1280px] mx-auto px-gutter">
     <div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-[0_12px_30px_-5px_rgba(16,185,129,0.08)]">
       <div class="grid grid-cols-2 md:grid-cols-4 gap-space-md divide-y md:divide-y-0 md:divide-x-0">
-        <!-- Stat 1 -->
-        <div class="flex items-center gap-space-sm p-space-xs">
-          <div class="w-12 h-12 rounded-full bg-secondary-container/60 flex items-center justify-center text-primary shrink-0">
-            <span class="material-symbols-outlined text-[26px]">apartment</span>
-          </div>
-          <div>
-            <div class="font-metric-num text-headline-md text-on-surface">180+</div>
-            <div class="font-body-sm text-body-sm text-on-surface-variant">Mitra Korporasi &amp; UMKM</div>
-          </div>
-        </div>
-        <!-- Stat 2 -->
-        <div class="flex items-center gap-space-sm p-space-xs">
-          <div class="w-12 h-12 rounded-full bg-secondary-container/60 flex items-center justify-center text-primary shrink-0">
-            <span class="material-symbols-outlined text-[26px]">diversity_3</span>
-          </div>
-          <div>
-            <div class="font-metric-num text-headline-md text-on-surface">50+</div>
-            <div class="font-body-sm text-body-sm text-on-surface-variant">Komunitas Hijau Lokal</div>
-          </div>
-        </div>
-        <!-- Stat 3 -->
-        <div class="flex items-center gap-space-sm p-space-xs">
-          <div class="w-12 h-12 rounded-full bg-secondary-container/60 flex items-center justify-center text-primary shrink-0">
-            <span class="material-symbols-outlined text-[26px]">task_alt</span>
-          </div>
-          <div>
-            <div class="font-metric-num text-headline-md text-on-surface">350+</div>
-            <div class="font-body-sm text-body-sm text-on-surface-variant">Program Aksi Selesai</div>
-          </div>
-        </div>
-        <!-- Stat 4 -->
-        <div class="flex items-center gap-space-sm p-space-xs">
-          <div class="w-12 h-12 rounded-full bg-secondary-container/60 flex items-center justify-center text-primary shrink-0">
-            <span class="material-symbols-outlined text-[26px]">savings</span>
-          </div>
-          <div>
-            <div class="font-metric-num text-headline-md text-on-surface">Rp 2,4 M</div>
-            <div class="font-body-sm text-body-sm text-on-surface-variant">Dana Dampak Disalurkan</div>
-          </div>
-        </div>
+        <?php foreach ($stats as $stat): ?>
+          <?php include __DIR__ . '/components/stat-card.php'; ?>
+        <?php endforeach; ?>
       </div>
     </div>
   </div>
@@ -392,130 +360,9 @@ include '../includes/Subnavigationcommunity.php';
     </div>
     <!-- 4 Bento Cards Track -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
-      <!-- Track 1: Corporate ESG & CSR -->
-      <div class="bg-surface-container-lowest p-space-xl rounded-2xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-space-md">
-        <div class="flex flex-col gap-space-sm">
-          <div class="flex items-center justify-between">
-            <div class="w-14 h-14 rounded-2xl bg-secondary-container/70 flex items-center justify-center text-primary">
-              <span class="material-symbols-outlined text-[32px]">co2</span>
-            </div>
-            <span class="px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-[11px]">B2B &amp; Korporasi</span>
-          </div>
-          <h3 class="font-headline-md text-headline-md text-on-surface pt-space-xs">
-            Corporate ESG &amp; CSR Partnership
-          </h3>
-          <p class="font-body-md text-body-md text-on-surface-variant">
-            Tautkan tanggung jawab sosial perusahaan dengan program restorasi nyata: reforestasi mangrove, inisiatif circular waste kantor, serta keterlibatan karyawan via Employee Green Score.
-          </p>
-        </div>
-        <div class="flex flex-col gap-space-xs pt-space-sm border-t-0">
-          <div class="flex items-center gap-2 text-primary font-body-sm text-body-sm">
-            <span class="material-symbols-outlined text-[18px]">check_circle</span>
-            <span>Laporan emisi terverifikasi untuk dokumen SR (Sustainability Report)</span>
-          </div>
-          <div class="flex items-center gap-2 text-primary font-body-sm text-body-sm">
-            <span class="material-symbols-outlined text-[18px]">check_circle</span>
-            <span>Green Employee Engagement Challenges</span>
-          </div>
-          <div class="flex items-center gap-2 text-primary font-body-sm text-body-sm">
-            <span class="material-symbols-outlined text-[18px]">check_circle</span>
-            <span>Publikasi liputan media dan sertifikat jejak positif</span>
-          </div>
-        </div>
-      </div>
-      <!-- Track 2: Komunitas & Organisasi Pemuda -->
-      <div class="bg-surface-container-lowest p-space-xl rounded-2xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-space-md">
-        <div class="flex flex-col gap-space-sm">
-          <div class="flex items-center justify-between">
-            <div class="w-14 h-14 rounded-2xl bg-secondary-container/70 flex items-center justify-center text-primary">
-              <span class="material-symbols-outlined text-[32px]">campaign</span>
-            </div>
-            <span class="px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-[11px]">Grassroots &amp; Pemuda</span>
-          </div>
-          <h3 class="font-headline-md text-headline-md text-on-surface pt-space-xs">
-            Komunitas &amp; Organisasi Pemuda
-          </h3>
-          <p class="font-body-md text-body-md text-on-surface-variant">
-            Perluas jangkauan aksi komunitasmu. Dapatkan akses ke ribuan pengguna aktif HijauIn untuk rekrutmen relawan, publikasi agenda aksi bersih pantai, hingga sharing kit kampanye.
-          </p>
-        </div>
-        <div class="flex flex-col gap-space-xs pt-space-sm border-t-0">
-          <div class="flex items-center gap-2 text-primary font-body-sm text-body-sm">
-            <span class="material-symbols-outlined text-[18px]">check_circle</span>
-            <span>Co-hosting event di kalender nasional HijauIn</span>
-          </div>
-          <div class="flex items-center gap-2 text-primary font-body-sm text-body-sm">
-            <span class="material-symbols-outlined text-[18px]">check_circle</span>
-            <span>Fasilitasi manajemen relawan terpadu &amp; absensi QR</span>
-          </div>
-          <div class="flex items-center gap-2 text-primary font-body-sm text-body-sm">
-            <span class="material-symbols-outlined text-[18px]">check_circle</span>
-            <span>Dukungan logistik &amp; perlengkapan kebersihan mitra</span>
-          </div>
-        </div>
-      </div>
-      <!-- Track 3: Institusi Pendidikan & Kampus -->
-      <div class="bg-surface-container-lowest p-space-xl rounded-2xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-space-md">
-        <div class="flex flex-col gap-space-sm">
-          <div class="flex items-center justify-between">
-            <div class="w-14 h-14 rounded-2xl bg-secondary-container/70 flex items-center justify-center text-primary">
-              <span class="material-symbols-outlined text-[32px]">school</span>
-            </div>
-            <span class="px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-[11px]">Akademik &amp; Sekolah</span>
-          </div>
-          <h3 class="font-headline-md text-headline-md text-on-surface pt-space-xs">
-            Institusi Pendidikan &amp; Kampus
-          </h3>
-          <p class="font-body-md text-body-md text-on-surface-variant">
-            Dukung pilar Green Campus dan kurikulum merdeka. Hadirkan kuliah umum praktisi iklim, program magang bersertifikat, serta kolaborasi riset penyerapan karbon bersama mahasiswa.
-          </p>
-        </div>
-        <div class="flex flex-col gap-space-xs pt-space-sm border-t-0">
-          <div class="flex items-center gap-2 text-primary font-body-sm text-body-sm">
-            <span class="material-symbols-outlined text-[18px]">check_circle</span>
-            <span>Modul kurikulum literasi keberlanjutan digital</span>
-          </div>
-          <div class="flex items-center gap-2 text-primary font-body-sm text-body-sm">
-            <span class="material-symbols-outlined text-[18px]">check_circle</span>
-            <span>Program Magang Kampus Merdeka (MBKM) &amp; Riset Data</span>
-          </div>
-          <div class="flex items-center gap-2 text-primary font-body-sm text-body-sm">
-            <span class="material-symbols-outlined text-[18px]">check_circle</span>
-            <span>Kompetisi inovasi solusi iklim antar-fakultas</span>
-          </div>
-        </div>
-      </div>
-      <!-- Track 4: Vendor & Brand Ramah Lingkungan -->
-      <div class="bg-surface-container-lowest p-space-xl rounded-2xl shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between gap-space-md">
-        <div class="flex flex-col gap-space-sm">
-          <div class="flex items-center justify-between">
-            <div class="w-14 h-14 rounded-2xl bg-secondary-container/70 flex items-center justify-center text-primary">
-              <span class="material-symbols-outlined text-[32px]">storefront</span>
-            </div>
-            <span class="px-space-sm py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-[11px]">Ekonomi Sirkular</span>
-          </div>
-          <h3 class="font-headline-md text-headline-md text-on-surface pt-space-xs">
-            Vendor &amp; Brand Ramah Lingkungan
-          </h3>
-          <p class="font-body-md text-body-md text-on-surface-variant">
-            Jangkau konsumen yang sadar lingkungan secara langsung. Integrasikan produk ramah lingkunganmu ke dalam ekosistem penukaran Eco-Score dan katalog hadiah bulanan HijauIn.
-          </p>
-        </div>
-        <div class="flex flex-col gap-space-xs pt-space-sm border-t-0">
-          <div class="flex items-center gap-2 text-primary font-body-sm text-body-sm">
-            <span class="material-symbols-outlined text-[18px]">check_circle</span>
-            <span>Penempatan produk di Reward Mall Eco-Score</span>
-          </div>
-          <div class="flex items-center gap-2 text-primary font-body-sm text-body-sm">
-            <span class="material-symbols-outlined text-[18px]">check_circle</span>
-            <span>Program voucher promo khusus pengguna berprestasi</span>
-          </div>
-          <div class="flex items-center gap-2 text-primary font-body-sm text-body-sm">
-            <span class="material-symbols-outlined text-[18px]">check_circle</span>
-            <span>Kampanye co-branding circular packaging</span>
-          </div>
-        </div>
-      </div>
+      <?php foreach ($tracks as $track): ?>
+        <?php include __DIR__ . '/components/track-card.php'; ?>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
@@ -527,24 +374,9 @@ include '../includes/Subnavigationcommunity.php';
     </span>
     <!-- Interactive Logo Cloud -->
     <div class="w-full grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-space-md items-center">
-      <div class="bg-surface-container-lowest p-space-md rounded-xl flex items-center justify-center text-center shadow-xs hover:shadow-sm transition-all h-20">
-        <span class="font-headline-sm text-label-lg text-primary tracking-tight">KLHK RI</span>
-      </div>
-      <div class="bg-surface-container-lowest p-space-md rounded-xl flex items-center justify-center text-center shadow-xs hover:shadow-sm transition-all h-20">
-        <span class="font-headline-sm text-label-lg text-secondary tracking-tight">Bank Hijau Lestari</span>
-      </div>
-      <div class="bg-surface-container-lowest p-space-md rounded-xl flex items-center justify-center text-center shadow-xs hover:shadow-sm transition-all h-20">
-        <span class="font-headline-sm text-label-lg text-on-surface-variant tracking-tight">EcoPack ID</span>
-      </div>
-      <div class="bg-surface-container-lowest p-space-md rounded-xl flex items-center justify-center text-center shadow-xs hover:shadow-sm transition-all h-20">
-        <span class="font-headline-sm text-label-lg text-primary tracking-tight">TrashHero Indo</span>
-      </div>
-      <div class="bg-surface-container-lowest p-space-md rounded-xl flex items-center justify-center text-center shadow-xs hover:shadow-sm transition-all h-20">
-        <span class="font-headline-sm text-label-lg text-secondary tracking-tight">UI Berkelanjutan</span>
-      </div>
-      <div class="bg-surface-container-lowest p-space-md rounded-xl flex items-center justify-center text-center shadow-xs hover:shadow-sm transition-all h-20">
-        <span class="font-headline-sm text-label-lg text-on-surface-variant tracking-tight">Yayasan KEHATI</span>
-      </div>
+      <?php foreach ($partners as $partner): ?>
+        <?php include __DIR__ . '/components/partner-logo.php'; ?>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
@@ -565,58 +397,10 @@ include '../includes/Subnavigationcommunity.php';
     </div>
     <!-- Steps Flow Cards -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md relative">
-      <!-- Step 1 -->
-      <div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col items-center text-center gap-space-sm relative group hover:-translate-y-1 transition-transform">
-        <div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container font-headline-sm text-headline-sm flex items-center justify-center shadow-sm">
-          1
-        </div>
-        <div class="w-10 h-10 rounded-full bg-secondary-container/50 flex items-center justify-center text-primary">
-          <span class="material-symbols-outlined text-[22px]">forum</span>
-        </div>
-        <h4 class="font-headline-sm text-headline-sm text-on-surface">Diskusi Kebutuhan</h4>
-        <p class="font-body-sm text-body-sm text-on-surface-variant">
-          Konsultasikan target keberlanjutan atau sasaran ESG perusahaan bersama tim strategic advisory HijauIn.
-        </p>
-      </div>
-      <!-- Step 2 -->
-      <div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col items-center text-center gap-space-sm relative group hover:-translate-y-1 transition-transform">
-        <div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container font-headline-sm text-headline-sm flex items-center justify-center shadow-sm">
-          2
-        </div>
-        <div class="w-10 h-10 rounded-full bg-secondary-container/50 flex items-center justify-center text-primary">
-          <span class="material-symbols-outlined text-[22px]">architecture</span>
-        </div>
-        <h4 class="font-headline-sm text-headline-sm text-on-surface">Perancangan Aksi</h4>
-        <p class="font-body-sm text-body-sm text-on-surface-variant">
-          Penyusunan kerangka kerja, jadwal kampanye, integrasi sistem, dan formulasi KPI penyerapan karbon riil.
-        </p>
-      </div>
-      <!-- Step 3 -->
-      <div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col items-center text-center gap-space-sm relative group hover:-translate-y-1 transition-transform">
-        <div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container font-headline-sm text-headline-sm flex items-center justify-center shadow-sm">
-          3
-        </div>
-        <div class="w-10 h-10 rounded-full bg-secondary-container/50 flex items-center justify-center text-primary">
-          <span class="material-symbols-outlined text-[22px]">volunteer_activism</span>
-        </div>
-        <h4 class="font-headline-sm text-headline-sm text-on-surface">Eksekusi Lapangan</h4>
-        <p class="font-body-sm text-body-sm text-on-surface-variant">
-          Pelaksanaan kegiatan di lapangan bersama pelibatan jejaring relawan dan aktivasi platform digital HijauIn.
-        </p>
-      </div>
-      <!-- Step 4 -->
-      <div class="bg-surface-container-lowest p-space-lg rounded-2xl shadow-sm flex flex-col items-center text-center gap-space-sm relative group hover:-translate-y-1 transition-transform">
-        <div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container font-headline-sm text-headline-sm flex items-center justify-center shadow-sm">
-          4
-        </div>
-        <div class="w-10 h-10 rounded-full bg-secondary-container/50 flex items-center justify-center text-primary">
-          <span class="material-symbols-outlined text-[22px]">verified</span>
-        </div>
-        <h4 class="font-headline-sm text-headline-sm text-on-surface">Laporan Transparansi</h4>
-        <p class="font-body-sm text-body-sm text-on-surface-variant">
-          Penerbitan laporan komprehensif, audit sertifikasi serapan CO₂e, dan materi publikasi dampak ke publik.
-        </p>
-      </div>
+      <?php foreach ($steps as $stepNumber => $step): ?>
+        <?php $stepNumber++; ?>
+        <?php include __DIR__ . '/components/process-step.php'; ?>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>

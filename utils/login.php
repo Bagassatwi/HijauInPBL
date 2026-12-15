@@ -45,7 +45,7 @@ function startLoginSession(array $loginContext): void
   setcookie('remember_me', $loginContext['refresh_token'], [
     'expires' => time() + 86400 * 30,
     'path' => '/',
-    'secure' => true,
+    'secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
     'httponly' => true,
     'samesite' => 'Strict'
   ]);

@@ -33,18 +33,4 @@
   </div>
 </div>
 
-<script>
-  document.addEventListener("DOMContentLoaded", function() {
-    const openCategoryModalButtons = document.querySelectorAll("[data-open-category-modal]");
-    const categoryFilterModal = document.getElementById("categoryFilterModal");
-
-    openCategoryModalButtons.forEach((button) => {
-      button.addEventListener("click", function() {
-        if (categoryFilterModal) {
-          categoryFilterModal.classList.remove("hidden");
-          categoryFilterModal.classList.add("flex");
-        }
-      });
-    });
-  });
-</script>
+<script src="/dashboard/aktivitas/component/js/activity-category-modal.js" defer></script>

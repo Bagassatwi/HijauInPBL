@@ -9,6 +9,7 @@ enum HttpMethod: string {
 
 enum Prefers: string {
   case upsert = 'resolution=merge-duplicates';
+  case upsertRepresent = 'resolution=merge-duplicates,return=representation';
   case represent = 'return=representation';
 }
 
