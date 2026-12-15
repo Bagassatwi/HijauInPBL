@@ -137,3 +137,192 @@
     </div>
   </div>
 </dialog>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const modal = document.getElementById("createModal");
+    const openBtn = document.getElementById("openModalBtn");
+    const closeBtn = document.getElementById("closeModalBtn");
+    const cancelBtn = document.getElementById("cancelModalBtn");
+    const form = document.getElementById("activityForm");
+    const impactEstimates = JSON.parse(form?.dataset.impactEstimates || "{}");
+    const submitBtn = document.getElementById("submitBtn");
+    const proofInput = document.getElementById("proofPhotoInput");
+    const proofFileName = document.getElementById("proofFileName");
+    const proofUploadLabel = document.getElementById("proofUploadLabel");
+    const proofPreviewWrapper = document.getElementById("proofPreviewWrapper");
+    const proofPreview = document.getElementById("proofPreview");
+    let currentProofUrl = null;
+
+    const defaultTitles = {
+      'Kebiasaan': 'Membawa Tumbler',
+      'Penghematan': 'Hemat Air 20 Liter',
+      'Transportasi': 'Naik Transportasi Umum',
+      'Lingkungan': 'Menanam Pohon'
+    };
+
+    function updateImpactDisplay() {
+      const selectedTitle = document.getElementById("titleInput")?.value.trim();
+      const selectedCategory = document.querySelector(".category-option.border-green-500");
+      const normalizedTitle = (selectedTitle || "").toLowerCase();
+      const titleEstimate = normalizedTitle ? Object.keys(impactEstimates).find(title => {
+        const key = title.toLowerCase();
+        return normalizedTitle.includes(key) || key.includes(normalizedTitle);
+      }) : null;
+      let impact = titleEstimate ? impactEstimates[titleEstimate] : null;
+
+      if (!impact && (normalizedTitle.includes("lampu") || normalizedTitle.includes("listrik"))) {
+        impact = impactEstimates["Matikan Lampu 1 Jam"];
+      } else if (!impact && normalizedTitle.includes("air")) {
+        impact = impactEstimates["Hemat Air 20 Liter"];
+      } else if (!impact && normalizedTitle.includes("transport")) {
+        impact = impactEstimates["Naik Transportasi Umum"];
+      } else if (!impact && normalizedTitle.includes("tumbler")) {
+        impact = impactEstimates["Membawa Tumbler"];
+      } else if (!impact && (normalizedTitle.includes("pohon") || normalizedTitle.includes("tanam"))) {
+        impact = impactEstimates["Menanam Pohon"];
+      } else if (!impact && (normalizedTitle.includes("sampah") || normalizedTitle.includes("pilah"))) {
+        impact = impactEstimates["Pilah Sampah"];
+      }
+
+      if (!impact && selectedCategory) {
+        impact = {
+          co2_saved: Number(selectedCategory.dataset.impactCo2 || 0),
+          water_saved: Number(selectedCategory.dataset.impactWater || 0),
+          energy_saved: Number(selectedCategory.dataset.impactEnergy || 0),
+        };
+      }
+      impact = impact || {
+        co2_saved: 0,
+        water_saved: 0,
+        energy_saved: 0
+      };
+      const parts = [];
+
+      if (impact.co2_saved) parts.push(`${impact.co2_saved} kg CO₂`);
+      if (impact.water_saved) parts.push(`${impact.water_saved} L air`);
+      if (impact.energy_saved) parts.push(`${impact.energy_saved} kWh`);
+
+      const display = document.getElementById("impactDisplay");
+      if (display) {
+        display.textContent = parts.length ? `Estimasi: ${parts.join(" • ")}` : "Tidak ada estimasi dampak untuk judul ini.";
+      }
+    }
+
+    document.getElementById("titleInput")?.addEventListener("input", updateImpactDisplay);
+    updateImpactDisplay();
+
+    if (proofInput) {
+      proofInput.addEventListener("change", function() {
+        const file = this.files && this.files[0];
+
+        if (file) {
+          if (currentProofUrl) {
+            URL.revokeObjectURL(currentProofUrl);
+          }
+
+          currentProofUrl = URL.createObjectURL(file);
+          proofPreview.src = currentProofUrl;
+          proofPreviewWrapper.classList.remove("hidden");
+          proofFileName.textContent = file.name;
+          proofFileName.classList.remove("hidden");
+          proofUploadLabel.classList.add("border-[#11773D]", "bg-[#F2FAF4]");
+        } else {
+          if (currentProofUrl) {
+            URL.revokeObjectURL(currentProofUrl);
+            currentProofUrl = null;
+          }
+
+          proofPreview.removeAttribute("src");
+          proofPreviewWrapper.classList.add("hidden");
+          proofFileName.textContent = "";
+          proofFileName.classList.add("hidden");
+          proofUploadLabel.classList.remove("border-[#11773D]", "bg-[#F2FAF4]");
+        }
+      });
+    }
+
+    if (openBtn) {
+      openBtn.addEventListener("click", () => {
+        if (modal && typeof modal.showModal === "function") {
+          modal.showModal();
+        }
+      });
+    }
+
+    if (closeBtn) closeBtn.addEventListener("click", () => {
+      if (modal && typeof modal.close === "function") {
+        modal.close();
+      }
+    });
+
+    if (cancelBtn) cancelBtn.addEventListener("click", () => {
+      if (modal && typeof modal.close === "function") {
+        modal.close();
+      }
+    });
+
+    document.querySelectorAll(".category-option").forEach(btn => {
+      btn.addEventListener("click", function() {
+        document.querySelectorAll(".category-option").forEach(b => b.classList.remove("border-green-500", "bg-green-50", "border-2"));
+        this.classList.add("border-green-500", "bg-green-50", "border-2");
+
+        const catId = this.dataset.id;
+        const catName = this.dataset.name;
+        const catPoint = this.dataset.point;
+        const catDesc = this.dataset.desc;
+
+        document.getElementById("selectedCategoryTitle").textContent = catName;
+        document.getElementById("selectedCategoryDesc").textContent = catDesc;
+        document.getElementById("categoryIdInput").value = catId;
+        document.getElementById("pointInput").value = catPoint;
+        document.getElementById("pointDisplay").textContent = "+" + catPoint;
+        document.getElementById("titleInput").value = defaultTitles[catName] || "";
+        updateImpactDisplay();
+      });
+    });
+
+    if (form) {
+      form.addEventListener("submit", async function(e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Menyimpan...";
+
+        const pointValue = Number(document.getElementById("pointInput")?.value || 0);
+        const proofFile = proofInput && proofInput.files ? proofInput.files[0] : null;
+
+        if (proofFile && proofFile.size > 2 * 1024 * 1024) {
+          alert("Ukuran foto bukti maksimal 2MB.");
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Simpan Aktivitas";
+          return;
+        }
+
+        const formData = new FormData(this);
+        formData.set("point", String(pointValue));
+
+        try {
+          const res = await fetch("/dashboard/aktivitas/services/create_activity.php", {
+            method: "POST",
+            body: formData,
+          });
+
+          const data = await res.json();
+
+          if (data.status === "success") {
+            alert("Aktivitas berhasil ditambahkan");
+            window.location.reload();
+          } else {
+            alert(data.message || "Gagal menyimpan aktivitas.");
+          }
+        } catch (err) {
+          console.error(err);
+          alert("Terjadi kesalahan sistem.");
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Simpan Aktivitas";
+        }
+      });
+    }
+});
+</script>
