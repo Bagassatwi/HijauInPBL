@@ -164,7 +164,7 @@ $suggestions = [
                         </div>
                         <div class="mt-6 flex items-center gap-8">
                           <button type="button" class="post-like-btn flex items-center gap-2 <?= !empty($post['liked']) ? 'text-red-500' : 'text-[#667085]' ?>" data-post-id="<?= htmlspecialchars((string) ($post['id'] ?? '')) ?>">
-                            ❤️ <span class="text-[15px]"><?= htmlspecialchars($post['likes']) ?></span>
+                            ❤️ <span id="like-count" class="text-[15px]"><?= htmlspecialchars($post['likes']) ?></span>
                           </button>
                           <button type="button" class="community-post-link flex items-center gap-2 text-[#667085]" data-community-id="<?= htmlspecialchars((string) ($post['community_id'] ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') ?>">
                             💬 <span class="text-[15px]"><?= htmlspecialchars($post['comments']) ?></span>
@@ -549,7 +549,7 @@ $suggestions = [
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function() {
+  document.addEventListener("DOMContentLoaded", function() {
     const tabBtns = document.querySelectorAll(".tab-btn");
     const tabContents = document.querySelectorAll(".tab-content");
 
@@ -732,7 +732,11 @@ document.addEventListener("DOMContentLoaded", function() {
         }
         this.classList.toggle("text-red-500", result.liked);
         this.classList.toggle("text-[#667085]", !result.liked);
+        const likebtn = document.querySelector('#like-count');
+        likebtn.textContent = result.like_count;
         this.querySelector("span").textContent = result.like_count;
+        console.log(this.querySelector("span"));
+
       });
     });
   });

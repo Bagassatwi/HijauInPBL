@@ -29,7 +29,7 @@ function fetchCommunitySupabaseRows(string $endpoint, array $params): array {
   $rows = [];
   $limit = 1000;
 
-  for ($offset = 0; ; $offset += $limit) {
+  for ($offset = 0; $offset += $limit) {
     $page = supabaseRequest($endpoint, HttpMethod::Get, array_merge([
       'order' => 'id.asc',
     ], $params, [
@@ -496,7 +496,7 @@ function toggleCommunityPostLike(string $userId, string $postId): array {
       'post_id' => EQUALS($postId),
       'user_id' => EQUALS($userId),
       'limit' => 1,
-    ])[0];
+    ]);
 
     if ($existingLike) {
       $mutationResponse = supabaseRequest('community_post_likes', HttpMethod::Delete, [
