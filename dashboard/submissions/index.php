@@ -90,7 +90,7 @@ $storagePrefix = $projectUrl . '/storage/v1/object/public/HijauInBucket/ticker/'
     <div class="flex flex-col gap-4">
       <?php foreach ($submissions as $submission): ?>
         <?php
-        $data = json_decode((string) $submission['data'], true);
+        $data = json_decode($submission['data'], true);
         $data = is_array($data) ? $data : [];
         $formLabel = $formOptions[$submission['form_key']] ?? $submission['form_key'];
         $status = (string) ($submission['status'] ?? 'new');
