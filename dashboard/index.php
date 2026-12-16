@@ -402,7 +402,7 @@ $usageText = $todayActionsCount > 0
         <a href="/dashboard/ai-assistant/" class="mt-4 flex h-12.5 w-full items-center justify-center gap-2 rounded-[14px] bg-[#11773D] text-[18px] font-semibold text-white hover:bg-[#0D6433]">
           Tanya Sekarang
           <i class="fa-solid fa-comment-dots text-xl" aria-hidden="true"></i>
-          </button>
+        </a>
       </div>
     </div>
   </div>
