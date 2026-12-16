@@ -109,18 +109,20 @@ CREATE TABLE public.categories (
   CONSTRAINT categories_pkey PRIMARY KEY (id)
 );
 
-CREATE TABLE public.challenges (
-  id uuid NOT NULL DEFAULT gen_random_uuid(),
-  title text NOT NULL,
-  description text,
-  image text,
-  duration integer,
-  reward_point integer,
-  reward_badge uuid,
-  created_at timestamp with time zone DEFAULT now(),
-  tag text,
-  CONSTRAINT challenges_pkey PRIMARY KEY (id),
-  CONSTRAINT challenges_reward_badge_fkey FOREIGN KEY (reward_badge) REFERENCES public.badges(id)
+create table public.challenges (
+  id uuid not null default gen_random_uuid(),
+  title text not null,
+  description text null,
+  image text null,
+  duration integer null,
+  reward_point integer null,
+  reward_badge uuid null,
+  created_at timestamp with time zone null default now(),
+  tag text null,
+  category_id uuid null,
+  constraint challenges_pkey primary key (id),
+  constraint challenges_category_id_fkey foreign KEY (category_id) references categories (id),
+  constraint challenges_reward_badge_fkey foreign KEY (reward_badge) references badges (id)
 );
 
 CREATE TABLE public.communities (
