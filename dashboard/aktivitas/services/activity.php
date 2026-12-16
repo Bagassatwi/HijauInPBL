@@ -177,7 +177,8 @@ function getUserXp(PDO $pdo, string $userId): int {
 
 function refreshUserStreak(string $userId): int {
   $response = supabaseRequestRPC('update_user_streak', HttpMethod::Post, [], [
-    'p_user_id' => $userId,
+    'p_activity_user_id' => $userId,
+    'p_profile_user_id' => $userId,
   ]);
 
   if (is_array($response) && (isset($response['code']) || isset($response['message']))) {
