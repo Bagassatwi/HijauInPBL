@@ -1,5 +1,10 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+  session_start();
+}
+
 require_once dirname(__DIR__, 2) . '/utils/landing_page.php';
+$isLoggedIn = !empty($_SESSION['user']);
 
 // Mendapatkan path URL saat ini untuk mendeteksi menu aktif
 $current_path = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
@@ -71,17 +76,25 @@ $navItems = fetchLandingPageContent('global', 'navigation', $navItems);
 
     <!-- Desktop Buttons -->
     <div class="lg:flex items-center hidden gap-4">
-      <a
-        href="/login.php"
-        class="rounded-xl border border-green-600 bg-white px-7 py-3 font-semibold text-[#076635] transition hover:bg-green-50">
-        Masuk
-      </a>
+      <?php if ($isLoggedIn): ?>
+        <a
+          href="/dashboard"
+          class="rounded-xl bg-[#076635] px-7 py-3 font-semibold text-white shadow-md transition hover:bg-green-700">
+          Go to Dashboard
+        </a>
+      <?php else: ?>
+        <a
+          href="/login.php"
+          class="rounded-xl border border-green-600 bg-white px-7 py-3 font-semibold text-[#076635] transition hover:bg-green-50">
+          Masuk
+        </a>
 
-      <a
-        href="/register.php"
-        class="rounded-xl bg-[#076635] px-7 py-3 font-semibold text-white shadow-md transition hover:bg-green-700">
-        Daftar Gratis
-      </a>
+        <a
+          href="/register.php"
+          class="rounded-xl bg-[#076635] px-7 py-3 font-semibold text-white shadow-md transition hover:bg-green-700">
+          Daftar Gratis
+        </a>
+      <?php endif; ?>
     </div>
 
     <!-- Mobile Hamburger Button -->
@@ -109,17 +122,25 @@ $navItems = fetchLandingPageContent('global', 'navigation', $navItems);
       <?php endforeach; ?>
 
       <div class="flex flex-col gap-3 mt-6">
-        <a
-          href="/login.php"
-          class="rounded-xl border border-green-600 px-4 py-3 text-center font-semibold text-[#076635]">
-          Masuk
-        </a>
+        <?php if ($isLoggedIn): ?>
+          <a
+            href="/dashboard"
+            class="rounded-xl bg-[#076635] px-4 py-3 text-center font-semibold text-white">
+            Go to Dashboard
+          </a>
+        <?php else: ?>
+          <a
+            href="/login.php"
+            class="rounded-xl border border-green-600 px-4 py-3 text-center font-semibold text-[#076635]">
+            Masuk
+          </a>
 
-        <a
-          href="/register.php"
-          class="rounded-xl bg-[#076635] px-4 py-3 text-center font-semibold text-white">
-          Daftar Gratis
-        </a>
+          <a
+            href="/register.php"
+            class="rounded-xl bg-[#076635] px-4 py-3 text-center font-semibold text-white">
+            Daftar Gratis
+          </a>
+        <?php endif; ?>
       </div>
     </div>
   </div>
