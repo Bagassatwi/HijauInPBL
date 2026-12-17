@@ -84,6 +84,7 @@ Additionally, HijauIn implements gamification and an Eco Score system to motivat
 ### Backend
 - PHP Native
 - PHP Data Objects (PDO)
+- Supabase Data API
 
 ### Database
 - PostgreSQL
