@@ -57,27 +57,27 @@ The platform combines daily tracking, environmental education, an AI Green Coach
 
 ## What HijauIN provides
 
-| User need | HijauIN response |
-|---|---|
+| User need                   | HijauIN response                                                                            |
+| --------------------------- | ------------------------------------------------------------------------------------------- |
 | Record sustainable behavior | Eco activity log with category, date, time, location, description, and optional proof photo |
-| Measure progress | Eco Score, XP, levels, streaks, weekly charts, and category summaries |
-| Stay motivated | Missions, challenges, points, badges, and a leaderboard |
-| Learn practical habits | Articles, categories, infographics, videos, and educational topics |
-| Identify waste | AI-assisted waste photo analysis and waste-management guidance |
-| Ask for guidance | Eco AI chat with saved conversation history |
-| Work with others | Community memberships, posts, likes, comments, events, and member lists |
-| Get support | FAQ, knowledge categories, direct contact details, and support-ticket submission |
+| Measure progress            | Eco Score, XP, levels, streaks, weekly charts, and category summaries                       |
+| Stay motivated              | Missions, challenges, points, badges, and a leaderboard                                     |
+| Learn practical habits      | Articles, categories, infographics, videos, and educational topics                          |
+| Identify waste              | AI-assisted waste photo analysis and waste-management guidance                              |
+| Ask for guidance            | Eco AI chat with saved conversation history                                                 |
+| Work with others            | Community memberships, posts, likes, comments, events, and member lists                     |
+| Get support                 | FAQ, knowledge categories, direct contact details, and support-ticket submission            |
 
 ## Platform areas
 
-| Area | URL or menu | Primary user |
-|---|---|---|
-| Public landing page | `/landpage/` | Visitors and registered users |
-| Registration | `/register.php` | New users |
-| Login | `/login.php` | Existing users |
-| Password recovery | `/forgot_password.php` | Users who forgot their password |
-| User dashboard | `/dashboard` | Registered users |
-| Administration | `/dashboard/articles`, `/dashboard/articles/categories`, `/dashboard/challenges`, `/dashboard/submissions`, `/dashboard/leaderboard` | Super administrators |
+| Area                | URL or menu                                                                                                                          | Primary user                    |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------- |
+| Public landing page | `/landpage/`                                                                                                                         | Visitors and registered users   |
+| Registration        | `/register.php`                                                                                                                      | New users                       |
+| Login               | `/login.php`                                                                                                                         | Existing users                  |
+| Password recovery   | `/forgot_password.php`                                                                                                               | Users who forgot their password |
+| User dashboard      | `/dashboard`                                                                                                                         | Registered users                |
+| Administration      | `/dashboard/articles`, `/dashboard/articles/categories`, `/dashboard/challenges`, `/dashboard/submissions`, `/dashboard/leaderboard` | Super administrators            |
 
 ---
 
@@ -99,14 +99,14 @@ Open the live platform at https://hijauinpbl.vercel.app/landpage/.
 
 The top navigation contains:
 
-| Menu item | Purpose |
-|---|---|
-| Beranda | Introduces HijauIN, impact statistics, workflows, features, testimonials, and the main CTA |
-| Fitur | Describes platform capabilities and the activity-to-impact workflow |
-| Cara Kerja | Explains how to start and complete a green-action journey |
-| Edukasi | Opens education topics, articles, videos, infographics, and newsletter signup |
-| Komunitas | Presents public community activity and ways to participate |
-| Tentang Kami | Describes HijauIN's purpose, team, values, and platform direction |
+| Menu item    | Purpose                                                                                    |
+| ------------ | ------------------------------------------------------------------------------------------ |
+| Beranda      | Introduces HijauIN, impact statistics, workflows, features, testimonials, and the main CTA |
+| Fitur        | Describes platform capabilities and the activity-to-impact workflow                        |
+| Cara Kerja   | Explains how to start and complete a green-action journey                                  |
+| Edukasi      | Opens education topics, articles, videos, infographics, and newsletter signup              |
+| Komunitas    | Presents public community activity and ways to participate                                 |
+| Tentang Kami | Describes HijauIN's purpose, team, values, and platform direction                          |
 
 The header also contains:
 
@@ -118,14 +118,14 @@ The header also contains:
 
 ## 2.2 Landing-page callouts
 
-| Component | Location | Use |
-|---|---|---|
-| Hero CTA | Top of Beranda | Register or view the demo |
-| Impact counters | Under the hero | Display activity, CO₂, planting, user, and community totals |
-| How It Works | Middle of Beranda | Follow the five-step action journey |
+| Component         | Location          | Use                                                                  |
+| ----------------- | ----------------- | -------------------------------------------------------------------- |
+| Hero CTA          | Top of Beranda    | Register or view the demo                                            |
+| Impact counters   | Under the hero    | Display activity, CO₂, planting, user, and community totals          |
+| How It Works      | Middle of Beranda | Follow the five-step action journey                                  |
 | Featured Features | Middle of Beranda | Review activity, Eco Score, AI, challenges, community, and reporting |
-| Community preview | Lower half | View community actions and testimonials |
-| Final CTA | Bottom of Beranda | Register or learn the workflow |
+| Community preview | Lower half        | View community actions and testimonials                              |
+| Final CTA         | Bottom of Beranda | Register or learn the workflow                                       |
 
 ---
 
@@ -198,18 +198,18 @@ Purpose: Give users a daily overview of actions, progress, missions, challenges,
 
 ## Dashboard components
 
-| Component | What it shows |
-|---|---|
-| Greeting and profile header | Name, level, and welcome message |
-| Today's action summary | Number of actions, points, and estimated CO₂, water, and energy impact |
-| Daily progress | Progress toward the example five-action daily target |
-| Seven-day Eco chart | Eco points earned during the last seven days |
-| Seven-day CO₂ chart | Estimated CO₂ impact during the last seven days |
-| Recent activities | The latest recorded actions |
-| Today's missions | Example green missions and completion status |
-| Active challenge | One active challenge, progress, target, and reward |
-| Sidebar profile | Avatar, level title, XP, and next-level progress |
-| Notifications | Header bell menu with unread status |
+| Component                   | What it shows                                                          |
+| --------------------------- | ---------------------------------------------------------------------- |
+| Greeting and profile header | Name, level, and welcome message                                       |
+| Today's action summary      | Number of actions, points, and estimated CO₂, water, and energy impact |
+| Daily progress              | Progress toward the example five-action daily target                   |
+| Seven-day Eco chart         | Eco points earned during the last seven days                           |
+| Seven-day CO₂ chart         | Estimated CO₂ impact during the last seven days                        |
+| Recent activities           | The latest recorded actions                                            |
+| Today's missions            | Example green missions and completion status                           |
+| Active challenge            | One active challenge, progress, target, and reward                     |
+| Sidebar profile             | Avatar, level title, XP, and next-level progress                       |
+| Notifications               | Header bell menu with unread status                                    |
 
 ## How to use the dashboard
 
@@ -239,12 +239,12 @@ Purpose: Convert real daily behavior into measurable records and gamification re
 
 Choose one category:
 
-| Category | Example title | Default XP |
-|---|---|---|
-| Kebiasaan | Membawa Tumbler | Category-defined points |
-| Penghematan | Hemat Air 20 Liter | Category-defined points |
+| Category     | Example title          | Default XP              |
+| ------------ | ---------------------- | ----------------------- |
+| Kebiasaan    | Membawa Tumbler        | Category-defined points |
+| Penghematan  | Hemat Air 20 Liter     | Category-defined points |
 | Transportasi | Naik Transportasi Umum | Category-defined points |
-| Lingkungan | Menanam Pohon | Category-defined points |
+| Lingkungan   | Menanam Pohon          | Category-defined points |
 
 The category selection updates the title, description, XP, Eco Score reward, and estimated impact.
 
@@ -475,11 +475,11 @@ Purpose: Enable collaboration around environmental interests and activities.
 
 Open **Komunitas** to use:
 
-| Tab | Purpose |
-|---|---|
-| Beranda | Popular communities, latest posts, and discovery |
-| Komunitas Saya | Communities joined and communities owned |
-| Temukan Komunitas | Search and filter available communities |
+| Tab               | Purpose                                          |
+| ----------------- | ------------------------------------------------ |
+| Beranda           | Popular communities, latest posts, and discovery |
+| Komunitas Saya    | Communities joined and communities owned         |
+| Temukan Komunitas | Search and filter available communities          |
 
 ## 10.2 Join or open a community
 
@@ -696,24 +696,24 @@ Hours shown by the live interface:
 
 # 15. Common Problems and Solutions
 
-| Problem | Check and resolve |
-|---|---|
-| Password not accepted | Verify the email, caps lock, and password length. Use password reset for a new password. |
-| Registration blocked | Complete all required fields, confirm matching passwords, and accept the terms checkbox. |
-| Google login fails | Retry OAuth and confirm the Google account is allowed to access the application. |
-| OTP not received | Check spam, confirm the email address, and request a new OTP. |
-| Activity not saved | Confirm required category, title, description, date, and time fields are complete. |
-| Photo upload rejected | Use JPG or PNG, keep it under 2 MB for activity proof, or 5 MB for support tickets. |
-| Activity reward missing | Confirm the action was submitted successfully and refreshed from the server. |
-| Dashboard data looks empty | Complete at least one activity and refresh the page. |
-| Challenge progress unchanged | Confirm the recorded activity matches the challenge conditions and reload the challenge page. |
-| AI response is unavailable | Confirm API configuration and internet connection, then retry with a shorter prompt. |
-| Waste scan cannot identify the item | Use a clear, centered, bright photo and avoid excessive blur or glare. |
-| Community join button fails | Refresh, confirm login status, and retry. |
-| Post cannot be created | Confirm community membership and required caption text. |
-| Event cannot be created | Confirm owner permission and required event title. |
-| Ticket is not submitted | Complete required fields, provide at least 20 description characters, accept consent, and verify attachment format and size. |
-| Page returns a session or database error | Sign out, sign in again, and retry. Preserve the URL and error time before contacting support. |
+| Problem                                  | Check and resolve                                                                                                            |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| Password not accepted                    | Verify the email, caps lock, and password length. Use password reset for a new password.                                     |
+| Registration blocked                     | Complete all required fields, confirm matching passwords, and accept the terms checkbox.                                     |
+| Google login fails                       | Retry OAuth and confirm the Google account is allowed to access the application.                                             |
+| OTP not received                         | Check spam, confirm the email address, and request a new OTP.                                                                |
+| Activity not saved                       | Confirm required category, title, description, date, and time fields are complete.                                           |
+| Photo upload rejected                    | Use JPG or PNG, keep it under 2 MB for activity proof, or 5 MB for support tickets.                                          |
+| Activity reward missing                  | Confirm the action was submitted successfully and refreshed from the server.                                                 |
+| Dashboard data looks empty               | Complete at least one activity and refresh the page.                                                                         |
+| Challenge progress unchanged             | Confirm the recorded activity matches the challenge conditions and reload the challenge page.                                |
+| AI response is unavailable               | Confirm API configuration and internet connection, then retry with a shorter prompt.                                         |
+| Waste scan cannot identify the item      | Use a clear, centered, bright photo and avoid excessive blur or glare.                                                       |
+| Community join button fails              | Refresh, confirm login status, and retry.                                                                                    |
+| Post cannot be created                   | Confirm community membership and required caption text.                                                                      |
+| Event cannot be created                  | Confirm owner permission and required event title.                                                                           |
+| Ticket is not submitted                  | Complete required fields, provide at least 20 description characters, accept consent, and verify attachment format and size. |
+| Page returns a session or database error | Sign out, sign in again, and retry. Preserve the URL and error time before contacting support.                               |
 
 ## Escalation checklist
 
@@ -737,7 +737,6 @@ Super administrators see a separate sidebar:
 - Categories
 - Challenges
 - Form Submissions
-- Leaderboard
 
 ## 16.1 Manage article categories
 
@@ -803,22 +802,22 @@ Open **Leaderboard** to verify the user ranking and Eco Score order.
 
 ## Primary routes
 
-| Task | Page |
-|---|---|
-| Register | `/register.php` |
-| Login | `/login.php` |
-| Reset password | `/forgot_password.php` |
-| Dashboard | `/dashboard` |
-| Activities | `/dashboard/aktivitas` |
-| AI Assistant | `/dashboard/ai-assistant` |
-| Challenges | `/dashboard/challenge` |
-| Community | `/dashboard/komunitas` |
-| Profile | `/dashboard/profil` |
-| Leaderboard | `/dashboard/leaderboard` |
-| Education | `/landpage/edukasi/index.php` |
-| Help Center | `/landpage/bantuan/pusat-bantuan.php` |
-| FAQ | `/landpage/bantuan/faq.php` |
-| Support Ticket | `/landpage/bantuan/hubungi-kami.php` |
+| Task           | Page                                  |
+| -------------- | ------------------------------------- |
+| Register       | `/register.php`                       |
+| Login          | `/login.php`                          |
+| Reset password | `/forgot_password.php`                |
+| Dashboard      | `/dashboard`                          |
+| Activities     | `/dashboard/aktivitas`                |
+| AI Assistant   | `/dashboard/ai-assistant`             |
+| Challenges     | `/dashboard/challenge`                |
+| Community      | `/dashboard/komunitas`                |
+| Profile        | `/dashboard/profil`                   |
+| Leaderboard    | `/dashboard/leaderboard`              |
+| Education      | `/landpage/edukasi/index.php`         |
+| Help Center    | `/landpage/bantuan/pusat-bantuan.php` |
+| FAQ            | `/landpage/bantuan/faq.php`           |
+| Support Ticket | `/landpage/bantuan/hubungi-kami.php`  |
 
 ---
 
